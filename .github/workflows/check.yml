@@ -1,0 +1,54 @@
+# 核对提交的插件包。提交里的内容是别人写的：只读权限、没有密钥，检查用主分支的脚本，不运行提交带来的。
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths-ignore: ["index.json"]
+
+permissions: {}
+
+# 写明 bash 才带 pipefail，管道前面的命令失败不会被吞掉
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # 脚本自己的单元测试；改脚本的提交在这里跑的是它自己的版本
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -v
+
+  plugin:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      # 合并后的样子；它的第一个父提交就是主分支
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: pr
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Check the package
+        env:
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          MAINTAINER: ${{ contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association) && '--maintainer' || '' }}
+        run: |
+          git -C pr worktree add --quiet --detach ../base HEAD^1
+          git -C pr diff --name-only --no-renames -z HEAD^1 HEAD > changed
+          python3 -I base/scripts/plugins.py check --root pr --base base --changed-from changed --author "$AUTHOR" $MAINTAINER | tee -a "$GITHUB_STEP_SUMMARY"

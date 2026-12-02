@@ -1,0 +1,36 @@
+# 合并后：给还没发布的版本建 Release，再更新 index.json（AIDE+ 读的就是它）。
+name: publish
+
+on:
+  push:
+    branches: [main]
+    paths: ["plugins/**"]
+  workflow_dispatch:
+
+permissions: {}
+
+# 写明 bash 才带 pipefail，管道前面的命令失败不会被吞掉
+defaults:
+  run:
+    shell: bash
+
+# 同时只跑一个，后来的排队
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Publish new versions and update index.json
+        run: bash scripts/publish.sh

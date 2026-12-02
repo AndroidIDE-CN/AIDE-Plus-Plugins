@@ -1,0 +1,17 @@
+name: 举报插件 / Report a plugin
+description: 恶意、侵权或无法使用的插件 / Malicious, infringing or broken plugin
+title: "[report] "
+body:
+  - type: input
+    id: plugin
+    attributes:
+      label: 插件 id / Plugin id
+      placeholder: com.example.hello
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: 问题 / What is wrong
+    validations:
+      required: true
