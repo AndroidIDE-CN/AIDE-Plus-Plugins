@@ -1,0 +1,19 @@
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem;
+  font: 1rem/1.6 system-ui, sans-serif;
+}
+
+header a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+time {
+  opacity: .7;
+}

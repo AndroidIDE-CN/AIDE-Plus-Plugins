@@ -1,0 +1,31 @@
+<!-- A minimal course, registered with aide.coursePack("courses"). -->
+<Course title="@string/title" code_template="@string/template">
+    <Files template="console" project_name="Loop Kata">
+        <CodeFile name="Main.java" />
+    </Files>
+    <Lesson id="count" title="@string/count" description="@string/count_description">
+        <Exercise task="@string/count_run" level="1">
+            <SourceCode><![CDATA[
+public class Main {
+    public static void main(String[] args) {
+        for (int i = 1; i <= 3$code_hint$; i++) {
+            System.out.println(i);
+        }
+    }
+}
+            ]]></SourceCode>
+            <Run success="@string/count_ran" />
+        </Exercise>
+        <Exercise task="@string/count_change '_5_'" level="3" code_file="Main.java">
+            <CodeHint />
+            <ExpectedCode match="regex" fail="@string/count_fail"><![CDATA[i\s*<=\s*5\s*;]]></ExpectedCode>
+            <ExpectedOutput fail="@string/count_output_fail">1
+2
+3
+4
+5</ExpectedOutput>
+            <Run success="@string/count_ran" />
+        </Exercise>
+        <Exercise task="@string/count_free" />
+    </Lesson>
+</Course>

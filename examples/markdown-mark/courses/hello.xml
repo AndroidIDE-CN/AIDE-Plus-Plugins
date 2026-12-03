@@ -1,0 +1,25 @@
+<!-- A minimal course, named by "coursePacks" in aide-plugin.json. -->
+<Course title="@string/title" code_template="@string/template">
+    <Files template="console" project_name="Hello Kata">
+        <CodeFile name="Main.java" />
+    </Files>
+    <Lesson id="first" title="@string/first" description="@string/first_description">
+        <Exercise task="@string/first_run" level="1">
+            <SourceCode><![CDATA[
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Hello$code_hint$ World");
+    }
+}
+            ]]></SourceCode>
+            <Run success="@string/first_ran" />
+        </Exercise>
+        <Exercise task="@string/first_change '_Hi_World_'" level="4" code_file="Main.java">
+            <CodeHint />
+            <ExpectedCode match="regex" fail="@string/first_fail"><![CDATA[println\(\s*"Hi World"\s*\)]]></ExpectedCode>
+            <ExpectedOutput fail="@string/first_output_fail">Hi World</ExpectedOutput>
+            <Run success="@string/first_ran" />
+        </Exercise>
+        <Exercise task="@string/first_free" />
+    </Lesson>
+</Course>

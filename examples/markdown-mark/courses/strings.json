@@ -1,0 +1,26 @@
+{
+  "default": {
+    "title": "Hello Kata",
+    "template": "Start your own Java program from an empty project.",
+    "first": "Hello World",
+    "first_description": "Run your first Java program and change what it prints.",
+    "first_run": "Press Run to run the program below.",
+    "first_ran": "Great, the program ran! Its output is shown below.",
+    "first_change": "Change the text at the arrow so that the program prints %1$s, then press Run.",
+    "first_fail": "The program should call !_println_! with the text '_Hi_World_'.",
+    "first_output_fail": "The output is not '_Hi_World_' yet.",
+    "first_free": "Well done! Play with the code on your own, then continue with the next lesson."
+  },
+  "zh-CN": {
+    "title": "你好 练习",
+    "template": "从一个空项目开始写你自己的 Java 程序。",
+    "first": "你好，世界",
+    "first_description": "运行你的第一个 Java 程序，再改一改它打印的内容。",
+    "first_run": "点“运行”运行下面的程序。",
+    "first_ran": "太好了，程序运行了！下面是它的输出。",
+    "first_change": "把箭头处的文字改掉，让程序打印 %1$s，然后点“运行”。",
+    "first_fail": "程序应当用 !_println_! 打印 '_Hi_World_'。",
+    "first_output_fail": "输出还不是 '_Hi_World_'。",
+    "first_free": "做得好！自己随便改改代码，然后继续下一课。"
+  }
+}

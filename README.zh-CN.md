@@ -2,9 +2,16 @@
 
 [English](README.md)
 
-AIDE+ 社区插件的发布仓库。应用里“插件”页 →“仓库”→“社区”列的就是这里的插件。
+AIDE+ 插件的发布仓库。应用里“插件”页 →“仓库”列的就是这里的插件。
 
-**只收打包好的 `.aplug`，不放源代码。** 源码放在你自己的仓库，可以在 `info.json` 里填它的地址。
+| | |
+|---|---|
+| [`plugins/`](plugins) | 社区插件，用 Pull Request 提交 |
+| [`examples/`](examples) | 带源码的小插件，可以照着改 |
+| [`docs/`](docs) | 插件接口文档，从 AIDE+ 同步 |
+| [Releases](https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases) | AIDE+ 下载的插件包：官方的（`io.github.aideplus.*`）与社区的 |
+
+**提交的插件只收打包好的 `.aplug`，不放源代码。** 源码放在你自己的仓库，可以在 `info.json` 里填它的地址。
 
 > 这里只核对包的格式，**不审查代码**。插件在 AIDE+ 里拥有应用的全部权限，安装前请确认信得过作者。
 
@@ -46,8 +53,8 @@ AIDE+ 社区插件的发布仓库。应用里“插件”页 →“仓库”→�
 
 - 一次只改一个插件，不改别的文件；目录里只有一个 `.aplug` 与 `info.json`。
 - 包是完好的 zip，没有不安全的路径；`aide-plugin.json` 有 `id`、`name`、`version`，`id` 是包名格式且与目录名相同。
-- 清单写的东西都在包里：`classes.dex`、Lua 脚本、模板、课程包、Markdown 文件。
-- `io.github.aideplus.` 与 `io.github.zeroaicy.` 开头的 id 留给官方插件。
+- 清单写的东西都在包里：`classes.dex`、Lua 脚本、模板、课程包、Markdown 文件、图标。
+- `io.github.aideplus.`、`io.github.greglee.` 与 `io.github.zeroaicy.` 开头的 id 留给官方插件。
 
 本地检查（Python 3.10 以上，不用装别的）：
 
@@ -55,13 +62,33 @@ AIDE+ 社区插件的发布仓库。应用里“插件”页 →“仓库”→�
 python3 scripts/plugins.py check
 ```
 
-插件怎么写见应用里的“插件开发文档”（“插件”页 → 菜单）。
+## 写插件
 
-## index.json
+可以直接在应用里开始：Lua 插件用“插件”页 → 菜单 →“新建插件项目”，Java 插件用“新建项目”→“插件”。也可以照着[示例](examples)改：
+
+| 示例 | 写法 | 演示 |
+|---|---|---|
+| [`ini-viewer`](examples/ini-viewer) | Lua | 文件预览、编辑器预览、“跳转”里的条目、运行菜单的动作、Markdown 样式、课程 |
+| [`markdown-mark`](examples/markdown-mark) | Java | Markdown 语法扩展、课程 |
+| [`hugo-site`](examples/hugo-site) | 只写清单 | 项目类型（运行命令、一键安装要用的程序）、新建项目模板 |
+
+```sh
+python3 examples/build.py               # 输出 examples/out/*.aplug；Java 示例还要别的参数，见 --help
+```
+
+接口见 [docs/plugin-api.md](docs/plugin-api.md)、[docs/file-preview-api.md](docs/file-preview-api.md) 与
+[docs/editor-preview-api.md](docs/editor-preview-api.md)，应用里有同样的内容（“插件”页 → 菜单 →“插件开发文档”）。
+从示例改出来的插件，发布前要换掉 id。
+
+清单里的 `icon`（svg、png、webp、jpg，正方形）会显示在列表里。最好不超过 16 KB，更大的要装上以后才显示。
+
+## index.json 与 official.json
 
 `https://raw.githubusercontent.com/AndroidIDE-CN/AIDE-Plus-Plugins/main/index.json`
+`https://raw.githubusercontent.com/AndroidIDE-CN/AIDE-Plus-Plugins/main/official.json`
 
-由发布流程生成，不要手改。每项是一个插件的最新版本：附件名、下载地址、大小、SHA-256、登记信息与包里的 `aide-plugin.json`。
+`index.json` 是社区插件，由发布流程生成；`official.json` 是官方插件，由 AIDE+ 项目连同 `docs/` 一起写入。都不要手改。
+每项是一个插件的最新版本：附件名、下载地址、大小、SHA-256、图标、登记信息与包里的 `aide-plugin.json`。
 AIDE+ 只从本仓库的 Release 下载，大小与 SHA-256 对得上才会交给安装确认。
 
 ## 举报
@@ -70,4 +97,5 @@ AIDE+ 只从本仓库的 Release 下载，大小与 SHA-256 对得上才会交�
 
 ## 许可证
 
-脚本与文档用 [MIT](LICENSE)。每个插件用它自己的许可证，见它的 `info.json`。
+脚本、示例与文档用 [MIT](LICENSE)。每个插件用它自己的许可证，见它的 `info.json` 或 Release；官方插件里有 copyleft 代码的，
+Release 附有源码。示例图标来自 Simple Icons（CC0-1.0）与 Material Symbols（Apache-2.0）。

@@ -1,0 +1,26 @@
+{
+  "default": {
+    "title": "Loop Kata",
+    "template": "Start your own Java program from an empty project.",
+    "count": "Counting",
+    "count_description": "A for loop repeats code. Run it, then make it count further.",
+    "count_run": "Press Run: the program prints the numbers 1 to 3.",
+    "count_ran": "It counted! The output is shown below.",
+    "count_change": "Change the limit at the arrow so that the loop counts up to %1$s, then press Run.",
+    "count_fail": "The loop condition should be !_i <= 5_!.",
+    "count_output_fail": "The program should print the numbers 1 to 5, one per line.",
+    "count_free": "Well done! Try other limits or a while loop on your own."
+  },
+  "zh-CN": {
+    "title": "循环 练习",
+    "template": "从一个空项目开始写你自己的 Java 程序。",
+    "count": "数数",
+    "count_description": "for 循环会重复执行代码。先运行，再让它数得更多。",
+    "count_run": "点“运行”：程序打印 1 到 3。",
+    "count_ran": "数完了！下面是输出。",
+    "count_change": "把箭头处的上限改掉，让循环数到 %1$s，然后点“运行”。",
+    "count_fail": "循环条件应当是 !_i <= 5_!。",
+    "count_output_fail": "程序应当每行打印一个数，从 1 到 5。",
+    "count_free": "做得好！自己试试别的上限，或者换成 while 循环。"
+  }
+}

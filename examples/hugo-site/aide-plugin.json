@@ -1,0 +1,54 @@
+{
+  "id": "com.example.hugo",
+  "name": "Hugo",
+  "version": "1.0",
+  "versionCode": 1,
+  "icon": "icon.svg",
+  "author": "AIDE+",
+  "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins",
+  "description": "Example: folders with a Hugo configuration open as projects. Run starts the preview server, and Hugo itself can be installed from the project's details. Adds a project template.",
+  "descriptions": {
+    "zh-CN": "示例：有 Hugo 配置的文件夹能当项目打开，点运行启动预览服务器，项目详情里可以一键安装 Hugo。另带一个新建项目模板。"
+  },
+  "projectTypes": [
+    {
+      "id": "hugo",
+      "name": "Hugo site",
+      "names": {"zh-CN": "Hugo 网站"},
+      "files": ["hugo.toml", "hugo.yaml", "hugo.yml", "hugo.json", "config/_default/hugo.*", {"file": "config.toml", "contains": "baseURL"}],
+      "run": "hugo server --buildDrafts",
+      "preview": "http://localhost:1313/",
+      "commands": [
+        {"id": "build", "title": "Build the site", "titles": {"zh-CN": "生成网站"}, "run": "hugo --minify"},
+        {"id": "drafts", "title": "List drafts", "titles": {"zh-CN": "列出草稿"}, "run": "hugo list drafts"}
+      ],
+      "runtimes": [
+        {
+          "command": "hugo",
+          "name": "Hugo",
+          "version": "hugo version",
+          "min": "0.110",
+          "install": {
+            "termux": ["apt-get update", "apt-get install -y hugo"],
+            "apt": ["apt-get update", "apt-get install -y hugo"],
+            "pacman": ["pacman -Sy --noconfirm --needed hugo"]
+          }
+        }
+      ],
+      "ignore": ["public", "resources"]
+    }
+  ],
+  "templates": [
+    {
+      "name": "Hugo Site",
+      "zip": "templates/site.zip",
+      "description": "A small site with posts and its own layouts. Run starts the preview server; needs Hugo in the terminal environment.",
+      "category": "web",
+      "technology": "Hugo",
+      "package": false,
+      "module": "",
+      "open": ["content/posts/first.md", "hugo.toml"]
+    }
+  ],
+  "minHostApi": 16
+}

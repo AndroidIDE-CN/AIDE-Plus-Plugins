@@ -1,0 +1,16 @@
+{
+  "id": "com.example.mark",
+  "name": "Markdown ==mark==",
+  "version": "1.0",
+  "versionCode": 1,
+  "icon": "icon.svg",
+  "author": "AIDE+",
+  "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins",
+  "description": "Example: highlights text written as ==text== in the Markdown preview and adds a small course.",
+  "descriptions": {
+    "zh-CN": "示例：Markdown 预览里把 ==文字== 显示为高亮，另带一门小课程。"
+  },
+  "entry": "com.example.mark.MarkPlugin",
+  "coursePacks": ["courses"],
+  "minHostApi": 16
+}

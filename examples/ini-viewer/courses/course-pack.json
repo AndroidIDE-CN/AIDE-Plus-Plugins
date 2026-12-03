@@ -1,0 +1,10 @@
+{
+  "courses": [
+    {
+      "id": "loops",
+      "file": "loops.xml",
+      "order": 100,
+      "templates": "templates/"
+    }
+  ]
+}

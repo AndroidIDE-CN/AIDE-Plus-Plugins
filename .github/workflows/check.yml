@@ -5,7 +5,7 @@ on:
   pull_request:
   push:
     branches: [main]
-    paths-ignore: ["index.json"]
+    paths-ignore: ["index.json", "official.json", "docs/**"]
 
 permissions: {}
 

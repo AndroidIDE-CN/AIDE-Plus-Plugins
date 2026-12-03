@@ -1,0 +1,15 @@
+{
+  "id": "com.example.ini",
+  "name": "INI Viewer",
+  "version": "1.0",
+  "versionCode": 1,
+  "icon": "icon.svg",
+  "author": "AIDE+",
+  "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins",
+  "description": "Example: shows .ini and .cfg files as tables, finds their sections and keys in Go to, styles <kbd> keys in the Markdown preview and adds a small course.",
+  "descriptions": {
+    "zh-CN": "示例：把 .ini、.cfg 文件显示为表格，能在“跳转”里搜到它们的节与键，美化 Markdown 预览里的 <kbd> 按键，另带一门小课程。"
+  },
+  "lua": "main.lua",
+  "minHostApi": 2
+}

@@ -1,9 +1,11 @@
 import contextlib
 import io
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
+import unittest.mock
 import zipfile
 from pathlib import Path
 
@@ -96,9 +98,54 @@ class PluginsTest(unittest.TestCase):
         self.put(self.root, manifest(id='com.example.course', entry=None, coursePacks=['courses/']), {'courses/course-pack.json': '{}'})
         self.put(self.root, manifest(id='com.example.template', entry=None, templates=[{'name': 'T', 'zip': 't/a.zip'}]), {'t/a.zip': b'PK'})
         self.put(self.root, manifest(id='com.example.markdown', entry=None, markdownAssets='md'), {'md/a.js': ''})
+        self.put(self.root, manifest(id='com.example.project', entry=None, projectTypes=[{'id': 'x'}]), {})
         plugins, problems = repo.check(self.root)
         self.assertEqual([], problems)
-        self.assertEqual(6, len(plugins))
+        self.assertEqual(7, len(plugins))
+
+    def test_icon_goes_into_the_index(self):
+        def index(files, **changes):
+            self.put(self.root, manifest(**changes), {'classes.dex': b'dex\n', **files})
+            plugins, problems = repo.check(self.root)
+            self.assertEqual([], problems)
+            entry = json.loads(repo.render([p.entry(REPOSITORY, '') for p in plugins.values()]))['plugins'][0]
+            return entry.get('icon')
+
+        self.assertIsNone(index({}))
+        self.assertEqual('data:image/svg+xml;base64,PHN2Zy8+', index({'icon.svg': '<svg/>'}, icon='icon.svg'))
+        self.assertEqual('data:image/png;base64,AAAA', index({'art/i.PNG': b'\0\0\0'}, icon='art/i.PNG'))
+        self.assertIsNone(index({'i.webp': b'x' * (repo.MAX_INDEX_ICON + 1)}, icon='i.webp'))
+
+    def test_rejects_bad_icons(self):
+        def rejects(expected, icon, files):
+            self.rejects(expected, manifest(icon=icon), {'classes.dex': b'dex\n', **files})
+
+        rejects('要是 svg', 'icon.gif', {'icon.gif': b'GIF'})
+        rejects('要是 svg', 'icon', {'icon': b'x'})
+        rejects('没有清单写的图标', 'icon.svg', {})
+        rejects('是空的', 'icon.svg', {'icon.svg': b''})
+        rejects('DOCTYPE', 'icon.svg', {'icon.svg': '<!doctype svg [<!ENTITY a "b">]><svg/>'})
+        rejects('超过 128 KB', 'icon.png', {'icon.png': b'x' * (repo.MAX_ICON + 1)})
+
+    def test_a_full_index_loses_its_icons_first(self):
+        entries = [{'icon': 'data:' + 'x' * 1000, 'manifest': {'id': 'p%03d' % i}} for i in range(5)]
+        self.assertIn('"icon"', repo.render(entries))
+        with unittest.mock.patch.object(repo, 'MAX_INDEX', 2000):
+            self.assertNotIn('"icon"', repo.render(entries))
+        with unittest.mock.patch.object(repo, 'MAX_INDEX', 10), self.assertRaises(repo.Invalid):
+            repo.render(entries)
+
+    def test_examples_would_pass(self):
+        subprocess.run([sys.executable, '-B', str(ROOT / 'examples/build.py')], check=True, stdout=subprocess.DEVNULL)
+        for example in ('ini-viewer', 'hugo-site'):
+            data = json.loads((ROOT / 'examples' / example / repo.MANIFEST).read_text(encoding='utf-8'))
+            folder = self.root / 'plugins' / data['id']
+            folder.mkdir()
+            (folder / 'a.aplug').write_bytes((ROOT / 'examples/out' / (example + '.aplug')).read_bytes())
+            (folder / 'info.json').write_text('{"submitter": "octocat", "license": "MIT"}', encoding='utf-8')
+        plugins, problems = repo.check(self.root)
+        self.assertEqual([], problems)
+        self.assertTrue(all(p.icon for p in plugins.values()))
 
     def test_rejects_bad_packages(self):
         self.rejects('没有 classes.dex', files={'src/Hello.java': 'class Hello {}'})

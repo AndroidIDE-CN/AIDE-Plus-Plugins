@@ -9,6 +9,7 @@
 以应用为准，这里放过的包应用仍可能拒绝，所以提交前要先在 AIDE+ 里导入一次。
 """
 import argparse
+import base64
 import hashlib
 import json
 import re
@@ -38,8 +39,12 @@ ID = re.compile(r'[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)+')
 CLASS = re.compile(r'[a-zA-Z_$][a-zA-Z0-9_$]*(\.[a-zA-Z_$][a-zA-Z0-9_$]*)*')
 ACCOUNT = re.compile(r'[A-Za-z0-9][A-Za-z0-9-]{0,38}')
 # 官方与内置插件的 id；同 id 时应用只认官方的
-RESERVED = ('io.github.aideplus.', 'io.github.zeroaicy.')
-DECLARATIONS = ('languages', 'templates', 'languageServers', 'coursePacks', 'markdownAssets')
+RESERVED = ('io.github.aideplus.', 'io.github.greglee.', 'io.github.zeroaicy.')
+DECLARATIONS = ('languages', 'templates', 'languageServers', 'coursePacks', 'markdownAssets', 'projectTypes')
+# 包里的图标；不超过 MAX_INDEX_ICON 的才带进 index.json，应用不用下载包就能显示
+ICONS = {'svg': 'image/svg+xml', 'png': 'image/png', 'webp': 'image/webp', 'jpg': 'image/jpeg', 'jpeg': 'image/jpeg'}
+MAX_ICON = 128 * 1024
+MAX_INDEX_ICON = 16 * 1024
 # info.json 的字段与最大长度
 INFO_FIELDS = {'submitter': 39, 'license': 80, 'author': 80, 'homepage': 300, 'notes': 4000}
 INFO_REQUIRED = ('submitter', 'license')
@@ -132,6 +137,24 @@ def array(manifest, key):
     return value
 
 
+def read_icon(archive, names, manifest):
+    """清单 icon 指的图片：能进 index.json 时返回 data: 地址，没有或太大时为 None"""
+    name = text(manifest, 'icon', 200, MANIFEST)
+    if not name:
+        return None
+    kind = ICONS.get(name.rsplit('.', 1)[-1].lower()) if '.' in name else None
+    if kind is None:
+        raise Invalid('%s 的 icon 要是 %s 图片：%s' % (MANIFEST, ' / '.join(ICONS), name))
+    if name not in names:
+        raise Invalid('包里没有清单写的图标 %s' % name)
+    data = limited(archive, name, MAX_ICON)
+    if not data:
+        raise Invalid('图标 %s 是空的' % name)
+    if kind == 'image/svg+xml' and re.search(rb'<!(DOCTYPE|ENTITY)', data, re.I):
+        raise Invalid('图标 %s 里不能有 DOCTYPE 或 ENTITY' % name)
+    return 'data:%s;base64,%s' % (kind, base64.b64encode(data).decode('ascii')) if len(data) <= MAX_INDEX_ICON else None
+
+
 def check_contents(archive, names, manifest):
     """插件的代码或声明的文件在不在包里"""
     lua = text(manifest, 'lua', 200, MANIFEST)
@@ -167,7 +190,7 @@ def check_contents(archive, names, manifest):
 
 
 def read_package(path):
-    """核对一个 .aplug，返回包里的清单原文（解析后的对象）"""
+    """核对一个 .aplug，返回 (包里的清单原文（解析后的对象）, index.json 里的图标或 None)"""
     if not 0 < path.stat().st_size <= MAX_PACKAGE:
         raise Invalid('插件包不能是空的，也不能超过 %d MB' % (MAX_PACKAGE >> 20))
     try:
@@ -177,6 +200,7 @@ def read_package(path):
                 raise Invalid('包的根目录里没有 %s' % MANIFEST)
             manifest = parse(limited(archive, MANIFEST, MAX_MANIFEST), MANIFEST)
             check_contents(archive, names, manifest)
+            icon = read_icon(archive, names, manifest)
             broken = archive.testzip()
             if broken:
                 raise Invalid('包已损坏：%s' % broken)
@@ -190,7 +214,7 @@ def read_package(path):
     https(text(manifest, 'homepage', 300, MANIFEST), MANIFEST)
     integer(manifest, 'versionCode', 1, MANIFEST)
     integer(manifest, 'minHostApi', 1, MANIFEST)
-    return manifest
+    return manifest, icon
 
 
 def read_info(path):
@@ -221,7 +245,7 @@ class Plugin:
             raise Invalid('目录里只能有一个打包好的 .aplug 和 %s，不收源代码与其他文件' % INFO)
         self.package = packages[0]
         self.info = read_info(directory / INFO)
-        self.manifest = read_package(self.package)
+        self.manifest, self.icon = read_package(self.package)
         self.id = self.manifest['id'].strip()
         if not ID.fullmatch(self.id):
             raise Invalid('插件 id 要是包名格式，如 com.example.hello：%s' % self.id)
@@ -245,6 +269,8 @@ class Plugin:
             'published': published,
         }
         entry.update(self.info)
+        if self.icon:
+            entry['icon'] = self.icon
         entry['manifest'] = self.manifest
         return entry
 
@@ -271,8 +297,11 @@ def load(root):
 
 
 def render(entries):
-    data = json.dumps({'format': FORMAT, 'plugins': sorted(entries, key=lambda e: e['manifest']['id'])},
-                      ensure_ascii=False, indent=2) + '\n'
+    entries = sorted(entries, key=lambda e: e['manifest']['id'])
+    data = json.dumps({'format': FORMAT, 'plugins': entries}, ensure_ascii=False, indent=2) + '\n'
+    if len(data.encode('utf-8')) > MAX_INDEX and any('icon' in e for e in entries):
+        # 先舍图标，列表不能因为图标读不了
+        return render([{key: value for key, value in e.items() if key != 'icon'} for e in entries])
     if len(data.encode('utf-8')) > MAX_INDEX:
         raise Invalid('%s 超过 %d MB，应用读不了' % (INDEX, MAX_INDEX >> 20))
     return data

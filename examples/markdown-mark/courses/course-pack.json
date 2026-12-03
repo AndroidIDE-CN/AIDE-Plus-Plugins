@@ -1,0 +1,10 @@
+{
+  "courses": [
+    {
+      "id": "hello",
+      "file": "hello.xml",
+      "order": 100,
+      "templates": "templates/"
+    }
+  ]
+}
