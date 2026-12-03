@@ -454,7 +454,6 @@ context.registerLanguageServer(new LspServerDefinition() {   // io.github.gregle
   宿主会自己检查能力——服务端没声明就**不发请求**，发了也只是白等一次超时。
 - **服务器的原生二进制不要塞进 `.aplug`**：每个 ABI 一份、好几兆。让用户解压到
   `getDataDir()` 下，或者允许他指一个容器里的命令名。
-- 协议与分层细节见 [../../docs/design/lsp-client.md](../../docs/design/lsp-client.md)。
 
 ### 在终端环境里运行（`environment()`）
 
