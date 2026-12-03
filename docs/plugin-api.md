@@ -1,0 +1,1328 @@
+# AIDE+ 第三方插件
+
+首页“插件”页可导入 `.aplug` 插件包。插件的代码默认在 AIDE+ 的插件进程里运行（见“在哪个进程运行”）、拥有 AIDE+ 的全部权限，导入时会显示 SHA-256 并要求确认。
+
+本文档也内置在应用里：首页“插件”页 → 右上角菜单 →“插件开发文档”。
+
+## 在 AIDE+ 里开发插件
+
+不用电脑就能写 **Lua 插件**：
+
+1. 首页“插件”页 → 菜单 →“新建插件项目”，填写名称与插件 id（包名格式，如 `com.example.hello`）。
+   AIDE+ 在 `/sdcard/AppProjects/<名称>/` 下生成 `aide-plugin.json`、`main.lua`、示例文件 `sample.hello` 与 `README.md`。
+2. 在编辑器里修改 `main.lua`，可用的 `aide.*` 接口见下文“Lua 插件”。
+   装了 Lua 插件时，编辑器里有 `aide.*` 的补全、参数提示与诊断（新建或打开的 Lua 插件项目都有，不用往项目里加文件）。
+3. 点编辑器的运行按钮：AIDE+ 把文件夹打成 `.aplug`（放在该文件夹的 `build/` 下）并直接进入导入确认。
+   首页“插件”页的菜单 →“打包并导入插件”也可以，选择插件所在的文件夹。同一个 id 再次导入就是升级，旧版本先停用再替换。
+4. 打开 `sample.hello` 看预览效果；`aide.log` 的输出与加载错误在插件详情页里。
+
+打包时跳过 `build/`、`.git/` 等以点开头的文件与目录，其余文件原样放进包的根目录。
+**Java 插件**同样可以在 AIDE+ 里编写和构建：首页“新建项目”→“插件”分类 →“Java 插件”，填写名称与包名（即插件 id）。
+生成的是 Gradle Java 模块 `plugin`：`plugin/aide-plugin.json` 是清单（`entry` 指向入口类 `HelloPlugin`，示例为 `.hello` 文件提供预览）；
+`plugin/provider/aide-plugin-api.jar` 是当前 AIDE+ 的插件 API，只参与编译、运行时由宿主提供，以后的 AIDE+ 带来更高的宿主 API 时构建前自动换成新的；
+`plugin/libs/` 里的 jar 会一起编进插件。在编辑器里点“运行”：AIDE+ 编译出 `classes.dex`，与清单一起打成
+`plugin/build/outputs/plugin/plugin.aplug` 并进入导入确认。模块根目录有 `aide-plugin.json` 的 Java 模块都这样运行，不再寻找 `main` 方法。
+在电脑上构建见文末“示例”：编译期依赖从 Release 下载的 `aide-plugin-api-<版本>.jar`，不需要 AIDE+ 的源码。
+
+## 插件包格式
+
+`.aplug` 是 zip，根目录包含：
+
+| 文件 | 说明 |
+|---|---|
+| `aide-plugin.json` | 元数据（见下），≤ 64 KB |
+| `classes.dex` | 插件代码（d8 编译，`--min-api 26`）；不要把 AIDE+ 或 commonmark 的类打进来。Lua 插件与纯声明插件不需要 |
+| `*.lua` | Lua 插件的脚本（入口由清单的 `lua` 指定，其余可用 `require` 加载，见下文“Lua 插件”） |
+| 图标 | 清单 `icon` 指向的图片：svg / png / webp / jpg，正方形，≤ 128 KB。显示在插件页、插件详情、仓库、首页的项目列表与新建项目里；想在仓库列表里也看得到就不要超过 16 KB |
+
+```json
+{
+  "id": "com.example.hello",                 // 必填，包名格式，唯一
+  "name": "Hello", "version": "1.0", "versionCode": 1,
+  "author": "you", "homepage": "https://example.com",   // 主页必须是 https
+  "description": "Default (English) description",
+  "descriptions": { "zh-CN": "中文说明", "de": "…", "pt": "…" },  // 可选；缺少界面语言时插件页提供“翻译成界面语言”
+  "names": { "zh-CN": "中文名称" },              // 可选（宿主 API 10）：各语言的名称，缺少界面语言时用 name
+  "icon": "icon.svg",                        // 可选（宿主 API 16）：包里的图标，旧宿主忽略它，不用为它提高 minHostApi
+  "entry": "com.example.hello.HelloPlugin",  // 实现 io.github.greglee.aide.plugin.AidePlugin，有无参构造
+  "lua": "main.lua",                         // 可选：Lua 插件的入口脚本（有它时不需要 entry 与 classes.dex）
+  "languages": [ /* 见“语言” */ ],           // 可选：声明式语言（只有它时也不需要 entry 与 classes.dex）
+  "templates": [ /* 见“新建项目模板” */ ],    // 可选：新建项目模板（宿主 API 8；只有它时也不需要 entry 与 classes.dex）
+  "projectTypes": [ /* 见“工程类型” */ ],     // 可选（宿主 API 16）：有某些文件的文件夹能当项目打开、点运行（只有它时也不需要 entry 与 classes.dex）
+  "languageServers": [ /* 见“清单声明的语言服务器” */ ], // 可选：装在终端环境里的语言服务器（只有它时也不需要 entry 与 classes.dex）
+  "coursePacks": ["courses"],                // 可选（宿主 API 11）：课程包所在的目录，见“课程包”（只有它时也不需要 entry 与 classes.dex）
+  "markdownAssets": "markdown",              // 可选（宿主 API 11）：给 Markdown 页面提供的文件所在的目录，见“Markdown 页面文件”（只有它时也不需要 entry 与 classes.dex）
+  "settings": [ /* 见“插件设置” */ ],         // 可选（宿主 API 12）：用户在插件详情页改的设置，可带给插件的语言服务器
+  "settingsPage": { /* 见“插件设置页” */ },    // 可选（宿主 API 15）：应用设置首页里这个插件的设置页
+  "minHostApi": 16                           // 需要的宿主 API 版本（PluginManager.HOST_API，当前为 16）；有 entry 的 Java 插件至少写 16，见下
+}
+```
+
+**宿主 API 16 换了包名**：插件接口的类从 `io.github.zeroaicy.aide.*` 搬到 `io.github.greglee.aide.*`，类名、方法与行为不变。
+
+- 为 2.3.5.7-alpha11 及以前写的 **Java 插件**要把 import 换成新包名，用新的 `aide-plugin-api-<版本>.jar` 重新编译，`minHostApi` 写成 16。
+  没有重新编译的插件不会加载，插件详情页提示需要更新；反过来，新编译的插件装不到旧版 AIDE+ 上（`minHostApi` 会拦住）。
+- **Lua 插件**与只写清单的插件不受影响；Lua 里用 luajava 直接写了宿主类名的，把名字换成新的。
+- 下文各接口说的“`minHostApi` 写成 N”对 Java 插件都以 16 为下限。
+
+## Java API（宿主 API 1 起）
+
+```java
+public final class HelloPlugin implements AidePlugin {
+    @Override public void onLoad(PluginContext context) {
+        context.registerMarkdownExtension(new MyMarkdownExtension());   // io.github.greglee.aide.markdown.MarkdownExtension
+        context.registerMarkdownAsset("myext/chart.js", file);         // 宿主 API 11：给 Markdown 页面提供文件，见“Markdown 页面文件”
+        context.registerEditorPreview(new MyEditorPreviewProvider());    // editorpreview.EditorPreviewProvider
+        context.registerFilePreview(new MyPreviewProvider());            // viewer.PreviewProvider
+        context.registerDecompiler(new MyDecompiler());                  // decompiler.Decompiler
+        context.registerFileAction(new MyFileAction());                  // 宿主 API 14：文件菜单项，见“文件菜单项”
+        context.registerGotoProvider(new MyGotoProvider());              // 宿主 API 16：“跳转”里的条目，见“跳转”
+        context.registerSettingsAction(new MySettingsAction());          // 宿主 API 15：插件设置页里的操作行，见“插件设置页”
+        boolean strict = context.getSettings().getBoolean("strict", false);   // 宿主 API 12：清单 settings 的值，见“插件设置”
+        context.log("loaded");
+    }
+    @Override public void onUnload() { /* 停止线程、关闭文件 */ }
+}
+```
+
+- `onLoad` 在主线程调用（首页或编辑器启动时，或导入/启用后立即调用）；耗时工作放到自己的线程。
+- 注册的 id 不能与已有项（含内置项与别的插件的项）相同：冲突的那一项被跳过并记录，插件其余功能照常加载（见“冲突与文件类型的处理者”）。
+  停用或卸载时宿主按记录逐一移除注册，插件页详情中的“提供的功能”列出这些注册。
+- `context.getDataDir()` 是插件自己的数据目录，卸载时删除；`getContext()` 是应用 Context。
+- 各扩展接口的写法见 [editor-preview-api.md](editor-preview-api.md)（编辑器预览、Markdown 扩展）、[file-preview-api.md](file-preview-api.md)（文件预览、反编译引擎）。
+- 回调里抛出的任何错误（包括 `NoSuchMethodError` 这类链接错误）都由宿主接住：不影响应用，记在插件详情页的“错误详情”里，可以在那里停用插件。
+  插件自己开的线程、自己 `post` 到主线程的代码不经过宿主，没接住的异常会让所在的进程崩溃；宿主按堆栈找出是哪个插件，短时间里反复崩溃的自动停用。
+
+### 在哪个进程运行
+
+第三方插件（Java 与 Lua）默认在单独的插件进程（`<包名>:plugin`）里加载，崩溃、卡死不影响 AIDE+ 的界面与构建；
+进程停止后自动重启并重新加载插件，正在显示的预览换成出错面板。用户可以在“插件”页关掉“在单独进程运行插件”，
+或在插件详情页打开“在应用进程运行”，所以插件在两种情况下都要能工作。接口没有变化，注意几点：
+
+- `onLoad`、预览的创建与回调在插件进程的主线程上执行，构建步骤、工程动作、反编译、Lua 的 `render` 在后台线程上执行。进程可能被系统结束后重启，
+  `onLoad` 会再来一次：要留下的状态写到 `getDataDir()`。
+- 在主线程上问插件的方法（`priority`、`previewsText`、`appliesTo`、`handles`、`languageId`）要很快返回：超过 0.4 秒按“不适用”处理，
+  结果会按文件记住一段时间。
+- Java 预览的界面画在插件进程里再显示到 AIDE+ 的页面上：触摸、按键、滚动照常，但里面的输入框不能唤起输入法，
+  也不能把 AIDE+ 页面里的视图、`Activity` 拿来用；需要 `Activity` 的操作用 `getContext().startActivity`（带 `FLAG_ACTIVITY_NEW_TASK`）。
+- 不要借静态字段与宿主交换数据：两个进程各有一份。
+- 用了 Java 的 `MarkdownExtension`、`LearningProvider`、`GuidedSessionProvider` 或自定义 `CourseSource` 的插件要直接操作宿主里的对象，
+  整个插件自动改在应用进程运行（首次加载时会先在插件进程里 `onLoad` 一次再卸下）。
+
+### 能用哪些宿主的类
+
+release 版经过 R8 混淆与裁剪，插件只能依赖下面这些：
+
+| 类 | 保证 |
+|---|---|
+| `aide-plugin-api-<版本>.jar` 里的类 | 名字、公开与受保护的成员（连同签名）原样保留；以后的版本只增不减 |
+| `com.google.gson.**`、`org.commonmark.**`（含 gfm 表格、删除线、任务列表、自动链接、脚注、标题锚点、YAML 扩展） | API 签名里用到，与宿主共用一份：一律用宿主的，不要打进插件 |
+| Android 与 Java 平台类 | 按设备的系统版本（minSdk 26） |
+| 其余（AIDE+ 内部的类，以及宿主打包的 androidx、Material、OkHttp、Kotlin 标准库等） | **不保证**：release 里会改名、裁掉没用到的成员，随版本变化 |
+
+- 要用别的库就把它打进插件自己的 `classes.dex`。找类的先后是：API 与共用库 → 系统类 → **插件自己的 dex** → 宿主里其余的类，
+  所以插件自带的 OkHttp、androidx、Kotlin 标准库用的是自带的那份，不会撞上宿主裁剪过的同名类。没有自带、直接用宿主库的老插件仍然找得到，但成员可能已被裁掉。
+- 交给宿主的视图可以是自带的 androidx / Material 控件，但它们的资源（布局、主题属性）不在宿主里；界面优先用平台控件或 HTML 预览。
+- 打包前可以检查：`gradlew :build-logic:checkPluginLinks -Papk=<AIDE+ 的 release 包> -Pplugins=<插件.aplug>`（需要 AIDE+ 源码）列出在那个包里链接不上的引用。
+
+### 插件自己开混淆
+
+API jar 只作为编译期依赖（R8 的 library）：实现 API 接口的方法自动保名，不要写 `-keep` 去保留 API 的类，也不要把它打进包。需要的规则：
+
+```
+-keep class com.example.hello.HelloPlugin { public <init>(); }   # 清单 entry 指向的类
+-repackageclasses 'com.example.hello'                             # 改名后的类留在自己的包里，不与宿主、别的插件重名
+-keepattributes SourceFile,LineNumberTable                        # 插件详情页的堆栈看得出位置
+```
+
+按名字查找的类（`Class.forName`、没写 `@SerializedName` 的 Gson 模型、原生代码回调）另外保留。AIDE+ 里的 Java 插件项目在
+`plugin/build.gradle` 写 `buildTypes { release { minifyEnabled true; proguardFiles 'proguard-rules.pro' } }` 后用 release 构建即可，
+入口类的规则由 AIDE+ 自动加上。用 Gradle 在电脑上构建时 API jar 写成 `compileOnly`，用 r8 命令行时写成 `--lib`。
+
+## 构建步骤（宿主 API 3）
+
+插件可以往构建流程里插自己的步骤 —— 例如为 Lua / Dart 工程做打包、代码生成、产物校验。
+
+```java
+context.registerBuildTask(new BuildTaskProvider() {       // io.github.greglee.aide.build.plugin.BuildTaskProvider
+    @Override public String id() { return "com.example.lua.package"; }
+    @Override public BuildPhase phase() { return BuildPhase.AFTER_COMPILE; }
+    @Override public String title() { return "打包 Lua 脚本"; }
+    @Override public int order() { return 0; }
+    @Override public boolean appliesTo(BuildTaskRequest request) {
+        return new java.io.File(request.projectRoot(), "src/main/lua").isDirectory();
+    }
+    @Override public String run(BuildTaskRequest request, BuildTaskContext task) throws Throwable {
+        task.output("模块 " + request.modules().size() + " 个，变体 " + request.variant());
+        for (java.io.File module : request.modules()) {
+            task.checkCancelled();          // 不调它，"停止构建"要等你跑完
+            // ... 自己的活
+        }
+        if (nothingToDo) { task.skip("没有 Lua 脚本"); return null; }
+        return null;                        // 返回非 null 的错误说明会中断整个构建
+    }
+});
+```
+
+### 可用阶段
+
+| `BuildPhase` | id | 位置 | 适合做什么 |
+|---|---|---|---|
+| `BEFORE_BUILD` | `before_build` | 构建刚开始，任何源码生成之前 | 清理产物、生成配置、校验工程 |
+| `AFTER_SOURCE_GENERATION` | `after_source_generation` | 核心库脱糖 / KSP / APT 都结束，引擎编译之前 | 再生成一批会被编译进去的源码 |
+| `AFTER_COMPILE` | `after_compile` | 引擎编译结束，资源处理与打包之前 | 校验 class 产物、生成附加文件 |
+| `AFTER_PACKAGE` | `after_package` | 打包结束、APK 已产出之后 | 在已有产物之上再生成别的产物（AAB / APKS / 按模板组装的包） |
+
+### 约定与限制
+
+- 每个步骤在构建任务列表里占一条：有状态、耗时、输出，长按可复制；"停止构建"会中断它。
+- `run` 在构建的后台线程上执行：**不要碰界面**，不要长期持有 Activity，耗时循环里要调
+  `task.checkCancelled()`。
+- 返回非 null 的错误串或抛异常都会**中断整个构建**；"这次没事可做"请调 `task.skip(原因)`
+  再返回 null，任务列表显示"已跳过"而不是"成功"。
+- `appliesTo` 返回 false 时这一步连任务条目都不出现；`appliesTo` 自己抛异常只会跳过这一步，
+  不会中断构建。
+- `id()` 必须稳定且全局唯一（建议 `<插件id>.<任务名>`），它同时是插件详情页里那个开关的键
+  （`FeatureToggles.BUILD_TASK`），用户关掉后这一步就不再执行。
+- 只允许读写工程目录与 `context.getDataDir()`。
+- **打包的中途（dex / zipalign / 签名 之间）不开放**：那一段跑在独立的 `:PackagingService`
+  进程里，那边不加载插件 dex。现有的 DEX 加固是靠 `build.gradle` 的 DSL 开关驱动的，不是直接
+  调插件对象。详见 `docs/design/pluggable-language-support.md`。
+  打包**之后**可以插，见下面的 `AFTER_PACKAGE`。
+- 没有任何已启用的构建步骤时，构建流程与未装插件时完全一致（宿主会跳过整段开销）。
+
+### 打包之后：产物与工具信息（宿主 API 5）
+
+`AFTER_PACKAGE` 和前三个阶段有两点不同：
+
+- **只有构建成功才会走到这里**，失败的构建不跑这一阶段；
+- 这一阶段的失败**不会**把构建结论改成失败，也不回滚已产出的 APK —— APK 已经是用户的成果，
+  失败只体现在你这一条步骤上。
+
+只有这个阶段的 `BuildTaskRequest` 带产物与工具信息，前三个阶段这些字段一律是 `null` / `-1`
+（那时候还没有产物），所以**必须判空**：
+
+| 方法 | 内容 |
+|---|---|
+| `apk()` | 本次产出的 APK |
+| `resourcesAp()` | aapt2 产出的 `resources.ap_`（在构建缓存目录里，不在 APK 旁边） |
+| `outputDir()` | 产物目录 |
+| `applicationId()` | 实际打进包的 applicationId |
+| `minSdk()` / `targetSdk()` / `compileSdk()` | API 级别，取不到是 `-1` |
+| `isLibrary()` | 库模块（没有可安装的 APK，AAB/APKS 这类产物也不适用） |
+| `aapt2()` | aapt2 可执行文件 |
+| `androidJar()` | 编译用的 Android boot jar |
+
+产出的附加产物用 `BuildArtifacts.register` 登记，宿主会在任务列表里给它一条，显示完整路径，
+可安装的还带安装动作：
+
+```java
+// io.github.greglee.aide.build.plugin.BuildArtifact / BuildArtifacts
+BuildArtifacts.register(BuildArtifacts.session(),
+        new BuildArtifact("com.example.bundle.aab",      // 稳定 id，建议 <插件id>.<产物名>
+                BuildArtifact.KIND_AAB,                  // KIND_APK / KIND_AAB / KIND_APKS / KIND_OTHER
+                aabFile, "App Bundle", false));          // 标题、是否提供安装动作
+```
+
+- 登记按构建会话隔离：新构建开始时上一次的登记自动失效，任务列表不会显示旧文件。
+- 文件必须真实存在，否则忽略；一次构建最多登记 `BuildArtifacts.MAX_PER_SESSION` 个。
+- `KIND_AAB` 与 `KIND_OTHER` **一律不给安装动作**，你写 `true` 也不给 —— AAB 装不到设备上。
+- `KIND_APKS` 目前登记为可安装，但宿主走的还是单包安装路径；多 split 的
+  `install-multiple` 通道还没接，接上之前不要指望那个按钮能装 `.apks`。
+
+## 工程动作（宿主 API 6）
+
+构建步骤的四个阶段都长在 `BuildService` 的构建流程上，而构建流程**只对已注册的工程类型启动**
+（Gradle / Android / Java / Web / JS / 原生可执行）。这组有构建流程的工程类型是固定的，插件声明的工程类型（见“工程类型”）
+是在终端里跑命令，不经过它，所以"不是 Android 工程"的活——比如 Lua 的打包与运行——走不到 `BEFORE_BUILD`。
+
+这类"对着一个目录做一件事"用工程动作：与构建无关，用户从**运行菜单**点一次跑一次。
+
+```java
+context.registerProjectAction(new ProjectActionProvider() {   // io.github.greglee.aide.build.plugin
+    @Override public String id() { return "com.example.lua.run"; }
+    @Override public String title() { return "Run Lua"; }      // 菜单与任务列表里显示它
+    @Override public int order() { return 0; }
+    @Override public boolean appliesTo(java.io.File projectRoot) {
+        return new java.io.File(projectRoot, "main.lua").isFile();
+    }
+    @Override public String run(java.io.File projectRoot, BuildTaskContext task) throws Throwable {
+        task.checkCancelled();
+        task.output("...");
+        return null;                    // 非 null 的错误说明会显示在任务列表里（不影响构建）
+    }
+});
+```
+
+与构建步骤的区别：
+
+- 没有阶段，不参与构建，**失败不影响任何构建结论**；
+- 由用户主动触发，不会在构建时被动执行；
+- 同样包进 `BuildTaskManager.run`，所以在任务列表里占一条，有状态、耗时、输出，"停止"能中断它；
+- `appliesTo` 返回 false（或自己抛异常）时菜单里不出现这一项；
+- `id()` 同时是插件详情页里那个开关的键（`FeatureToggles.PROJECT_ACTION`）。
+- 只要装了提供工程动作的插件，运行按钮就会先弹菜单（第一项仍是"默认构建"，执行原来的运行项），
+  所以旧行为只多一次点按。
+
+### 接管运行按钮（宿主 API 16）
+
+Node.js、Python、Lua 这类脚本工程没有构建，运行按钮在终端里执行内置的命令（如 `lua main.lua`）。动作覆盖 `runsProject()` 返回 true 时，
+它适用的脚本工程改由它运行，例如插件自带解释器：
+
+```java
+@Override public boolean runsProject() { return true; }
+```
+
+有几个这样的动作时用 `order()` 最小的；停用了就回到内置命令。插件声明的工程类型同样适用（类型没写 `run` 时就靠它运行）；
+Gradle / Java 工程的运行按钮仍是构建。
+这个方法有默认实现，旧宿主不调用它，所以不用为它提高 `minHostApi`。Lua 插件写 `aide.projectAction{ runs = true, … }`。
+
+### 在终端容器里跑脚本
+
+```java
+context.runInTerminal(projectRoot.getAbsolutePath(), "lua 'main.lua'");
+```
+
+用的是设置里"构建命令的终端环境"（系统 Shell / Termux / Linux 容器），新开一个会话，
+输出在终端里看。适合解释型语言的"运行"——那种场景需要一个真的 shell 与交互输出，
+塞进构建任务列表并不合适。
+
+**这个调用是异步的**：终端是界面组件，调用会被转到主线程，方法立刻返回，
+**不代表脚本已经跑完或跑成功**，失败只写进插件日志。插件不要根据它判断运行结果。
+
+## 文件菜单项（宿主 API 14）
+
+工程动作对着整个工程，在运行菜单里；**文件菜单项**对着一个文件或文件夹，出现在文件列表、项目文件树长按的菜单里，
+以及编辑器菜单的“代码”里（对象是当前打开的文件）。“转换为…”“用某工具格式化”“从 .proto 生成代码”这类用它。
+
+```java
+context.registerFileAction(new FileActionProvider() {         // io.github.greglee.aide.build.plugin
+    @Override public String id() { return "com.example.proto.generate"; }
+    @Override public String title() { return "Generate from .proto"; }
+    @Override public int places() { return FILE_BROWSER | EDITOR; }   // 默认就是两处都有
+    @Override public boolean appliesTo(java.io.File file, java.io.File projectRoot) {
+        return file.isFile() && file.getName().endsWith(".proto");
+    }
+    @Override public String run(java.io.File file, java.io.File projectRoot, BuildTaskContext task) throws Throwable {
+        task.output(file.getName());
+        return null;                    // 非 null 的错误说明会显示在任务列表里
+    }
+});
+```
+
+- **`appliesTo` 决定出不出现**：按文件类型、所在工程判断，不适用的文件返回 false，不要让菜单项常驻。它在主线程、每次弹出菜单时调用，
+  只看名字、扩展名和少数几个文件在不在，不遍历目录、不读大文件、不联网；抛异常当作不适用，只跳过这一项。
+- `file` 可能是文件夹（只在 `FILE_BROWSER`）；`projectRoot` 是当前工程目录，没有打开工程时为 null。
+- 执行方式与工程动作相同：`run` 在后台线程，任务列表里占一条（状态、耗时、输出），“停止”能中断它。
+- 执行前宿主先保存编辑器里没保存的内容，结束后重新读入被改过的文件并刷新文件列表，插件不用自己通知。
+- `id()` 同时是插件详情页里那个开关的键（`FeatureToggles.FILE_ACTION`）；关掉后菜单里不再出现。
+- 用了它的插件把清单的 `minHostApi` 写成 14。
+
+## 跳转（宿主 API 16）
+
+编辑器的“跳转”弹窗按名字找类、符号与文件。Java / Kotlin 的声明来自代码分析，别的语言来自语言服务器与对工程文件的扫描；
+插件可以**加自己的条目**（框架的路由、数据库表、配置项、文档标题……），也可以**改写或藏掉别处给出的条目**：
+
+```java
+context.registerGotoProvider(new GotoProvider() {             // io.github.greglee.aide.plugin.navigation
+    @Override public String id() { return "com.example.routes"; }
+    @Override public String title() { return "Routes"; }       // 显示在插件详情里
+    @Override public List<GotoItem> search(String query, File projectRoot, int limit) throws Exception {
+        List<GotoItem> out = new ArrayList<>();
+        for (Route r : routes(projectRoot))                    // 自己的数据，慢的要自己缓存
+            out.add(new GotoItem(GotoItem.Kind.FUNCTION, r.path, r.handler, r.file, r.line, 1));
+        return out;
+    }
+    @Override public boolean adjusts() { return true; }        // 默认 false；只加条目时不用写这两个方法
+    @Override public GotoItem adjust(GotoItem item, File projectRoot) {
+        if (item.name.startsWith("Dagger")) return null;       // 不显示
+        return item.detail.startsWith("com.example.generated") ? item.withPriority(-1) : item;   // 往后排；原样返回表示不改
+    }
+});
+```
+
+- `GotoItem` 不可变：`kind`（决定出现在“类”“符号”还是“文件”，以及标记）、`name`（显示并参与匹配，不含括号）、`detail`（第二行）、
+  `path`、`line`、`column`（从 1 起，`line` 为 0 只打开文件）、`length`（选中几个字符）、`library`（在工程之外，排在后面）、`priority`（大的在前，默认 0）。
+- 自己加的条目要有存在的文件，相对路径按工程根目录算；没有名称或文件不存在的会被丢掉。
+- 宿主用同一套规则（驼峰首字母、跳着匹配）匹配、高亮并和其余结果一起排序；匹配不上的也会列出，排在最后，所以 `search` 可以多给一些，最多 `limit` 条。
+- 两个方法都在后台线程调，用户每停下来一次就搜一次；超过 5 秒的结果不再等。改写按条记住，弹窗打开期间同一条只问一次。
+- 代码分析给出的 Java / Kotlin 声明 `path` 为 null（选中时才查位置），可以改名称、说明与顺序，也可以用 `withLocation` 指到别处。
+- `id()` 同时是插件详情页里那个开关的键（`FeatureToggles.GOTO_PROVIDER`）；出错只影响这个来源，记在插件详情里。
+- 用了它的 Java 插件把清单的 `minHostApi` 写成 16。Lua 插件写 `aide.gotoProvider{ … }`，先用 `hasFeature("gotoProvider")` 判断就不用提高。
+
+## 注解处理编译器（宿主 API 13）
+
+构建的“注解处理”一步（模块声明了 `annotationProcessor`）默认用内置的 ECJ 以 `-proc:only` 运行处理器。
+插件可以换上另一个编译器——例如 javac 插件（`tools/plugin/javac`）用 OpenJDK javac，Dagger、Hilt、Room
+等按 javac 设计的处理器与桌面构建的行为一致：
+
+```java
+context.registerAnnotationProcessorBackend(new AnnotationProcessorBackend() {  // io.github.greglee.aide.build.plugin
+    @Override public String id() { return "javac"; }
+    @Override public String title() { return "javac 26.0.1"; }                // 构建输出里显示
+    @Override public ClassLoader processorParent() { return javacLoader; }    // 处理器类加载器的父加载器
+    @Override public Result process(Request r) throws Exception {
+        // 像 javac -proc:only -s r.generatedDir -d r.generatedDir 那样跑一次：
+        // r.sourceRoots、r.classpath、r.androidJar、r.options（-A）、r.processors（实例）、r.sourceLevel
+        return new Result(true, "", null);   // compiled、输出文字、处理器抛出的异常（没有为 null）
+    }
+});
+```
+
+约定与限制：
+
+- 同时只用一个（先注册的）；插件停用或卸载时自动注销，回到 ECJ。
+- 宿主负责：解析与下载处理器依赖、转 dex，在父加载器为 `processorParent()` 的类加载器里按
+  `META-INF/services/javax.annotation.processing.Processor` 创建实例；调用前清空生成目录，调用后统计生成的文件、
+  把处理器写出的资源（如 `META-INF/services`）随 APK 打包。处理器看到的 `javax.annotation.processing` /
+  `javax.lang.model` 必须是这个编译器自己的那一份，所以 `processorParent()` 要返回加载编译器的类加载器。
+- `Result.crash` 非 null 时构建失败；`compiled` 为 false 只作警告（注解处理阶段的错误常因生成的类尚未出现，正式编译会再检查）。
+- 在 UI 进程的构建线程上调用，可以耗时；`BuildTaskContext` 的“停止构建”在两个模块之间生效。
+
+## 语言服务器（宿主 API 7）
+
+声明式的语言（下一节）只管着色。要补全、跳转、诊断就要一个**语言服务器**：插件说清"认哪些文件、
+命令是什么"，其余由宿主的 LSP 客户端负责（握手、能力协商、请求/响应配对、按方法自动取消、
+回应服务端请求）。
+
+编辑器里已经接上的：打开 / 编辑 / 存盘 / 关闭时同步文件（didOpen、didChange、didSave、didClose），
+诊断进问题列表，**补全**（片段展开为纯文本、光标停在第一个占位符，`additionalTextEdits` 的自动导入照常应用）、
+**转到声明**（`textDocument/definition`，取第一个结果）、**查找用法**（`textDocument/references`，含声明本身，
+结果在搜索结果面板）、**文件结构**（`textDocument/documentSymbol`，树形 `DocumentSymbol` 与平表 `SymbolInformation` 都认）
+与 **格式化**（`textDocument/formatting`；多行选区且服务器支持时改用 `rangeFormatting` 只排选中的行；整串编辑是一步撤销）。
+格式化选项：`tabSize` 取“代码风格”里该语言的缩进宽度（Java、JavaScript/TypeScript、XML、HTML、CSS、C/C++，其它语言用编辑器的制表符宽度），
+`insertSpaces` 取“用空格代替制表符”；设置“遵循 .editorconfig”打开（默认）时由文件所在目录往上的 `.editorconfig` 覆盖
+（`indent_style`、`indent_size`、`tab_width`），它写了 `trim_trailing_whitespace`、`insert_final_newline` 或 `trim_final_newlines` 时
+（宿主 API 12）一并发给服务器，没写的不发。这几项对 .lua 等内置引擎不认的后缀同样能从菜单与快捷栏用。
+语言服务器起不来（命令为空、重试到上限）或不支持某一项时退回内置的做法（内置引擎、内置解析、内置格式化），
+内置也不认的文件给出“没有结果”或“无法格式化”；命令为空时宿主每 10 秒最多再问一次，用户装好服务器后不用重启应用。
+**悬停说明**（`textDocument/hover`）显示在编辑器的符号条：光标停在标识符上时，第一个代码块当声明、第一段文档的第一句当说明；
+服务器没声明 `hoverProvider` 或起不来时退回内置引擎，没有说明时符号条不显示。
+**签名提示**（`textDocument/signatureHelp`）是符号条的参数信息：光标在调用的实参表里时显示各重载的参数（至多 4 个），
+当前参数加粗（用服务器给的 `activeParameter`），下面一行是当前参数或签名文档的第一句；参数的 label 可以是字符串，也可以是
+签名文字里的区间。请求带 `context`（光标前是声明的触发字符时按触发字符，正显示着时按再触发）；服务器没声明
+`signatureHelpProvider`、起不来或没有签名时不显示参数信息，退回悬停说明。
+
+```java
+context.registerLanguageServer(new LspServerDefinition() {   // io.github.greglee.aide.lsp
+    @Override public String id() { return "lua"; }           // 同时是插件详情页那个开关的键
+    @Override public String languageId() { return "lua"; }   // 写进 didOpen，要用规范里的标准值
+    @Override public boolean handles(String path) {
+        return LspServerDefinition.hasExtension(path, ".lua");
+    }
+    @Override public java.util.List<String> command(java.io.File projectRoot) {
+        String server = resolveServerExecutable();           // 自己决定去哪找
+        return server == null ? java.util.Collections.emptyList()
+                              : LspServerDefinition.commandOf(server);
+    }
+    // 可选：root(projectRoot)、root(projectRoot, path)、languageId(path)、initializationOptions(projectRoot)、
+    //       displayName()、handshakeTimeoutMs()、environment()、
+    //       configuration(projectRoot)、environmentVariables()（宿主 API 12，见下）
+});
+```
+
+#### 服务器配置（`workspace/configuration`，宿主 API 12）
+
+- 覆盖 `configuration(projectRoot)` 返回一个 JSON 对象（`com.google.gson.JsonObject`），宿主声明客户端能力
+  `workspace.configuration` 与 `workspace.didChangeConfiguration`，服务器发 `workspace/configuration` 时逐项回答：
+  `section` 为空时给整个对象，否则按点分路径取（`python.analysis` 取 `{"python": {"analysis": {…}}}` 里的那一层；
+  对象里正好有一个叫 `python.analysis` 的键时先取它），找不到的给 `{}`。返回 null（默认）时每项都回答 `{}`，与以前相同。
+- 配置变了（例如插件设置改了）时调 `LspClient.configurationChanged()`：宿主重新取 `configuration(projectRoot)`，
+  发 `workspace/didChangeConfiguration`（`settings` 是整个对象）。清单声明的服务器与插件设置由宿主自动处理，见“插件设置”。
+- `environmentVariables()` 返回启动服务器时额外设置的环境变量（`Map<String, String>`），宿主进程与终端环境里都生效；默认 null。
+- 旧宿主不调用这两个默认方法，服务器照常起。
+
+### 约定与限制
+
+- **`command` 返回空表示"现在起不来"**（没装、路径没配）。宿主据此跳过，不报错：
+  **语言服务器缺席只该让补全没有，不该让编辑器出问题**。所以不要在这里抛异常。
+- **平台适配不用插件管。** Android 10+ 不能 exec 应用私有目录里的文件（`error=13`），
+  而插件自带的服务器正好就在那里。宿主启动时装了一个会处理这件事的启动器
+  （`AndroidLspLauncher`：PRoot → `/system/bin/linker64` → 直接执行），插件只给一条普通的命令。
+  可执行文件的**执行位要插件自己补**（从 zip 解压出来的文件没有执行位，这时候无论怎么启动都是
+  `error=13`）。
+- **一个服务器一个定义**，`id()` 唯一；一个工程里可以同时跑多个服务器，各自独立。
+- **一个文件可以挂好几个服务器**（例如 TypeScript 服务器之外再挂一个 lint 服务器）：按注册顺序，第一个负责补全与转到声明，
+  每个都收到文件的打开 / 修改 / 存盘 / 关闭，诊断按服务器分开存、在问题列表里合并，互不覆盖。
+- **按文件给 `languageId(path)`**：一个服务器管几种文件时覆盖它（TypeScript 的 .ts / .tsx / .js / .jsx 分别是
+  `typescript`、`typescriptreact`、`javascript`、`javascriptreact`），默认用 `languageId()`。
+- **子工程各起一个服务器**：工程里有好几个包（monorepo，每个包一个 `package.json`）时覆盖 `root(projectRoot, path)`，
+  例如 `return LspServerDefinition.rootByMarkers(projectRoot, path, "package.json");`——从文件所在目录往上找最近的标记文件，
+  不会越过工程根。宿主为每个根各起一个服务器，关工程时一起关；返回工程外的目录时按工程根算。
+- **要加一项新能力（inlay hint 之类）是改宿主**，不是改插件：在 `LspFeature` 里加一条
+  （方法名 + 服务端声明它的 capability 键），再在 `LspSession` 里加一个类型化方法。
+  宿主会自己检查能力——服务端没声明就**不发请求**，发了也只是白等一次超时。
+- **服务器的原生二进制不要塞进 `.aplug`**：每个 ABI 一份、好几兆。让用户解压到
+  `getDataDir()` 下，或者允许他指一个容器里的命令名。
+- 协议与分层细节见 [../../docs/design/lsp-client.md](../../docs/design/lsp-client.md)。
+
+### 在终端环境里运行（`environment()`）
+
+Node.js、PHP、Dart 这类服务器通常装在终端环境里（Termux 的 `pkg install`、Linux 环境的 `apt`、`npm i -g`），
+插件不用自带二进制，覆盖 `environment()` 就行：
+
+```java
+@Override public String environment() { return ""; }   // "" = 构建用的终端环境（运行菜单“容器”里选的）
+@Override public java.util.List<String> command(java.io.File projectRoot) {
+    return LspServerDefinition.commandOf("typescript-language-server", "--stdio");   // 按环境里的 PATH 找
+}
+```
+
+- 返回 `null`（默认）：宿主上直接起，同上一节；`""`：构建用的终端环境，没选时是终端的默认环境；
+  其他值是环境 id（`termux`、`linux:debian` 等，见终端设置页）。
+- 宿主用与“Gradle 命令构建”相同的容器与环境变量，以 `sh -c` 先检查程序在不在，在就 `exec` 成服务器本身。
+  **程序不在时算“没装”**：补全没有、不会进入“放弃”，宿主每 10 秒最多再问一次，用户在环境里装上之后不用重启应用。
+- **工程要放在环境里路径不变的位置**（`/storage`、`/sdcard` 下的共享存储）。Linux 环境看不到应用私有目录，
+  路径对不上时服务器不起（日志里有原因）——不然服务器回来的文件 URI 对不上宿主文件。
+- 进程活着时占着那个环境，环境不会在用着的时候被替换或重置。
+- 这是宿主 API 9 之后（未发版）新加的默认方法：旧宿主不会调用它，服务器会按宿主进程去起（多半找不到程序、
+  算作起不来），不会出错。
+
+### 清单声明的语言服务器（`languageServers`）
+
+服务器装在终端环境里时，连代码都不用写：在 `aide-plugin.json` 里声明即可（纯声明插件、Lua 插件、Java 插件都能用）。
+
+```json
+"languageServers": [{
+  "id": "typescript", "name": "TypeScript",
+  "extensions": ["ts", "tsx", "js", "jsx"],
+  "languageId": "typescript",
+  "languageIds": {"tsx": "typescriptreact", "js": "javascript", "jsx": "javascriptreact"},
+  "command": ["typescript-language-server", "--stdio"],
+  "environment": "",
+  "rootMarkers": ["package.json", "tsconfig.json"],
+  "initializationOptions": {"preferences": {"quotePreference": "single"}},
+  "handshakeTimeoutMs": 20000,
+  "install": {
+    "termux": ["apt-get update", "apt-get install -y nodejs-lts", "npm i -g typescript@6 typescript-language-server",
+      "f=\"$(readlink -f \"$PREFIX/bin/typescript-language-server\")\" && sed -i \"1s|^#!/usr/bin/env |#!$PREFIX/bin/env |\" \"$f\""],
+    "apt": ["apt-get update", "apt-get install -y nodejs npm", "npm i -g typescript@6 typescript-language-server"],
+    "pacman": ["pacman -Sy --noconfirm --needed nodejs npm", "npm i -g typescript@6 typescript-language-server"]
+  }
+}]
+```
+
+| 键 | 说明 |
+|---|---|
+| `id` | 必填，小写字母开头，`[a-z0-9_.-]`，最长 40；同时是插件详情页开关的键，不能与别的服务器重复（重复时这个服务器被跳过并记为冲突） |
+| `name` | 显示名，默认同 `id` |
+| `extensions` / `fileNames` | 至少给一项；后缀不带点、不分大小写 |
+| `languageId` | 必填，写进 `didOpen` 的标准值；`languageIds` 按后缀覆盖（键必须是 `extensions` 里的） |
+| `command` | 必填，字符串数组（可执行文件 + 参数），按环境里的 PATH 找 |
+| `environment` | 可选，`""`（默认）= 构建用的终端环境，或环境 id（`termux`、`linux:debian`）；声明式的服务器总在终端环境里起 |
+| `rootMarkers` | 可选，按标记文件找子工程的根，每个根各起一个服务器（见上）；`node_modules` 与 `vendor`（Composer）里的文件按包外的目录找（2.3.5.7-alpha11 之后），跳进库文件不会另起服务器 |
+| `initializationOptions` | 可选，传给服务器；插件设置里带 `lsp` 的项会合并进来（宿主 API 12，见“插件设置”） |
+| `configuration` | 可选（宿主 API 12），JSON 对象，最大 64 KB：回答服务器的 `workspace/configuration`（见上），插件设置里带 `lsp` 的项合并进来；没写时用 `initializationOptions` |
+| `handshakeTimeoutMs` | 可选，限制在 1000～120000，默认 10000 |
+| `install` | 可选（宿主 API 11），一键安装的命令，见下 |
+| `uninstall` | 可选（宿主 API 11），移除 `install` 装上的工具，格式同 `install`，见下 |
+
+每个插件最多 16 个；清单不合法时整个插件装不上（错误显示在插件页）。服务器没装时不报错，装上之后不用重启应用。
+
+清单声明的服务器在插件详情页的“设置”里各有一行**语言服务器高级设置**（宿主 API 12）：用户可以换掉可执行文件
+（替换 `command` 的第一项）、在清单参数后面追加参数（按空白分开，含空格的用引号括起来）、加环境变量（每行一个 `NAME=value`）、
+换终端环境；保存或“恢复默认值”后宿主重启这个服务器。这些值存在插件自己的设置文件里，卸载插件时一起删掉。
+只声明 `languageServers`（没有 `languages`、`templates`）的插件也是纯声明插件；2.3.5.7-alpha11 及以前的宿主导入这种插件会报 “Missing entry”。
+
+#### 一键安装（`install`，宿主 API 11）
+
+写了 `install` 的服务器在插件详情页那一行多一个“安装”按钮：宿主把命令原样给用户看，确认后在服务器所在的终端环境
+（`environment`；为空时是构建容器，没选构建容器时是终端的默认环境）里开一个新会话运行。按包管理器各写一组命令行：
+
+| 键 | 用在 |
+|---|---|
+| `termux` | Termux 环境（`$PREFIX` 可用；`pkg` 会交互确认，写 `apt-get install -y`） |
+| `apt` | Linux 环境里有 `apt-get` 时（Debian、Ubuntu）；以 root 运行，已设 `DEBIAN_FRONTEND=noninteractive` |
+| `pacman` | Linux 环境里有 `pacman` 时（Arch）；PRoot 里宿主自动给 pacman 加 `--disable-sandbox`（版本支持时） |
+
+- 每组最多 32 行、每行最长 1000 字符；一项就是一行，不能含换行（确认框里看到的要与运行的一致）。空行忽略，不认识的键忽略。
+- 宿主在前面加 `set -e`（任何一步失败即停止），最后检查 `command` 的第一项能不能在 PATH 里找到；不要在命令里再起交互程序。
+- 系统 Shell 环境不能一键安装；Linux 环境里缺 `apt` / `pacman` 中对应的那组时，会提示看插件的 README。
+- **Termux 组里 npm（或 pip）装的脚本命令要改第一行**：AIDE+ 的 Termux 环境没有 `/usr/bin/env`（没有 termux-exec），
+  第一行是 `#!/usr/bin/env node` 的命令装上了也执行不了。像上面例子的最后一行那样，把链接指向的脚本第一行改成 `$PREFIX/bin/env`
+  （官方的 TypeScript、Python 插件都这样写）。原生程序（gopls、rust-analyzer、clangd）没有这个问题。
+- 装好后不用重启应用：服务器“没装”时宿主每隔约 10 秒再试；点“安装”时还会清掉之前的启动失败次数。
+- 旧宿主忽略这个键，插件照常导入；命令由插件作者负责，宿主不判断它们是否安全，第三方插件的确认框会写明命令来自哪个插件。
+
+#### 移除（`uninstall`，宿主 API 11）
+
+宿主记下每次一键安装（哪个服务器、装进了哪个终端环境、当时运行的命令与时间），插件详情页多一组“已安装的工具”。
+写了 `uninstall` 的服务器可以从那里移除，卸载插件时确认框里也可勾选“同时移除通过它安装的工具”：
+
+```json
+"install":   { "termux": ["apt-get install -y rust-analyzer"], "apt": ["apt-get install -y rust-analyzer"] },
+"uninstall": { "termux": ["apt-get remove -y rust-analyzer"],  "apt": ["apt-get remove -y rust-analyzer"] }
+```
+
+- 键与限制同 `install`（`termux` / `apt` / `pacman`，每组最多 32 行、每行最长 1000 字符，不能含换行）；不是对象时整个插件装不上。
+- 宿主不加 `set -e`：有的包可能已经被用户删掉了，其余的照样移除；也不检查 `command` 是否还在。运行前停掉正在运行的这个服务器。
+- 运行前同样把命令原样给用户看；只移除装进同一环境、插件写了这类环境命令的那些。
+- 没写 `uninstall`（或没有这类环境的命令）时，宿主把当时运行的安装命令列给用户，由用户自己在终端里处理；记录可以单独删除。
+- 卸载插件时记录随插件一起删除。只移除工具不会停用服务器，下次打开对应文件时服务器照常尝试启动（没装时按“没装”处理）。
+- 旧宿主忽略这个键。
+
+## 语言（宿主 API 4）
+
+在清单里声明一门语言就能让它有语法着色，**不需要写任何代码**——只有 `languages` 的插件包里连 `classes.dex` 都不用放：
+
+```json
+{
+  "id": "com.example.swift", "name": "Swift 高亮", "version": "1.0", "minHostApi": 4,
+  "languages": [{
+    "id": "swift",                        // 必填，注册表里的去重键（小写字母/数字/_/-）
+    "name": "Swift",
+    "extensions": ["swift"],              // 不带点；与 fileNames 至少要有一个
+    "fileNames": ["Package.swift"],       // 按整个文件名匹配
+    "lineComments": ["//"],
+    "blockComment": ["/*", "*/"],         // 成对出现，缺一不可
+    "nestedBlockComments": false,         // 块注释是否可嵌套（Rust、Dart 这类）
+    "strings": ["\"", "'"],                // 字符串定界符，1–3 个字符；匹配时长的优先（三引号赢过单引号）
+    "multilineStrings": false,            // 单行字符串遇到换行就结束，不会把后面整篇吞掉
+    "escape": "\\",                       // 空串表示没有转义字符
+    "keywords": "func let var if else",   // 空白分隔
+    "types": "Int String Bool",           // 可选，着类型色
+    "numbers": true,                      // 识别 0xFF、3.14、1e-10、1_000
+    "caseSensitive": true,
+
+    "grammar": "libtree-sitter-swift.so", // 可选：包内的 tree-sitter 语法库
+    "grammarLanguage": "swift",           // tree_sitter_<这个名字>，缺省用上面的 id
+    "highlights": "highlights.scm"        // 包内的高亮查询，有 grammar 时必填
+  }]
+}
+```
+
+### 带 tree-sitter 语法库（可选，更准）
+
+上面那套按注释/字符串/关键字扫描的着色对多数语言够用，但它不懂语法。插件可以再带一个
+tree-sitter 语法库，着色就改为按语法树来——函数名、类型、成员、预处理指令都能分开着色。
+
+把两个文件放在 `.aplug` 的**根目录**（不能放子目录）：
+
+| 文件 | 说明 |
+|---|---|
+| `lib*.so` | 语法库，arm64-v8a，只需导出 `tree_sitter_<语言名>`。用 NDK 编 tree-sitter 仓库里的 `src/parser.c`（有 `src/scanner.c` 就一起编）即可，**不要**链接 tree-sitter 运行时——应用自带 |
+| `*.scm` | 高亮查询，就是 tree-sitter 各语言仓库里的 `queries/highlights.scm` |
+
+捕获名用 tree-sitter 生态的约定名，按**最长前缀**退回：`keyword.function` 没有专门规则时按
+`keyword` 着色。已识别的有 `comment`（`comment.documentation` 另算文档注释色）、`string`、
+`character`、`number`、`float`、`boolean`、`constant`、`keyword`、`conditional`、`repeat`、
+`include`、`type`、`class`、`constructor`、`function`、`method`、`namespace`、`property`、
+`field`、`parameter`、`attribute`、`operator`、`punctuation`、`preproc`、`define`、
+`annotation`、`decorator`。不认识的捕获名只是没有颜色，不会报错；`variable` 刻意不着色
+（整篇都涂反而看不出结构），以 `_` 开头的捕获按约定跳过。
+
+几点要知道：
+
+* **语法库装不上就退回词法着色**，所以 `keywords` 等项仍然值得写；失败原因在插件详情与 AIDE+ 日志里。
+* ABI 必须落在 `[13, 15]`（应用自带的运行时是 tree-sitter 0.25）。语法库与运行时互不依赖符号，
+  所以同一个 `.so` 可以跨运行时小版本复用。
+* 语法库**装上就不卸载**：卸载后残留指针会直接杀掉进程。停用插件只是不再用它着色，
+  内存里那一份留到进程结束。
+* 单个文件超过约 200 万字符不走语法层；单次解析超过 1.5 秒按超时退回。
+* 语法库与查询各自不超过 32 MB，安装时解到插件数据目录（`dlopen` 不认 zip 里的条目）。
+
+用 Java 写的插件也可以在 `onLoad` 里注册：
+
+```java
+context.registerLanguage(new LanguageSupport.Builder("swift").name("Swift")
+        .extension("swift").lineComment("//").blockComment("/*", "*/")
+        .stringDelimiter("\"").escape('\\')
+        .words("func let var if else", "Int String").build());
+```
+
+### 约定与限制
+
+* **内置语言优先。** `.py`、`.lua`、`.go`、`.rs`、`.sh`、Makefile 等已由内置语言认领；`.java`、`.kt`、`.xml`、`.js`、`.css`、`.html`、
+  `.gradle`、`.json`、`.yaml`、`.toml`、`.smali`、C/C++ 等由内置代码模型着色与分析，同样算内置认领。
+  声明的这些后缀会被跳过并记为冲突（插件页与详情页显示），其余后缀照常生效；全部被占时这门语言不注册。
+  `.ts`、`.tsx`、`.dart` 例外：内置的只是关键字级别的兜底，插件声明它们（通常带 tree-sitter 语法库与语言服务器）时由插件接管。
+* **两个插件不能抢同一个后缀。** 先注册的赢，后来的那几个后缀被跳过并记为冲突。
+* **已打开的项目要刷新一次**才会为这些文件选中模型：文件模式是项目打开时读的，与 TextMate 语法映射同理。
+* 一个插件最多声明 16 门语言，每门最多 40 个后缀 / 40 个文件名 / 2000 个关键字。
+* 只有词法着色：没有补全、错误检查与跳转。需要那些能力得走语言服务，不在本接口内。
+* 着色按注释 → 块注释 → 字符串 → 数字 → 关键字/类型 → 分隔符/运算符的顺序判断，产出的颜色与应用主题一致。
+
+## 新建项目模板（宿主 API 8）
+
+插件可以往“新建项目”页加模板，和内置模板一起按分类列出，卡片副标题标明来自哪个插件；插件停用或卸载后模板随之消失。
+插件模板不会覆盖内置模板或用户在 `template.json` 里配置的模板，同名时各自保留、插件的排在后面，也不能在新建项目页编辑。
+
+**清单声明**（Lua 插件、纯声明插件、Java 插件都能用，不写代码）：
+
+```json
+"minHostApi": 8,
+"templates": [
+  {
+    "name": "Hello Compose",                 // 必填，显示名，≤ 80 字
+    "zip": "templates/hello-compose.zip",    // 必填，插件包内的模板 zip（相对路径，不能含 ..、\、: 或以 / 开头）
+    "description": "Compose + Material 3 起步工程",   // 可选
+    "category": "android",                   // 可选：android、console、library、native、web、game、samples、other
+    "technology": "Kotlin/Compose",          // 可选（2.3.5.7-alpha11 之后）：新建项目卡片上的技术标签，/ 显示为 ·，≤ 60 字；
+                                             //   不写时按 id 推断，web 分类显示 HTML / CSS / JavaScript，看不出来时不显示
+    "package": true,                         // 可选：是否要求填写包名；默认 console / web 以外都要
+    "module": "app",                         // 可选：默认模块名（多模块工程的主模块）
+    "open": ["app/src/main/java/MainActivity.kt"]     // 可选：创建后打开的文件（相对工程根目录），≤ 20 个
+  }
+]
+```
+
+每个插件最多 32 个模板；导入时检查 `zip` 指向的条目确实在包里。只有 `templates` 的插件也是纯声明插件，不需要 `entry` 与 `classes.dex`。
+
+**Java 插件**也可以在 `onLoad` 里注册（例如模板 zip 在运行时生成）：
+
+```java
+context.registerProjectTemplate(ProjectTemplate.builder("com.example.hello:demo", "Demo")
+        .description("示例工程").category("android").needsPackage(true).defaultModule("app")
+        .source(() -> context.getContext().getAssets().open("demo.zip"))   // 每次创建都会重新打开
+        .build());
+```
+
+模板 id 要全局唯一，建议用 `<插件 id>:<名称>`；清单声明的模板 id 由宿主生成为 `<插件 id>:<name>`。
+
+**zip 内容**与内置模板相同：工程根目录的文件直接放在 zip 根下；包名与工程名的替换规则同内置模板
+（`template.json` 里可配置的选项也同样适用，见内置模板）。
+
+## 工程类型（宿主 API 16）
+
+让某种文件夹能在首页列出、打开成项目、点运行，与内置的 Node.js、Python、Go 等脚本工程一样。只写清单，不用代码：
+
+```json
+"minHostApi": 16,
+"projectTypes": [
+  {
+    "id": "zig",                              // 必填，小写字母、数字、. _ -，≤ 40 字，插件内唯一
+    "name": "Zig",                            // 必填，显示名，≤ 60 字
+    "names": {"zh-CN": "Zig 项目"},            // 可选：各语言的名称
+    "files": ["build.zig", "*.nimble",        // 必填，1～16 条，满足一条就算这种工程；* 只能用在文件名里
+              {"file": "package.json", "contains": "\"electron\""}],   // 文件开头 64 KB 里要有这段文字
+    "run": "zig build run",                   // 运行按钮在终端环境里执行的命令（一行）；不写时要靠“接管运行按钮”的工程动作
+    "install": {"run": "zig build --fetch", "when": ".zig-cache"},   // 可选：装依赖；when 这个路径不在时运行前先装，不写 when 就只在菜单里
+    "commands": [                             // 可选，≤ 16 条：运行菜单里的其他命令
+      {"id": "test", "title": "Run tests", "titles": {"zh-CN": "运行测试"}, "run": "zig build test"}
+    ],
+    "preview": "http://localhost:8080/",      // 可选：运行菜单里的“在浏览器中打开”，http(s)
+    "runtimes": [                             // 可选，≤ 8 个：要用的程序
+      {
+        "command": "zig",                     // 必填，程序名
+        "name": "Zig",                        // 可选，显示名
+        "version": "zig version",             // 可选，输出版本号的命令；默认 <command> --version
+        "min": "0.13",                        // 可选，最低版本
+        "optional": false,                    // 可选：true 时没装也不拦着运行
+        "install": {                          // 可选：各种终端环境里的安装命令，写法同“清单声明的语言服务器”的 install
+          "termux": ["apt-get update", "apt-get install -y zig"],
+          "pacman": ["pacman -Sy --noconfirm --needed zig"]
+        }
+      }
+    ],
+    "ignore": [".zig-cache", "zig-out"]       // 可选，≤ 32 个：文件搜索与分析跳过的顶层目录
+  }
+]
+```
+
+- 一个插件最多 8 种。Gradle、Android 与 NDK 工程总按内置的打开；其余的插件类型排在内置的脚本工程前面，所以可以把自己的框架从普通的
+  Node.js、Python 工程里分出来（像上面的 `contains`）。几个插件都认得时用先加载的。
+- 认工程只看标记文件，不运行插件代码，所以在首页、最近项目与插件进程没起来时都认得；停用或卸载插件后不再认得。
+- 工程的图标用插件的 `icon`。`runtimes` 显示在项目详情、插件详情的“运行环境”里：装没装、什么版本、够不够最低版本，能一键安装；
+  运行前缺少必需的程序会提示安装。
+- **要自己的运行方式**（插件自带解释器、打包后再运行）时，登记 `runsProject()` 返回 true 的工程动作（见“接管运行按钮”）：它适用的工程由它运行，`run` 命令不再执行。
+- 类型的全局标识是 `<插件 id>/<类型 id>`。
+- **工程记得要用什么插件。** 从插件的模板新建工程时，会在工程里写 `.aide/plugins.json`（只提供模板的插件不算）：
+
+  ```json
+  {"format": 1, "plugins": [{"id": "com.example.zig", "name": "Zig"}], "projectType": {"key": "com.example.zig/zig", "name": "Zig"}}
+  ```
+
+  用插件的工程类型打开过的文件夹，AIDE+ 只在自己的设置里记一份，不往里面写文件，你可以自己加上这个文件。
+  换了设备或卸载了插件，再打开这个工程时会说明缺哪个插件，可以去仓库安装、启用停用了的插件，或者继续当普通文件夹打开；不会自动安装。
+  这个文件适合提交到 Git。
+
+## 学习入口与引导模式（宿主 API 10）
+
+课程、教程、练习集这类插件需要两样东西：一个让用户找到它的入口，以及在编辑器里“带着学员一步一步做”的模式。
+宿主提供的都是通用接口，内置的“交互式课程”插件（AIDE 原有的 Java / JavaScript / 网页 / Android 课程，见下文“内置插件”）就是用它们写的。
+
+### 学习入口
+
+```java
+context.registerLearningProvider(new LearningProvider() {        // io.github.greglee.aide.plugin.learn
+    @Override public String id() { return "com.example.kata.learn"; }
+    @Override public CharSequence title(Context c) { return "Kata"; }
+    @Override public List<LearningTopic> topics(Context c) {     // 可以直接开始的主题；lessonCount 为 0 表示只有资料
+        return Collections.singletonList(new LearningTopic("kata_java", "Java Kata", R.drawable.icon, 12));
+    }
+    @Override public void open(Activity a, String topicId) { /* 打开自己的页面；topicId 为 null 时打开总览 */ }
+    @Override public void start(Activity a, String topicId) { /* 直接开始：通常调 GuidedSessions.enter */ }
+});
+```
+
+有提供者时：编辑器主菜单出现“学习”、首页插件页的工具宫格出现“学习”；进入编辑器且没有打开项目时的“学习 / 专家模式”选择里列出这些主题；
+内置模板里带课程链接的（如“Java 应用”链到 `course_java`）会打开认领这个主题 id 的提供者。没有提供者时这些入口都不出现。
+方法都在主线程调用，要很快返回。
+
+### 引导模式
+
+引导模式下主界面交给一个会话：只显示会话要的项目与文件、编辑区上方显示提示条（标题、进度、任务说明、一个按钮、出错说明、指向代码的提示箭头），
+运行键与菜单（运行、重新开始）按会话的意思工作；“退出课程”由宿主提供，随时可用。
+
+```java
+context.registerGuidedSessionProvider(new GuidedSessionProvider() {   // io.github.greglee.aide.plugin.guided
+    @Override public String id() { return "com.example.kata.session"; }
+    @Override public GuidedSession resume(Context c) { return new KataSession(loadMyProgress()); }  // 返回 null 时宿主退出引导模式
+});
+// 用户点“开始”后：
+GuidedSessions.enter(activity, "com.example.kata.session");   // 宿主记下提供者、切换并重建主界面，然后 resume → attach
+```
+
+- **生命周期**：`enter` → 主界面重建 → `resume(context)` 取回会话 → `attach(host)`（主界面每次重建都会再来一次）→ … → `detach()`。
+  宿主只持久化“是哪个提供者”，会话自己的进度由插件保存；系统回收后恢复主界面时同样 `resume`。`GuidedSessions.exit(activity)` 回到普通模式；
+  用户关闭应用后重新打开、或从首页打开别的项目时，宿主也回到普通模式，再次 `enter` 时接着上次的进度。
+  接替旧功能的插件可以在 `onLoad` 里调 `GuidedSessions.claimPendingMode(context, id)`：主界面还开着引导模式、宿主却没有记下提供者时
+  （升级前停在原学习模式的用户），由它接手；已经记下了别的提供者时不变。
+  插件停用或卸载时若正在用它，宿主退出引导模式，已经打开的项目照常可用。
+- **`GuidedHost`**（`attach` 到 `detach` 之间有效）：`openProject`、`openFile`、`setFileText(path, text, hintMarkers...)`
+  （写入文件；`hintMarkers` 里的串从文字里删掉、原位置记成提示箭头，序号即下标）、`getFileLines`（含未保存的修改）、`reloadChangedFiles`、
+  `filesChanged`、`saveAll`、`showPanel(GuidedPanel)`、`isHintVisible`（学员还没点过箭头）、`build()`（构建并运行当前项目）、`refresh()`、`exit()`；
+  宿主 API 11 起还有 `preview(path)`（不经构建，在宿主的预览页里显示文件：布局 XML 在布局设计器的只读预览里，网页在网页预览里；
+  页面上的通过卡片用 `step()` 的说明与按钮文字，“继续”回到 `onAdvance()`，自由练习里只预览）与 `openDesigner(path)`（布局 XML 在布局设计器里
+  做这一步：上方任务条显示课时标题与 `step().designerTask`，按钮是 `runLabel()`；点按钮时保存布局并回到 `onPrimaryAction()`，
+  自由练习里另有运行按钮回到 `onRun()`）。
+- **`GuidedSession`**：`title()`（操作栏图标与两段标题）、`step()`（当前这一步给宿主运行页面的说明：期望输出、通过 / 未通过的说明、
+  要直接预览的文件、按钮文字、朗读语言）、`actionLabel()` / `runLabel()`、`isEditable(path)`、`isFreePractice()`、`hasMultipleFiles()`；
+  回调 `onPrimaryAction()`（提示条按钮）、`onRun()`、`onRestart()`、`onAdvance()`（这一步通过）、`onRetry()`、`onBuildFailed()`、
+  `onEntryPointMissing()`、`onPassedInBackground()`、`onHintTapped()`、`onNavigateUp(activity)`。全部在主线程。
+- **运行由宿主按项目类型完成**：会话调 `host.build()` 后，Java / C++ 控制台程序在输出页里运行，输出与 `step().expectedOutput` 比较；
+  网页在网页预览里打开；Android 应用安装后等它启动（应用包名以 `com.aide.trainer.` 开头时，编译器在 `onCreate` 里插入启动回执）；
+  `step().previewFile` 是布局 XML 时构建成功后不安装，直接在布局设计器的只读预览里显示它（宿主 API 11 起；之前是旧的布局预览页）。
+  网站项目的“运行”在网页预览里打开首页、页面载入后通过（宿主 API 11 起不再用旧的网页设计页）。
+  结果与学员点的按钮回到 `onAdvance()` / `onRetry()`，编译错误回到 `onBuildFailed()`。编辑器操作栏的“设计”在引导模式下打开 `openDesigner` 的任务模式。
+  输出页的音效与朗读开关是默认偏好里的 `trainer_sound`（默认开）与 `trainer_voice`（默认关）。
+- 引导模式的开关仍是原学习模式的偏好（`TrainerMode`），底包很多界面按它调整，第三方插件不要直接改它，用 `enter` / `exit`。
+
+### 打开项目与新建项目
+
+`context.openProject(activity, directory)` 在编辑器里（普通模式）打开一个项目目录，`context.openNewProject(activity)` 打开“新建项目”。
+例如课程的示例项目解开后用前者打开。
+
+### 内置插件
+
+随应用发布的插件（`PluginManager.registerBuiltin`，宿主启动时登记）：代码在应用里，同样只经 `PluginContext` 接入宿主，
+在插件页里和第三方插件一起列出（标“内置插件”），可以停用（停用后它的注册全部移除），不能卸载；第三方插件不能使用它们的 id。
+清单可选的 `names`（与 `descriptions` 同样的语言键）给出各语言的名称。目前内置的是 `io.github.zeroaicy.aide.course`（交互式课程）。
+
+## 课程包（宿主 API 11）
+
+只想提供**课程内容**的插件不用自己写学习页、判题和进度：把课程定义、文字、课时模板、示例与图标放进插件包里注册成“课程包”，
+内置的课程引擎（“交互式课程”插件）负责列出、上课（引导模式）、判题、记进度，课程和内置课程一起出现在“学习”的课程列表里
+（按来源分组：“内置课程”与各插件名；课程页第一行写着来自哪个插件、哪个版本）。内置的 Java / JavaScript / 网页 / Android / 游戏 / NDK
+课程本身就是引擎的“第一方课程包”（应用 assets 里的 `trainer/course-pack.json`），格式与下面相同，只是文字来自宿主的字符串资源。
+“交互式课程”插件被停用时，所有课程（包括插件提供的）都不可用。
+
+### 注册
+
+- **清单声明**（Lua 插件、Java 插件、纯声明插件都能用，不写代码）：`"coursePacks": ["courses"]`，每项是插件包里的一个目录
+  （空串或 `.` 是包的根目录），最多 8 个，目录里必须有 `course-pack.json`（导入时检查）。只有 `coursePacks` 的插件是纯声明插件。
+- **Java**：`context.registerCoursePack("courses")`；内容不在插件包里（例如运行时下载到 `getDataDir()`）时实现
+  `plugin.course.CourseSource`（按相对路径打开文件），用 `context.registerCoursePack(source, "course-pack.json")` 注册。
+- **Lua**：`aide.coursePack("courses")`；注册前可用 `aide.hasFeature("coursePack")` 判断宿主是否支持。
+
+插件停用或卸载时宿主自动注销课程包；`plugin.course.CoursePacks` 是已注册的课程包（宿主内部用，插件不需要直接调）。
+
+### 目录结构
+
+```
+courses/
+  course-pack.json        课程包清单（必需）
+  strings.json            文字表（可选，课程文件里 @string/名字 从这里取）
+  hello.xml               一门课程（格式同内置课程，见下）
+  templates/console.zip   课时模板（Files 的 template="console"）
+  samples.zip             示例项目（可选，每个示例是 zip 里的一级目录）
+  icon.png                课程图标（可选）
+```
+
+包里的路径都相对于课程包根目录：不能含 `..`、`.`、空段、反斜杠、冒号或 NUL，不能以 `/` 开头或结尾，≤ 240 字。
+
+### course-pack.json
+
+```json
+{
+  "format": 1,                          // 可选，目前只有 1；更高的版本由以后的宿主读
+  "defaultLanguage": "en",              // 可选：文字表 default 与课程文件里直接写的文字的语言（朗读用），缺省 en
+  "strings": "strings.json",            // 可选：文字表的路径，缺省 strings.json（没有这个文件就没有文字表）
+  "courses": [ {                        // 1～32 门
+    "id": "hello",                      // 必填，[A-Za-z0-9_.-]，≤ 64 字，包内唯一；对外的课程 id 是 <插件 id>:hello
+    "file": "hello.xml",                // 必填，课程文件
+    "order": 100,                       // 可选，同一来源里的排序（小的在前），缺省 1000；插件课程排在内置课程后面
+    "templates": "templates/",          // 可选，课时模板前缀：template="x" 对应 <前缀>x.zip，缺省 templates/<id>_
+    "samples": "samples.zip",           // 可选，示例 zip；"a.zip!/dir/" 表示 zip 里 dir/ 下的一级目录才是示例
+    "icon": "icon.png"                  // 可选，PNG / JPEG / WebP，≤ 512 KB（缩到 192 像素）；也可写在 <Course icon>
+  } ]
+}
+```
+
+### 课程文件
+
+一门课程是一个 XML 文件（AIDE 原有的课程格式；根元素之前不能有 DOCTYPE / 实体声明）。元素按“直接子元素”读，`Files`、`Run`、
+`ExpectedOutput`、`CodeHint*` 取第一个同名后代。标“文字”的属性按下一节解析与本地化，其余属性原样使用。
+
+| 元素 | 属性 | 说明 |
+|---|---|---|
+| `<Course>` | `title`（文字）、`full_title`、`code_section`、`explore_section`、`code_template`（文字）、`icon`、`release_date`（`yyyy-MM-dd`） | 根元素。`title` 按最后一个空格分成两段作操作栏的两行（“Java 技能”）。子元素：课程级 `<Files>`、`<Sample>*`、`<Lesson>*` |
+| `<Files>` | `template`、`template2`（模板名，`[A-Za-z0-9_.-]`）、`package_name`（包名后缀，学员应用包名是 `com.aide.trainer.<后缀>`）、`project_name`、`open_path`（打开的子目录） | 课时项目：开始一课时把模板解到课时目录。子元素 `<CodeFile name="Main.java"/>`：课时的代码文件（第一个是默认的练习文件）。课时里也可以有自己的 `<Files>` |
+| `<Lesson>` | `id`（插件课程包**必填**，`[A-Za-z0-9_.-]`，课程内唯一，进度按它保存）、`title`、`description`、`section`（文字）、`example`（原样，加粗显示在说明后）、`release_date` | 一课。`section` 非空时课程页在这一课前显示分段说明；发布 60 天内且没学完的课标“新”。子元素 `<Exercise>*`（没有时补一个空练习） |
+| `<Exercise>` | `task`（文字，提示条上的任务）、`designer_task`（文字，在布局设计器里显示的任务）、`code_file`（这一步编辑的文件，缺省第一个 CodeFile）、`level`（1～5，难度；不写表示最后的自由练习） | 一步。第一步的任务前自动加上课时说明；最后一个练习是自由练习（可以随便改、运行，进入下一课前提示） |
+| `<SourceCode>` | `code_file`（写入哪个文件，缺省练习的文件） | 这一步开始时写入文件的代码（CDATA）。占位：`$code_hint$`、`$code_hint_1$`～`$code_hint_10$` 是提示箭头的位置，`$package_name$`、`$project_name$`，`$space$` 删掉（用于保留首行空白） |
+| `<ExpectedCode>` | `fail`（文字，不满足时的说明）、`count`（-1 至少一次，缺省；0 不能出现；n 恰好 n 次）、`start_line` / `end_line`（只看这些行，从 1 起）、`match`（`text` 缺省 / `regex`） | 判题规则，见“判题”。可以有多条，按顺序检查，第一条不满足的给出说明 |
+| `<ExpectedOutput>` | `fail`、`hint`（文字） | 运行输出应为元素里的文字（控制台程序，宿主输出页比较）；`hint` 在再试一次时追加到任务后 |
+| `<Run>` | `success`（文字，通过时的说明）、`success_duration`（秒，1～600，缺省 10）、`file`（直接预览的文件，见下） | 这一步要运行：代码检查通过后由宿主构建并运行项目 |
+| `<CodeHint/>`、`<CodeHint_N/>` | — | 提示箭头指向 `$code_hint$` / `$code_hint_N$` 的位置。难度 1 的练习要先点过箭头才算完成 |
+| `<Sample>` | `id`（示例 zip 里的目录名，`[A-Za-z0-9 _.-]`）、`title`、`description`（文字）、`project_dir`（要打开的子目录）、`release_date` | 示例项目：解到应用私有目录后以普通模式打开；示例 zip 里没有的不列出。子元素 `<CodeFile>` |
+
+### 文字与本地化
+
+- 文字属性可以直接写文字，也可以写 `@string/名字 参数1 参数2 …`：按界面语言取一条文字，空格分开的参数代入 `%1$s`、`%2$s`。
+  内置课程取宿主的字符串资源；**插件课程包取包里的文字表 `strings.json`**（写法相同，名字 `[A-Za-z0-9_.]`）：
+
+  ```json
+  { "default": { "hello_title": "Hello Skills", "hello_task": "Change the text to %1$s." },
+    "zh-CN":   { "hello_title": "你好 技能",    "hello_task": "把文字改成 %1$s。" },
+    "de":      { "hello_title": "Hallo Kurs" } }
+  ```
+
+  选表：界面语言的完整标签（`zh-CN`）→ 语言（`zh`）→ 同语言的其它地区 → `default`；选中的表里没有这一条时用 `default` 的。
+  文字按 `String.format` 代入参数，**字面的百分号写 `%%`**。解析不了的引用原样显示。最多 20 种语言、2 万条、每条 16 K 字，文件 ≤ 1 MB。
+- 之后统一做课程的轻量标记：`'_文字_'` 斜体、`!_文字_!` 粗体、单个下划线是空格、两个下划线是一个下划线、`\n` 换行，尖括号转义（按 HTML 显示）。
+- 朗读语言：引用的文字在选中的表里有译文时是界面语言，否则是 `defaultLanguage`（内置课程是英语）。
+
+### 判题
+
+1. **代码检查**（提示条按钮“继续 / 运行”时）：
+   - `<ExpectedCode>`（`match="text"`）：比较前去掉所有空格与 Tab，空行不参与；某行包含期望代码算一次，期望代码跨行时从某行开头、后面若干非空行连起来能拼出也算一次。
+   - `<ExpectedCode match="regex">`：在第 `start_line`～`end_line` 行的原文（不去空白，用换行连起来）里数匹配次数（多行模式，`^ $` 按行），次数规则同上。
+     正则要能在 Android 的 ICU 上编译：右花括号要写 `\}`，左花括号只能开始 `{2}`、`{1,3}` 这类数量词，不能用 `\p{java…}`、`i m s x` 以外的内嵌标志和嵌套字符类；
+     ≤ 300 字，不能“数量词套不限上限的数量词”（如 `(a+)+`、`(.*)*`），不限上限的数量词最多 6 个。只看这几行的前 64 K 字、最多数到 1000 次，
+     执行超过 300 毫秒算不通过。不合格的正则在读课程时就报错（课程包的这门课不列出，课程列表里显示原因）。
+   - 难度 1 且有 `<CodeHint>` 的练习：学员还没点过提示箭头时不通过。
+2. **运行**（`<Run>`）：代码检查通过后宿主按项目类型构建并运行——控制台程序在输出页里运行、输出与 `<ExpectedOutput>` 比较；网页在网页预览里打开；
+   Android 应用安装后等它启动（包名以 `com.aide.trainer.` 开头时编译器插入启动回执）；`file` 是布局 XML 时在布局设计器的只读预览里显示
+   （见“引导模式”的宿主预览）。**课程没有执行命令的能力**：只能触发宿主现有的这些运行方式。
+3. 没通过时按难度记失败分（`6 - level`，难度不写的不计），一课累计超过 10 分时提议跳过这一课；学完一课时按平均每个练习的失败分记星级（每 1.5 分少一颗）。
+
+### 课时项目与示例
+
+- 开始一课时把模板（`<模板前缀><template>.zip`，再加 `template2`）解到课时目录：条目名与文本文件（`.java .xml .c .cpp .h .html .css .js` 等）里的
+  `$project_name$`、`$package_name$`（路径里换成目录）、`$package_name_jni$` 换成课时的项目名与包名，`$flavor_name$` 去掉，文本统一为 LF；
+  **已有的文件不覆盖**（学员改过的代码保留到“重新开始”）。条目不能解到课时目录以外（`..`、绝对路径、盘符、符号链接都拒绝），最多 4096 个条目、共 64 MB。
+- 课时目录是应用私有目录下的 `Lessons/<插件 id>/<课程 id>/<课时 id>`，示例目录是 `Samples/<插件 id>/<课程 id>/<示例 id>`（内置课程沿用原来的 `Lessons/<课时 id>`、`Samples/<示例 id>`）。
+
+### 进度、停用与升级
+
+- 进度按（插件 id、课程 id、课时 id）保存：插件课时的进度键是 `<插件 id>/<课程 id>/<课时 id>`，不同插件、不同课程的同名课时互不影响。
+- 插件停用或卸载：课程从列表里消失，**进度保留**；正在上它的课时宿主退出引导模式，课时项目作为普通项目留在编辑器里；
+  以后插件回来，从课程页接着上。进程重启时当前课时所在的包不在了，同样回到普通模式。
+- 插件升级：课时按 id 对应——id 不变的课时保留进度与成绩（练习变少时当前练习落到最后一个），删掉的课时进度留着但不显示，新课时从头开始；
+  课时目录里已有的文件不被新模板覆盖。课时内容大改、旧进度不再适用时，给它换一个新的 id。
+
+### 限制（课程包是不可信输入）
+
+清单 ≤ 64 KB；课程文件 ≤ 2 MB；每门课 ≤ 200 课时，每课 ≤ 100 个练习，每个练习 ≤ 20 段代码、≤ 50 条判题规则，≤ 50 个示例，≤ 20 个代码文件；
+文字属性 ≤ 16 K 字、代码 ≤ 256 K 字；包名、项目名、打开路径、文件名都要是安全的相对路径。不合格的课程包或课程不列出，
+课程列表下方显示“来源：原因”，不影响其它课程，也不会让应用崩溃。
+
+### 最小示例
+
+插件包（Lua 插件或纯声明插件都行）：
+
+```
+aide-plugin.json      {"id": "com.example.kata", "name": "Kata", "coursePacks": ["courses"], "minHostApi": 11}
+courses/course-pack.json
+courses/strings.json
+courses/hello.xml
+courses/templates/console.zip      里面是 Main.java（一个空的 Java 控制台项目）
+```
+
+`courses/course-pack.json`：
+
+```json
+{ "courses": [ { "id": "hello", "file": "hello.xml", "templates": "templates/" } ] }
+```
+
+`courses/hello.xml`：
+
+```xml
+<Course title="@string/title" code_template="@string/template">
+    <Files template="console" project_name="Kata">
+        <CodeFile name="Main.java" />
+    </Files>
+    <Lesson id="first" title="@string/first" description="@string/first_description">
+        <Exercise task="@string/first_run" level="1">
+            <SourceCode><![CDATA[
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Hello$code_hint$ World");
+    }
+}
+            ]]></SourceCode>
+            <Run success="@string/first_ran" />
+        </Exercise>
+        <Exercise task="@string/first_change '_Hi_World_'" level="4" code_file="Main.java">
+            <CodeHint />
+            <ExpectedCode match="regex" fail="@string/first_fail"><![CDATA[println\(\s*"Hi World"\s*\)]]></ExpectedCode>
+            <ExpectedOutput fail="@string/first_output_fail">Hi World</ExpectedOutput>
+            <Run success="@string/first_ran" />
+        </Exercise>
+        <Exercise task="@string/first_free" />
+    </Lesson>
+</Course>
+```
+
+`courses/strings.json` 给出 `title`、`template`、`first`、`first_description`、`first_run`、`first_ran`、`first_change`（含 `%1$s`）、`first_fail`、
+`first_output_fail`、`first_free` 的 `default` 与各语言文字。完整的可运行示例见示例插件的 `courses/`（文末“示例”）：
+`ini-viewer` 在 Lua 里注册，`markdown-mark` 只写清单的 `coursePacks`。
+
+## Markdown 页面文件（宿主 API 11）
+
+Markdown 扩展在 `contribute` 里用 `page.script(path)` / `page.stylesheet(path)` 加载的脚本与样式表，默认来自应用的 `assets/markdown/`。
+宿主 API 11 起插件也能提供这些文件（`io.github.greglee.aide.markdown.MarkdownAssets`），扩展照样按相对路径引用：
+
+- **清单声明**（Java 插件、Lua 插件、纯声明插件都能用，不写代码）：`"markdownAssets": "markdown"`，插件包里的一个目录（不能是包的根目录）。
+  导入时检查：至少 1 个、最多 64 个文件，单个不超过 16 MB、合计不超过 32 MB，路径每段只用字母、数字与 `. _ -`。
+  加载时宿主把它们解到插件数据目录（CRC 不变就不重解），按目录内的相对路径提供：包里的 `markdown/mermaid/mermaid.min.js`
+  就是页面里的 `mermaid/mermaid.min.js`。只有 `markdownAssets` 的插件是纯声明插件。
+- **代码注册**（Java 插件）：`context.registerMarkdownAsset("myext/chart.js", file)`，`file` 一般放在 `getDataDir()` 里（从包里解出或自己生成）。
+- 只能新增文件：不能替换应用自带的 `assets/markdown/` 文件，也不能与别的插件提供的同名（同名的那个文件被跳过并记为冲突，
+  其余文件照常提供）；停用或卸载时移除。
+- 页面用 `file://` 地址加载这些文件，只有允许脚本的页面（编辑器预览、文件查看器）会用到；外来内容（`safePage`）不加载任何脚本。
+- 内置的 Mermaid 扩展：有插件提供 `mermaid/mermaid.min.js`（完整版）时改用它，否则用应用自带的 `mermaid/mermaid.tiny.js`
+  （不含思维导图与架构图，这两种图显示安装提示与原文）。`tools/plugin/mermaid/` 就是提供完整版的纯声明插件。
+
+## 插件设置（宿主 API 12）
+
+清单里的 `settings` 声明插件的设置项，宿主在插件详情页的“设置”分组里显示它们：开关就地切换，文字、数字、选项与路径点开对话框改，
+改过的项行尾“更多”菜单里可以“恢复默认值”。值存在插件自己的设置文件（`plugin_settings_<id>`）里，卸载插件时删掉，
+不写应用的设置。
+
+```json
+"settings": [
+  {
+    "key": "typeCheckingMode",
+    "type": "enum",
+    "default": "standard",
+    "title": {"en": "Type checking", "zh-CN": "类型检查"},
+    "summary": "How strictly Pyright checks types",
+    "options": [
+      {"value": "off", "title": {"en": "Off", "zh-CN": "关闭"}},
+      "basic", "standard", "strict"
+    ],
+    "lsp": "python.analysis.typeCheckingMode",
+    "lspTarget": "configuration"
+  },
+  {"key": "maxProblems", "type": "number", "default": 100, "min": 1, "max": 1000, "title": "Maximum problems"}
+]
+```
+
+| 键 | 说明 |
+|---|---|
+| `key` | 必填，字母开头，字母、数字、`_ . -`，最长 64；同一插件里不能重复 |
+| `type` | 必填：`boolean`、`string`、`number`、`enum`、`path`（文件或目录的路径，按文字存） |
+| `default` | 可选，类型要对；没写时 boolean 为 false、number 为 0（有范围时取范围内最近的）、enum 为第一个选项、string 与 path 为空串 |
+| `title`、`summary` | 字符串（各语言通用）或按语言的对象（`zh-CN` → `zh` → 同语言其它地区 → `en` → 第一个）；没有 title 时显示 key |
+| `options` | enum 必填，1～64 项；字符串或 `{"value", "title"}` |
+| `min`、`max` | 可选，number 的范围 |
+| `lsp` | 可选，点分路径：把值带给插件的语言服务器（见下） |
+| `lspTarget` | 可选：`all`（默认，initializationOptions 与 workspace/configuration 都带）、`configuration`、`initializationOptions` |
+| `restart` | 可选，true 时改了以后重启插件的语言服务器，而不是发 didChangeConfiguration |
+
+- 最多 64 项；文字最长 4000、标题最长 200。清单是不可信输入：不合格的项跳过并在日志里记一条，插件照常加载。
+- 设置文件里存的值不合格（插件新版删了某个选项、改了范围）时按默认值算。
+
+**带给语言服务器。** 写了 `lsp` 的项按点分路径组成一个对象，例如上面的项组成
+`{"python": {"analysis": {"typeCheckingMode": "standard"}}}`，与清单声明的服务器的 `configuration`（没写时是 `initializationOptions`）
+深合并后回答 `workspace/configuration`；`lspTarget` 为 all 或 initializationOptions 的项还合并进 `initializationOptions`。
+用户改了一项：只进 configuration 的项给插件正在运行的服务器发 `workspace/didChangeConfiguration`；进 initializationOptions 的项与
+`restart: true` 的项重启服务器（initializationOptions 只在握手时发）。服务器不认的 initializationOptions 键可能报错（gopls 就会），
+这时把 `lspTarget` 写成 `configuration`。用 Java 注册的服务器自己覆盖 `configuration(projectRoot)`，在监听里调 `configurationChanged()`。
+
+**Java**：`context.getSettings()` 返回只读的 `io.github.greglee.aide.plugin.settings.PluginSettings`：
+
+```java
+PluginSettings settings = context.getSettings();
+String mode = settings.getString("typeCheckingMode", "standard");
+double limit = settings.getNumber("maxProblems", 100);
+settings.addListener((s, key) -> {            // 在改设置的线程（多半是主线程）调，不要在里面做耗时的事
+    if ("maxProblems".equals(key)) reload(s.getNumber(key, 100));
+});
+```
+
+`get(key)` 返回 `Boolean`、`Double` 或 `String`（清单里没有这一项时为 null），`all()` 是全部当前值，`isDefault(key)` 判断用户改过没有，
+`declarations()` 是解析后的声明；`lspConfiguration()`、`lspInitializationOptions()` 是带 `lsp` 的项组成的对象。
+插件停用或卸载时宿主去掉它加的监听。插件不能改设置的值，只有用户在详情页里改。
+
+**Lua**：`aide.settings.get(key)`、`aide.settings.all()`（表）、`aide.settings.isDefault(key)`，
+`aide.settings.onChange(function(key, value) … end)` 在后台线程排队调用（与插件的其它 Lua 调用串行）。
+
+```lua
+if aide.hasFeature and aide.hasFeature("settings") then
+  local level = aide.settings.get("maxProblems")
+  aide.settings.onChange(function(key, value) aide.log(key .. " = " .. tostring(value)) end)
+end
+```
+
+旧宿主忽略 `settings`，插件照常导入（详情页没有“设置”）；想兼容旧宿主就把 `minHostApi` 留低，读设置前判断
+`context.getSettings` 是否存在（Java 用反射或捕获 `NoSuchMethodError`），Lua 用 `hasFeature("settings")`。
+官方的 Python、Go 插件都带了设置（类型检查、补全时自动导入；Staticcheck、gofumpt）。
+
+## 插件设置页（宿主 API 15）
+
+清单写了 `settingsPage`、插件又是启用的，应用“设置”首页就多一行这个插件，点开是它自己的设置页：上面是清单 `settings` 的各项
+（与插件详情页“设置”一节同一套控件，值也存在同一个文件里），下面是插件登记的**操作行**，最后一行进插件详情。
+没有插件声明时首页不显示“插件”分区；停用、卸载、重装插件后首页立刻跟着变。旧宿主忽略这个键，插件照常导入。
+
+```json
+"settingsPage": {
+  "title": {"en": "Sync", "zh-CN": "同步"},     // 可选，写法同 settings 的 title；没写时用插件名称
+  "summary": "Account and cache",              // 可选，首页那一行的第二行；没写时用插件说明
+  "icon": "rocket",                            // 可选，见下表；默认 puzzle
+  "group": "build"                             // 可选：放进首页的哪个分区；没写时放在“插件”分区
+}
+```
+
+也可以只写 `"settingsPage": true`，全部用默认值。
+
+| 键 | 取值 |
+|---|---|
+| `icon` | `puzzle`、`hammer`、`terminal`、`languages`、`bot`、`rocket`、`bug`、`lightbulb`、`flask-conical`、`git-branch`、`search`、`keyboard`、`paintbrush`、`code-xml`、`file-code`、`square-pen`、`info`（与设置首页同一套线条图标） |
+| `group` | `ui`（界面）、`edit`（编辑）、`code`（代码）、`build`（构建）、`project`（项目）、`extension`（扩展）、`other`（其他） |
+
+清单是不可信输入：不认识的图标或分区、不是字符串也不是对象的标题，只在日志里记一条并按默认值处理，不影响导入。
+
+**操作行。** 插件可能在单独的进程里运行，所以不交 View，只交数据和回调，宿主照着画：
+
+```java
+context.registerSettingsAction(new SettingsActionProvider() {      // io.github.greglee.aide.plugin.settings
+    @Override public String id() { return "com.example.sync.login"; }
+    @Override public String title() { return "Sign in"; }
+    @Override public String summary() { return "Needed for sync"; }    // 可选
+    @Override public String icon() { return "person"; }                // 可选，见下
+    @Override public int order() { return 0; }                         // 可选，小的在前，相同时按 id
+    @Override public String status() {                                 // 可选，显示在说明后面
+        return account == null ? null : "Signed in as " + account;
+    }
+    @Override public String run() throws Throwable {
+        account = login();
+        return "Welcome";                // 给用户看的结果，可以是 null；抛异常表示失败，异常的消息显示给用户
+    }
+});
+```
+
+- `run` 在后台线程调用，可以做耗时的事；执行期间这一行显示进度圈、不能再点，结束后用一条提示显示返回的话（或失败原因），
+  再重新取各行的 `status()`。注意它和工程动作相反：**返回的字符串是结果，不是错误**。
+- `status()` 在打开设置页时与每次执行之后在后台线程取，要快（可以读文件，不要联网）；返回 null 表示没有状态，出错当作没有。
+- `icon` 是 Material 图标名：`play_arrow`（默认）、`refresh`、`update`、`download`、`upload`、`delete`、`delete_sweep`、`build`、`tune`、
+  `folder_open`、`open_in_new`、`content_copy`、`terminal`、`settings_backup_restore`、`history`、`cloud`、`person`、`link`、`info`、`help`、
+  `check_circle`、`science`、`security`、`translate`、`edit`、`search`、`share`、`storage`、`code`、`extension`、`lock`、`palette`、`schedule`；
+  不认识的按 `play_arrow` 画。
+- 操作行只显示在插件自己的设置页里，没声明 `settingsPage` 时登记不报错，但没有地方显示。`id` 在全部插件之间唯一，建议以插件 id 开头；
+  重复时跳过并记为冲突（见“冲突与文件类型的处理者”）。停用或卸载插件时宿主撤销它登记的操作行。
+- 插件跑在单独进程里时，`status()`、`run()` 都转到插件进程调用；插件进程不在时没有状态，`run` 提示失败。
+- 用了它的插件把清单的 `minHostApi` 写成 15；想兼容旧宿主就把 `minHostApi` 留低，调用前捕获 `NoSuchMethodError` 与 `NoClassDefFoundError`。
+
+**Lua**：`aide.settingsAction{ id, title, summary, icon, order, status, run }`，键的意思同上；`run` 返回字符串是给用户看的结果，
+`error(...)` 表示失败；`status` 出错时写日志、当作没有状态。
+
+```lua
+if aide.hasFeature and aide.hasFeature("settingsAction") then
+  local signedIn = false
+  aide.settingsAction {
+    id = "com.example.lua.login",
+    title = "登录",
+    summary = "同步需要账号",
+    icon = "person",
+    status = function() if signedIn then return "已登录" end end,
+    run = function()
+      signedIn = true
+      return "登录成功"
+    end,
+  }
+end
+```
+
+## Lua 插件（宿主 API 2）
+
+不需要编译：把 `aide-plugin.json`（含 `"lua": "main.lua"`、`"minHostApi": 2`）与 `.lua` 文件打成 zip，改扩展名为 `.aplug` 即可导入。
+解释器为 [LuaJ](https://github.com/luaj/luaj) 3.0.1（Lua 5.2），标准库与 `luajava` 均可用，`os.exit` 被禁用；`luajava.bindClass` / `newInstance` 只找得到 Android 与 Java 平台类
+（`java.*`、`android.*` 等），找不到 AIDE+ 与第三方库的类；交给脚本的对象（`aide.context`、`task`）可以直接调用公开方法。
+`require "lib.ini"` 在插件包内查找 `lib/ini.lua`。`print` 写入日志。同一插件的 Lua 代码串行执行（预览在后台线程调用）。
+
+| `aide.` | 说明 |
+|---|---|
+| `id`、`version`、`hostApi`、`locale`、`dataDir` | 插件 id 与版本、宿主 API、界面语言标签（如 `zh-CN`）、插件自己的数据目录（卸载时删除） |
+| `context` | 应用 Context（luajava 对象） |
+| `log(...)`、`toast(text)` | 写日志（插件页详情与 AIDE+ 日志）；在主线程弹出短提示 |
+| `markdown{ id, css, js }` | 给 Markdown 预览加样式与页面脚本（脚本只在允许脚本的页面运行） |
+| `filePreview{ id, extensions, render, priority, previewText }` | 文件预览：扩展名命中时调用 `render(path, text, name, entry)`，返回 HTML（片段会套上与应用一致的样式；完整页面原样显示）。`entry` 为压缩包内条目名，磁盘文件为 nil；`priority` 默认 150（高于内置）；`previewText = true` 时文本文件直接进预览而非编辑器 |
+| `editorPreview{ id, extensions, title, render, priority }` | 编辑器预览：编辑器右上角的预览按钮，`render(path, text)` 返回 HTML，文本为编辑器当前内容（含未保存的修改），编辑后自动刷新 |
+| `onUnload(function)` | 停用或卸载前调用 |
+| `hasFeature(name)` | （宿主 API 9）宿主有没有这项能力：`markdown`、`filePreview`、`editorPreview`、`projectTemplate`、`projectAction`、`buildTask`、`terminal`，宿主 API 11 起还有 `coursePack`，12 起还有 `settings`，14 起还有 `fileAction`，15 起还有 `settingsAction`，16 起还有 `gotoProvider`。旧宿主没有这个函数，先判断 `aide.hasFeature` 不为 nil |
+| `settings` | （宿主 API 12）清单 `settings` 的值：`get(key)`、`all()`、`isDefault(key)`、`onChange(function(key, value) … end)`，见“插件设置” |
+| `coursePack(directory)` | （宿主 API 11）插件包里这个目录是一个课程包（目录里有 `course-pack.json`），课程由内置课程引擎上课与判题，见“课程包”；同清单的 `coursePacks` |
+| `projectTemplate{ name, zip, description, category, technology, package, module, open }` | （宿主 API 9）新建项目模板，键与校验同清单的 `templates`，`zip` 是插件包里的条目 |
+| `projectAction{ id, title, order, runs, appliesTo, run }` | （宿主 API 9）运行菜单里的工程动作，见下；`runs = true`（宿主 API 16）时脚本工程的运行按钮执行它 |
+| `fileAction{ id, title, order, places, appliesTo, run }` | （宿主 API 14）文件菜单项，见下与“文件菜单项” |
+| `gotoProvider{ id, title, search, adjust }` | （宿主 API 16）“跳转”里的条目，见下与“跳转” |
+| `settingsAction{ id, title, summary, icon, order, status, run }` | （宿主 API 15）插件设置页里的操作行，见“插件设置页” |
+| `buildTask{ id, phase, title, order, appliesTo, run }` | （宿主 API 9）构建步骤，见下 |
+| `runInTerminal(directory, script)` | （宿主 API 9）在内置终端新开会话跑一段 sh 脚本（设置里“构建命令的终端环境”）；异步，立刻返回，失败只写日志 |
+
+页面允许脚本、禁止联网，链接只在点按时交给系统打开 http(s)。`render` 抛出的错误显示在预览中。
+
+### 工程动作与构建步骤（宿主 API 9）
+
+与 Java 插件的 `ProjectActionProvider`、`BuildTaskProvider` 同一套：在任务列表里占一条（状态、耗时、输出），“停止”能中断，按 `id` 有开关。
+`run` 在后台线程调用（与同一插件的其它 Lua 调用串行），返回 nil 表示成功，返回字符串表示失败原因；只读写工程目录与 `aide.dataDir`。
+
+```lua
+-- 运行菜单里的一项；appliesTo 可省略（默认打开了工程就出现），root 是工程目录路径
+aide.projectAction {
+  id = "com.example.lua.count",          -- 稳定且唯一，建议用插件 id 做前缀
+  title = "统计 .ini 文件",
+  appliesTo = function(root) return root ~= nil end,
+  run = function(root, task)
+    local names = luajava.new(luajava.bindClass("java.io.File"), root):list()
+    local n = 0
+    for i = 1, names.length do             -- Java 数组：下标从 1 开始，长度用 .length
+      task:checkCancelled()                -- 耗时循环里要检查“停止”
+      if names[i]:match("%.ini$") then n = n + 1 end
+    end
+    if n == 0 then task:skip("没有 .ini 文件") end
+    task:output("找到 " .. n .. " 个 .ini 文件")
+  end,
+}
+
+-- 文件菜单项（宿主 API 14）：file 是长按的文件或文件夹（编辑器菜单里是当前文件），root 是工程目录或 nil；
+-- places 不写时两处都有，appliesTo 不写时对所有文件都出现（不建议）
+if aide.hasFeature("fileAction") then
+  aide.fileAction {
+    id = "com.example.lua.lines",
+    title = "统计行数",
+    places = { "file_browser", "editor" },
+    appliesTo = function(file, root) return file:match("%.ini$") ~= nil end,
+    run = function(file, root, task)
+      local n = 0
+      for _ in io.lines(file) do n = n + 1 end
+      task:output(n .. " 行")
+    end,
+  }
+end
+
+-- “跳转”（宿主 API 16）：search 与 adjust 至少写一个。条目是表：name 必填，kind、detail、path、line、column、length、library、priority 可选；
+-- adjust 返回改过的 item 表示换掉，返回 false 表示不显示，什么都不返回表示不改
+if aide.hasFeature("gotoProvider") then
+  aide.gotoProvider {
+    id = "com.example.lua.todo",
+    title = "TODO.md",
+    search = function(query, root, limit)
+      local out, line = {}, 0
+      local file = io.open(root .. "/TODO.md")
+      if not file then return out end
+      for text in file:lines() do
+        line = line + 1
+        local title = text:match("^#+%s*(.+)$")
+        if title then out[#out + 1] = { name = title, kind = "other", detail = "TODO.md", path = "TODO.md", line = line } end
+      end
+      file:close()
+      return out
+    end,
+  }
+end
+
+-- 构建步骤：phase 是 before_build / after_source_generation / after_compile / after_package
+aide.buildTask {
+  id = "com.example.lua.check",
+  phase = "after_compile",
+  title = "检查最低 SDK",
+  appliesTo = function(request) return not request.library end,
+  run = function(request, task)
+    if request.minSdk < 21 then return "minSdk 至少要 21（现在是 " .. request.minSdk .. "）" end
+  end,
+}
+```
+
+`task` 是宿主的任务上下文：`task:output(text)`、`task:warning(text)`、`task:skip(reason)`（显示“已跳过”）、`task:checkCancelled()`（停止后抛出，宿主按“已停止”处理）。
+构建步骤的 `request` 是表：`phase`、`projectRoot`、`modules`（模块目录数组）、`variant`、`apk`、`resourcesAp`、`outputDir`、`applicationId`、`minSdk`、`targetSdk`、`compileSdk`、`library`、`aapt2`、`androidJar`；
+没有的为 nil（`apk`、`resourcesAp`、`aapt2`、`androidJar` 只在 `after_package` 有）。`appliesTo` 出错时当作不适用并写日志，菜单与构建不受影响；
+参数写错（缺 id、未知阶段、`run` 不是函数、模板压缩包不在包里）在加载时报错，插件停在加载失败。
+
+用了这些接口的插件把清单的 `minHostApi` 写成 9；想兼容旧宿主就把 `minHostApi` 留低，注册前用 `hasFeature` 判断。
+aide-next 也支持 Lua 插件，`aide` 表相同，但目前只有 `projectTemplate` 生效：其余注册不报错，在插件详情里列为“未生效”，`hasFeature` 返回 false。
+
+示例：`ini-viewer`（.ini/.cfg 文件预览与编辑器预览、“跳转”里的节与键、运行菜单的动作、Markdown `<kbd>` 样式、课程），见文末“示例”。
+Java 插件也可以直接使用同样的 HTML 预览：`viewer.HtmlPreviewContent`、`editorpreview.HtmlEditorPreview`。
+
+## 冲突与文件类型的处理者
+
+- **冲突的项跳过，其余照常加载。** 注册的 id 已被内置或别的插件占用（编辑器预览、文件预览、Markdown 扩展与页面文件、构建步骤、
+  工程动作、文件菜单项、“跳转”的来源、设置页操作、语言、语言服务器、反编译引擎、项目模板、学习入口、引导模式），或语言声明的后缀已被内置语言 / 别的插件的语言认领时，
+  宿主跳过这一项、写一条警告日志并记下冲突，`register*` 不抛异常，插件其余功能照常生效。插件页在这个插件下显示
+  “部分功能与 X 冲突，已跳过：…”，插件详情的“冲突”一节逐项列出。插件代码自己抛出的异常（`onLoad` 失败、找不到入口类等）
+  仍按“生命周期与安全”整体失败并撤销已注册的功能。
+- **导入前提示。** 导入确认框按清单里的 `languages`、`languageServers` 与模板预先算出会跳过或与别人共用的项并列出；
+  代码里注册的项要加载后才知道，显示在插件页与插件详情里。
+- **用户决定谁来处理。** 设置与插件页菜单里的“文件类型与处理者”按后缀列出着色、语言服务、格式化、编辑器预览与文件预览各有哪些候选
+  （默认只列有插件参与或有多个候选的，“显示全部”列出全部）。用户可以选：着色用内置还是插件的语言；语言服务的主服务器是哪个，
+  或“不用插件语言服务（用内置）”；格式化用语言服务器还是内置；编辑器预览与文件预览用哪个。选择按后缀记在专用的偏好文件里；
+  **没选过的文件类型完全照下面的默认规则**，与以前相同。着色与语言服务的更改对之后打开的文件生效。
+- **语言服务器** 只有 id 相同算冲突；多个服务器认同一个后缀是允许的：默认先注册的是主服务器（补全、跳转问它），其余一起收到文件同步并各自报诊断。
+  用户选了主服务器时它排第一，选“用内置”时这类文件不交给任何插件服务器。语言服务器与内置引擎在同一位置报出相同的问题时，错误列表只显示一次。
+- **预览的选择规则。** 编辑器预览与文件预览相同：
+  1. 用户为这类文件选过预览（“文件类型与处理者”，或预览“更多”菜单里的“预览方式…”），且它仍能处理这个文件（没被停用、卸载，
+     `priority` 不是 `NONE`）时用它；
+  2. 否则 `priority` 大者优先，相同时后注册者优先（与以前相同）。
+
+  插件要接管内置预览，返回比内置更高的优先级；不能复用内置的 id（同 id 会被跳过）。有多个预览能处理当前文件时，“更多”菜单里出现
+  “预览方式…”，用户随时可以换回内置；插件也不会因为加载先后悄悄推翻用户已选的预览。
+
+## 生命周期与安全
+
+- 安装位置：`files/plugins/<id>/plugin.aplug`（只读，Android 14 起动态加载的 dex 必须只读），dex 插件由自己的类加载器加载（找类的先后见“能用哪些宿主的类”）；
+  Lua 插件由 `plugin.lua.LuaPlugin` 读出包内脚本运行，权限与 dex 插件相同（luajava 可调用平台的任意 Java API）。
+- 在应用进程加载前写入“加载中”标记、加载后清除；若应用在加载插件时崩溃，下次启动该插件被自动停用、弹出提示并在插件详情页显示原因。
+- 在应用进程运行的插件，代码让应用崩溃（没接住的异常、原生崩溃、主线程卡死被系统结束）也一样：下次启动自动停用这个插件并提示。重新启用会清掉记录。
+- 在插件进程运行的插件，加载时让进程崩溃，或 2 分钟内让进程崩溃 3 次，会马上停用并提示；应用不受影响。
+- 加载异常（找不到入口类、`onLoad` 抛出等）记录为错误并撤销已注册的功能，不影响应用其它部分。
+- 同 id 再次导入即升级/降级（确认框显示版本变化），旧版本先停用再替换。
+
+## 示例
+
+示例在公开的插件仓库 [AIDE-Plus-Plugins](https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins) 的 `examples/` 里：
+
+| 示例 | 写法 | 演示 |
+|---|---|---|
+| `ini-viewer` | Lua | 文件预览、编辑器预览、“跳转”、工程动作、Markdown 样式、课程包 |
+| `markdown-mark` | Java | Markdown 扩展（`==高亮==`）、课程包 |
+| `hugo-site` | 只写清单 | 工程类型（运行命令、一键安装要用的程序）、新建项目模板 |
+
+`python3 examples/build.py` 打包不含 Java 代码的示例，输出 `examples/out/*.aplug`，在首页“插件”页导入即可。
+
+**Java 插件在电脑上构建**：
+
+**不需要 AIDE+ 源码**：从 Release 下载与目标版本相同的 `aide-plugin-api-<版本>.jar`（只用于编译，不要打进插件包；
+jar 的 MANIFEST 里 `Host-Api-Version` 是它对应的宿主 API 版本，清单的 `minHostApi` 不要超过它）。
+它只包含本文列出的接口，与 release 版保留名称的类一一对应。用命令行构建：
+
+```
+javac --release 11 -cp android.jar;aide-plugin-api-<版本>.jar;commonmark-0.24.0.jar -d classes src/**/*.java
+d8 --min-api 26 --lib android.jar --classpath aide-plugin-api-<版本>.jar --output out classes/**/*.class
+# 把 aide-plugin.json 与 out/classes.dex 打进 zip，扩展名改为 .aplug
+```
+
+用 Gradle 时把它声明为 `compileOnly files("libs/aide-plugin-api-<版本>.jar")`。示例的构建脚本也用这个 jar：
+
+```
+python3 examples/build.py markdown-mark --sdk <Android SDK> --api aide-plugin-api-<版本>.jar
+```
+
+## 发布到插件仓库
+
+把打包好的 `.aplug` 与一份 `info.json` 用 Pull Request 提交到 [AIDE-Plus-Plugins](https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins)
+的 `plugins/<插件 id>/`，合并后自动发布，应用的“插件”页 →“仓库”→“社区”里就能看到并安装。仓库只收打包好的插件，不收源代码；
+步骤、`info.json` 的字段与检查项见那里的 README。`io.github.aideplus.`、`io.github.greglee.` 与 `io.github.zeroaicy.` 开头的 id 留给官方插件。

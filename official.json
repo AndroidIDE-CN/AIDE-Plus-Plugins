@@ -1,0 +1,1081 @@
+{
+ "format": 1,
+ "plugins": [
+  {
+   "file": "io.github.aideplus.typescript-2.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.typescript-2/io.github.aideplus.typescript-2.aplug",
+   "size": 7763,
+   "sha256": "863bddf4dd30c40fb33e88ace107d4808ff80c94f74a5f0848129f18e57b718c",
+   "published": "2026-12-03T16:48:13Z",
+   "license": "AGPL-3.0",
+   "icon": "data:image/svg+xml;base64,PCEtLSBTaW1wbGUgSWNvbnM6IHR5cGVzY3JpcHQgKENDMC0xLjAp77yM55SxIHRvb2xzL2ljb25zL2JyYW5kX2ljb24ucHkg55Sf5oiQIC0tPgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDQ4IDQ4Ij48Y2xpcFBhdGggaWQ9InQiPjxwYXRoIGQ9Ik0xMCAwSDM4QTEwIDEwIDAgMCAxIDQ4IDEwVjM4QTEwIDEwIDAgMCAxIDM4IDQ4SDEwQTEwIDEwIDAgMCAxIDAgMzhWMTBBMTAgMTAgMCAwIDEgMTAgMFoiLz48L2NsaXBQYXRoPjxnIGNsaXAtcGF0aD0idXJsKCN0KSI+PHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTAgMEg0OFY0OEgwWiIvPjxwYXRoIGZpbGw9IiMzMTc4QzYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMCkgc2NhbGUoMikiIGQ9Ik0xLjEyNSAwQy41MDIgMCAwIC41MDIgMCAxLjEyNXYyMS43NUMwIDIzLjQ5OCAuNTAyIDI0IDEuMTI1IDI0aDIxLjc1Yy42MjMgMCAxLjEyNSAtLjUwMiAxLjEyNSAtMS4xMjVWMS4xMjVDMjQgLjUwMiAyMy40OTggMCAyMi44NzUgMHptMTcuMzYzIDkuNzVjLjYxMiAwIDEuMTU0IC4wMzcgMS42MjcgLjExMWE2LjM4IDYuMzggMCAwIDEgMS4zMDYgLjM0djIuNDU4YTMuOTUgMy45NSAwIDAgMCAtLjY0MyAtLjM2MWE1LjA5MyA1LjA5MyAwIDAgMCAtLjcxNyAtLjI2YTUuNDUzIDUuNDUzIDAgMCAwIC0xLjQyNiAtLjJjLS4zIDAgLS41NzMgLjAyOCAtLjgxOSAuMDg2YTIuMSAyLjEgMCAwIDAgLS42MjMgLjI0MmMtLjE3IC4xMDQgLS4zIC4yMjkgLS4zOTMgLjM3NGEuODg4IC44ODggMCAwIDAgLS4xNCAuNDljMCAuMTk2IC4wNTMgLjM3MyAuMTU2IC41MjljLjEwNCAuMTU2IC4yNTIgLjMwNCAuNDQzIC40NDRzLjQyMyAuMjc2IC42OTYgLjQxYy4yNzMgLjEzNSAuNTgyIC4yNzQgLjkyNiAuNDE2Yy40NyAuMTk3IC44OTIgLjQwNyAxLjI2NiAuNjI4Yy4zNzQgLjIyMiAuNjk1IC40NzMgLjk2MyAuNzUzYy4yNjggLjI3OSAuNDcyIC41OTggLjYxNCAuOTU3Yy4xNDIgLjM1OSAuMjE0IC43NzYgLjIxNCAxLjI1M2MwIC42NTcgLS4xMjUgMS4yMSAtLjM3MyAxLjY1NmEzLjAzMyAzLjAzMyAwIDAgMSAtMS4wMTIgMS4wODVhNC4zOCA0LjM4IDAgMCAxIC0xLjQ4NyAuNTk2Yy0uNTY2IC4xMiAtMS4xNjMgLjE4IC0xLjc5IC4xOGE5LjkxNiA5LjkxNiAwIDAgMSAtMS44NCAtLjE2NGE1LjU0NCA1LjU0NCAwIDAgMSAtMS41MTIgLS40OTN2LTIuNjNhNS4wMzMgNS4wMzMgMCAwIDAgMy4yMzcgMS4yYy4zMzMgMCAuNjI0IC0uMDMgLjg3MiAtLjA5Yy4yNDkgLS4wNiAuNDU2IC0uMTQ0IC42MjMgLS4yNWMuMTY2IC0uMTA4IC4yOSAtLjIzNCAuMzczIC0uMzhhMS4wMjMgMS4wMjMgMCAwIDAgLS4wNzQgLTEuMDg5YTIuMTIgMi4xMiAwIDAgMCAtLjUzNyAtLjVhNS41OTcgNS41OTcgMCAwIDAgLS44MDcgLS40NDRhMjcuNzIgMjcuNzIgMCAwIDAgLTEuMDA3IC0uNDM2Yy0uOTE4IC0uMzgzIC0xLjYwMiAtLjg1MiAtMi4wNTMgLTEuNDA1Yy0uNDUgLS41NTMgLS42NzYgLTEuMjIyIC0uNjc2IC0yLjAwNWMwIC0uNjE0IC4xMjMgLTEuMTQxIC4zNjkgLTEuNTgyYy4yNDYgLS40NDEgLjU4IC0uODA0IDEuMDA0IC0xLjA4OWE0LjQ5NCA0LjQ5NCAwIDAgMSAxLjQ3IC0uNjI5YTcuNTM2IDcuNTM2IDAgMCAxIDEuNzcgLS4yMDF6bS0xNS4xMTMgLjE4OGg5LjU2M3YyLjE2Nkg5LjUwNnY5LjY0Nkg2Ljc4OXYtOS42NDZIMy4zNzV6Ii8+PC9nPjwvc3ZnPgo=",
+   "manifest": {
+    "id": "io.github.aideplus.typescript",
+    "name": "TypeScript / JavaScript",
+    "version": "1.1",
+    "versionCode": 2,
+    "icon": "icon.svg",
+    "author": "AIDE+",
+    "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus",
+    "description": "Completion, go to definition, find usages, diagnostics, formatting and file structure for .ts, .tsx, .js, .jsx, .mjs and .cjs files through typescript-language-server running in the terminal environment (install Node.js, typescript@6 and typescript-language-server there first; the language server needs AIDE+ newer than 2.3.5.7-alpha11). Adds Vite + TypeScript and Express project templates.",
+    "descriptions": {
+     "zh-CN": "借助终端环境里的 typescript-language-server，为 .ts、.tsx、.js、.jsx、.mjs、.cjs 文件提供补全、转到声明、查找用法、诊断、格式化与文件结构（需先在该环境装好 Node.js、typescript@6 与 typescript-language-server；语言服务器需要 2.3.5.7-alpha11 之后的 AIDE+）。另带 Vite + TypeScript 与 Express 两个新建项目模板。",
+     "de": "Vervollständigung, Gehe zu Definition, Verwendungen suchen, Diagnosen, Formatierung und Dateistruktur für .ts-, .tsx-, .js-, .jsx-, .mjs- und .cjs-Dateien über typescript-language-server in der Terminalumgebung (dort zuerst Node.js, typescript@6 und typescript-language-server installieren; der Sprachserver braucht AIDE+ neuer als 2.3.5.7-alpha11). Dazu Projektvorlagen für Vite + TypeScript und Express.",
+     "pt": "Conclusão de código, ir para a definição, localizar utilizações, diagnósticos, formatação e estrutura do ficheiro para ficheiros .ts, .tsx, .js, .jsx, .mjs e .cjs através do typescript-language-server no ambiente de terminal (instale primeiro Node.js, typescript@6 e typescript-language-server nesse ambiente; o servidor de linguagem requer AIDE+ posterior a 2.3.5.7-alpha11). Inclui modelos de projeto Vite + TypeScript e Express."
+    },
+    "languageServers": [
+     {
+      "id": "typescript",
+      "name": "TypeScript / JavaScript",
+      "extensions": [
+       "ts",
+       "tsx",
+       "mts",
+       "cts",
+       "js",
+       "jsx",
+       "mjs",
+       "cjs"
+      ],
+      "languageId": "typescript",
+      "languageIds": {
+       "tsx": "typescriptreact",
+       "js": "javascript",
+       "jsx": "javascriptreact",
+       "mjs": "javascript",
+       "cjs": "javascript"
+      },
+      "command": [
+       "typescript-language-server",
+       "--stdio"
+      ],
+      "environment": "",
+      "rootMarkers": [
+       "tsconfig.json",
+       "jsconfig.json"
+      ],
+      "initializationOptions": {
+       "hostInfo": "AIDE+",
+       "disableAutomaticTypingAcquisition": true,
+       "preferences": {
+        "quotePreference": "auto",
+        "importModuleSpecifierPreference": "shortest",
+        "includeCompletionsForModuleExports": true,
+        "includeCompletionsForImportStatements": true
+       }
+      },
+      "handshakeTimeoutMs": 30000,
+      "install": {
+       "termux": [
+        "apt-get update",
+        "apt-get install -y nodejs-lts",
+        "npm i -g typescript@6 typescript-language-server",
+        "f=\"$(readlink -f \"$PREFIX/bin/typescript-language-server\")\" && sed -i \"1s|^#!/usr/bin/env |#!$PREFIX/bin/env |\" \"$f\""
+       ],
+       "apt": [
+        "apt-get update",
+        "apt-get install -y nodejs npm ca-certificates",
+        "npm i -g n",
+        "n lts",
+        "hash -r",
+        "npm i -g typescript@6 typescript-language-server"
+       ],
+       "pacman": [
+        "pacman -Sy --noconfirm --needed nodejs npm",
+        "npm i -g typescript@6 typescript-language-server"
+       ]
+      }
+     }
+    ],
+    "templates": [
+     {
+      "name": "Vite + TypeScript",
+      "zip": "templates/vite-typescript.zip",
+      "description": "Vite 7 + TypeScript 6 starter. Run starts the dev server (npm run dev, installs dependencies first); needs Node.js in the terminal environment.",
+      "category": "web",
+      "technology": "TypeScript/Vite",
+      "package": false,
+      "module": "",
+      "open": [
+       "src/main.ts",
+       "index.html"
+      ]
+     },
+     {
+      "name": "Express (Node.js)",
+      "zip": "templates/express.zip",
+      "description": "Minimal Express 5 web server. Run starts it with npm start (installs dependencies first); needs Node.js in the terminal environment.",
+      "category": "web",
+      "technology": "Node.js/Express",
+      "package": false,
+      "module": "",
+      "open": [
+       "index.js"
+      ]
+     }
+    ],
+    "minHostApi": 9
+   }
+  },
+  {
+   "file": "io.github.aideplus.python-1.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.python-1/io.github.aideplus.python-1.aplug",
+   "size": 8654,
+   "sha256": "e158506a2c4337199bf01fe1aa6fb7fd019b9d7761d0f8ce998c5dde3b8aa59a",
+   "published": "2026-12-03T16:48:17Z",
+   "license": "AGPL-3.0",
+   "icon": "data:image/svg+xml;base64,PCEtLSBTaW1wbGUgSWNvbnM6IHB5dGhvbiAoQ0MwLTEuMCnvvIznlLEgdG9vbHMvaWNvbnMvYnJhbmRfaWNvbi5weSDnlJ/miJAgLS0+CjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNDggNDgiPjxjbGlwUGF0aCBpZD0idCI+PHBhdGggZD0iTTEwIDBIMzhBMTAgMTAgMCAwIDEgNDggMTBWMzhBMTAgMTAgMCAwIDEgMzggNDhIMTBBMTAgMTAgMCAwIDEgMCAzOFYxMEExMCAxMCAwIDAgMSAxMCAwWiIvPjwvY2xpcFBhdGg+PGcgY2xpcC1wYXRoPSJ1cmwoI3QpIj48cGF0aCBmaWxsPSIjMzc3NkFCIiBkPSJNMCAwSDQ4VjQ4SDBaIi8+PHBhdGggZmlsbD0iI0ZGRkZGRiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOS4xMiA5LjEyKSBzY2FsZSgxLjI0KSIgZD0iTTExLjg1OCAwYy0uOTc4IC4wMDUgLTEuOTEzIC4wODggLTIuNzM2IC4yMzRDNi43IC42NjIgNi4yNiAxLjU1OCA2LjI2IDMuMjF2Mi4xODJoNS43MjV2LjcyN0g0LjExMWMtMS42NjQgMCAtMy4xMjEgMSAtMy41NzcgMi45MDNjLS41MjYgMi4xODEgLS41NDkgMy41NDIgMCA1LjgyYy40MDcgMS42OTQgMS4zNzkgMi45MDIgMy4wNDMgMi45MDJoMS45Njl2LTIuNjE2YzAgLTEuODkgMS42MzUgLTMuNTU3IDMuNTc2IC0zLjU1N2g1LjcyYzEuNTkxIDAgMi44NjIgLTEuMzEgMi44NjIgLTIuOTF2LTUuNDVjMCAtMS41NTMgLTEuMzA5IC0yLjcxOCAtMi44NjMgLTIuOTc3QTE4IDE4IDAgMCAwIDExLjg1OCAwTTguNzYyIDEuNzU1Yy41OTEgMCAxLjA3NCAuNDkxIDEuMDc0IDEuMDk1YzAgLjYwMSAtLjQ4MyAxLjA4NyAtMS4wNzQgMS4wODdBMS4wOCAxLjA4IDAgMCAxIDcuNjg4IDIuODVjMCAtLjYwNCAuNDggLTEuMDk1IDEuMDc0IC0xLjA5NW05LjY1NiA0LjM2NHYyLjU0M2MwIDEuOTcxIC0xLjY3MSAzLjYzIC0zLjU3NyAzLjYzSDkuMTIyYy0xLjU2NiAwIC0yLjg2MiAxLjM0IC0yLjg2MiAyLjkxdjUuNDUyYzAgMS41NTEgMS4zNDkgMi40NjQgMi44NjIgMi45MWMxLjgxMyAuNTMyIDMuNTUgLjYyOCA1LjcyIDBjMS40NCAtLjQxOCAyLjg2MiAtMS4yNTggMi44NjIgLTIuOTFWMTguNDdoLTUuNzE5di0uNzI3aDguNTgyYzEuNjY0IDAgMi4yODQgLTEuMTYgMi44NjIgLTIuOTAzYy41OTggLTEuNzkzIC41NzMgLTMuNTE4IDAgLTUuODE5Yy0uNDEgLTEuNjU2IC0xLjE5NiAtMi45MDMgLTIuODYyIC0yLjkwM3ptLTMuMjE2IDEzLjgwN2ExLjA4IDEuMDggMCAwIDEgMS4wNzQgMS4wODhjMCAuNjA0IC0uNDggMS4wOTQgLTEuMDc0IDEuMDk0Yy0uNTkyIDAgLTEuMDc1IC0uNDkgLTEuMDc1IC0xLjA5NGMwIC0uNjAxIC40ODMgLTEuMDg4IDEuMDc1IC0xLjA4OCIvPjwvZz48L3N2Zz4K",
+   "manifest": {
+    "id": "io.github.aideplus.python",
+    "name": "Python",
+    "version": "1.0",
+    "versionCode": 1,
+    "icon": "icon.svg",
+    "author": "AIDE+",
+    "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus",
+    "description": "Completion, go to definition, find usages, diagnostics and file structure for .py and .pyi files through the Pyright language server running in the terminal environment (install it with one tap in the plugin details, or in Termux: pkg install python python-pip nodejs-lts, then npm i -g pyright as the plugin README describes). Folders with pyproject.toml, requirements.txt or setup.py open as Python projects: Run starts main.py and installs requirements.txt first. Adds a console and a web server project template.",
+    "descriptions": {
+     "zh-CN": "借助终端环境里的 Pyright 语言服务器，为 .py、.pyi 文件提供补全、转到声明、查找用法、诊断与文件结构（可在插件详情里一键安装，或在 Termux 里 pkg install python python-pip nodejs-lts 后按插件 README 用 npm i -g pyright 安装）。有 pyproject.toml、requirements.txt 或 setup.py 的文件夹按 Python 项目打开：运行按钮执行 main.py，先装好 requirements.txt 里的依赖。另带控制台与 Web 服务器两个新建项目模板。",
+     "de": "Vervollständigung, Gehe zu Definition, Verwendungen suchen, Diagnosen und Dateistruktur für .py- und .pyi-Dateien über den Pyright-Sprachserver in der Terminalumgebung (mit einem Tippen in den Plugin-Details installieren oder in Termux: pkg install python python-pip nodejs-lts, danach npm i -g pyright wie in der README des Plugins beschrieben). Ordner mit pyproject.toml, requirements.txt oder setup.py werden als Python-Projekte geöffnet: Ausführen startet main.py und installiert vorher requirements.txt. Dazu Projektvorlagen für ein Konsolenprogramm und einen Webserver.",
+     "pt": "Conclusão de código, ir para a definição, localizar utilizações, diagnósticos e estrutura do ficheiro para ficheiros .py e .pyi através do servidor de linguagem Pyright no ambiente de terminal (instale-o com um toque nos detalhes do plugin ou, no Termux, pkg install python python-pip nodejs-lts e depois npm i -g pyright como descrito no README do plugin). Pastas com pyproject.toml, requirements.txt ou setup.py abrem como projetos Python: Executar inicia main.py e instala antes o requirements.txt. Inclui modelos de projeto para um programa de consola e um servidor web."
+    },
+    "languageServers": [
+     {
+      "id": "pyright",
+      "name": "Python (Pyright)",
+      "extensions": [
+       "py",
+       "pyi"
+      ],
+      "languageId": "python",
+      "command": [
+       "pyright-langserver",
+       "--stdio"
+      ],
+      "environment": "",
+      "rootMarkers": [
+       "pyrightconfig.json",
+       "pyproject.toml",
+       "setup.py",
+       "requirements.txt"
+      ],
+      "handshakeTimeoutMs": 30000,
+      "install": {
+       "termux": [
+        "apt-get update",
+        "apt-get install -y python python-pip",
+        "command -v npm >/dev/null 2>&1 || apt-get install -y nodejs-lts",
+        "npm i -g pyright",
+        "f=\"$(readlink -f \"$PREFIX/bin/pyright-langserver\")\" && sed -i \"1s|^#!/usr/bin/env |#!$PREFIX/bin/env |\" \"$f\""
+       ],
+       "apt": [
+        "apt-get update",
+        "apt-get install -y python3 python3-pip nodejs npm ca-certificates",
+        "node -e 'process.exit(Number(process.versions.node.split(\".\")[0]) >= 18 ? 0 : 1)' || { npm i -g n && n lts && hash -r; }",
+        "npm i -g pyright"
+       ],
+       "pacman": [
+        "pacman -Sy --noconfirm --needed python python-pip pyright"
+       ]
+      }
+     }
+    ],
+    "settings": [
+     {
+      "key": "typeCheckingMode",
+      "type": "enum",
+      "default": "standard",
+      "title": {
+       "en": "Type checking",
+       "zh-CN": "类型检查",
+       "de": "Typprüfung",
+       "pt": "Verificação de tipos"
+      },
+      "summary": {
+       "en": "How strictly Pyright checks types (python.analysis.typeCheckingMode); pyrightconfig.json in the project takes precedence",
+       "zh-CN": "Pyright 检查类型的严格程度（python.analysis.typeCheckingMode）；项目里的 pyrightconfig.json 优先",
+       "de": "Wie streng Pyright Typen prüft (python.analysis.typeCheckingMode); pyrightconfig.json im Projekt hat Vorrang",
+       "pt": "O rigor com que o Pyright verifica tipos (python.analysis.typeCheckingMode); o pyrightconfig.json do projeto tem prioridade"
+      },
+      "options": [
+       {
+        "value": "off",
+        "title": {
+         "en": "Off",
+         "zh-CN": "关闭",
+         "de": "Aus",
+         "pt": "Desligado"
+        }
+       },
+       {
+        "value": "basic",
+        "title": {
+         "en": "Basic",
+         "zh-CN": "基本",
+         "de": "Einfach",
+         "pt": "Básico"
+        }
+       },
+       {
+        "value": "standard",
+        "title": {
+         "en": "Standard",
+         "zh-CN": "标准",
+         "de": "Standard",
+         "pt": "Padrão"
+        }
+       },
+       {
+        "value": "strict",
+        "title": {
+         "en": "Strict",
+         "zh-CN": "严格",
+         "de": "Streng",
+         "pt": "Estrito"
+        }
+       }
+      ],
+      "lsp": "python.analysis.typeCheckingMode",
+      "lspTarget": "configuration"
+     },
+     {
+      "key": "autoImportCompletions",
+      "type": "boolean",
+      "default": true,
+      "title": {
+       "en": "Auto-import completions",
+       "zh-CN": "补全时自动导入",
+       "de": "Automatischer Import bei Vervollständigung",
+       "pt": "Importação automática nas sugestões"
+      },
+      "summary": {
+       "en": "Offer symbols from modules that are not imported yet and add the import (python.analysis.autoImportCompletions)",
+       "zh-CN": "补全里也列出还没导入的模块里的符号，选中时自动加上 import（python.analysis.autoImportCompletions）",
+       "de": "Symbole aus noch nicht importierten Modulen anbieten und den Import ergänzen (python.analysis.autoImportCompletions)",
+       "pt": "Sugerir símbolos de módulos ainda não importados e adicionar o import (python.analysis.autoImportCompletions)"
+      },
+      "lsp": "python.analysis.autoImportCompletions",
+      "lspTarget": "configuration"
+     }
+    ],
+    "templates": [
+     {
+      "name": "Python Console",
+      "zip": "templates/python-console.zip",
+      "description": "Console program with a module and unittest tests (python3 -m unittest). Run executes python3 main.py; needs Python 3.9 or newer in the terminal environment.",
+      "category": "console",
+      "technology": "Python",
+      "package": false,
+      "module": "",
+      "open": [
+       "main.py",
+       "greeting.py"
+      ]
+     },
+     {
+      "name": "Python Web Server",
+      "zip": "templates/python-web.zip",
+      "description": "Web server on the standard library only (http.server, nothing to pip install) that serves static/ and a JSON endpoint. Run starts it on port 8000; needs Python 3.9 or newer in the terminal environment.",
+      "category": "web",
+      "technology": "Python",
+      "package": false,
+      "module": "",
+      "open": [
+       "main.py",
+       "static/index.html"
+      ]
+     }
+    ],
+    "minHostApi": 11
+   }
+  },
+  {
+   "file": "io.github.aideplus.go-1.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.go-1/io.github.aideplus.go-1.aplug",
+   "size": 8069,
+   "sha256": "b913bb4c11819654ea55509c16b7a4f8158a8c19f466e3dc7a39a5621c242557",
+   "published": "2026-12-03T16:48:21Z",
+   "license": "AGPL-3.0",
+   "icon": "data:image/svg+xml;base64,PCEtLSBTaW1wbGUgSWNvbnM6IGdvIChDQzAtMS4wKe+8jOeUsSB0b29scy9pY29ucy9icmFuZF9pY29uLnB5IOeUn+aIkCAtLT4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PGNsaXBQYXRoIGlkPSJ0Ij48cGF0aCBkPSJNMTAgMEgzOEExMCAxMCAwIDAgMSA0OCAxMFYzOEExMCAxMCAwIDAgMSAzOCA0OEgxMEExMCAxMCAwIDAgMSAwIDM4VjEwQTEwIDEwIDAgMCAxIDEwIDBaIi8+PC9jbGlwUGF0aD48ZyBjbGlwLXBhdGg9InVybCgjdCkiPjxwYXRoIGZpbGw9IiMwMDkzQjgiIGQ9Ik0wIDBINDhWNDhIMFoiLz48cGF0aCBmaWxsPSIjRkZGRkZGIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1Ljc2IDUuNzYpIHNjYWxlKDEuNTIpIiBkPSJNMS44MTEgMTAuMjMxYy0uMDQ3IDAgLS4wNTggLS4wMjMgLS4wMzUgLS4wNTlsLjI0NiAtLjMxNWMuMDIzIC0uMDM1IC4wODEgLS4wNTggLjEyOCAtLjA1OGg0LjE3MmMuMDQ2IDAgLjA1OCAuMDM1IC4wMzUgLjA3bC0uMTk5IC4zMDNjLS4wMjMgLjAzNiAtLjA4MiAuMDcgLS4xMTcgLjA3ek0uMDQ3IDExLjMwNmMtLjA0NyAwIC0uMDU5IC0uMDIzIC0uMDM1IC0uMDU4bC4yNDUgLS4zMTZjLjAyMyAtLjAzNSAuMDgyIC0uMDU4IC4xMjkgLS4wNThoNS4zMjhjLjA0NyAwIC4wNyAuMDM1IC4wNTggLjA3bC0uMDkzIC4yOGMtLjAxMiAuMDQ3IC0uMDU4IC4wNyAtLjEwNSAuMDd6bTIuODI4IDEuMDc1Yy0uMDQ3IDAgLS4wNTkgLS4wMzUgLS4wMzUgLS4wN2wuMTYzIC0uMjkyYy4wMjMgLS4wMzUgLjA3IC0uMDcgLjExNyAtLjA3aDIuMzM3Yy4wNDcgMCAuMDcgLjAzNSAuMDcgLjA4MmwtLjAyMyAuMjhjMCAuMDQ3IC0uMDQ3IC4wODIgLS4wODIgLjA4MnptMTIuMTI5IC0yLjM2Yy0uNzM2IC4xODcgLTEuMjM5IC4zMjcgLTEuOTYzIC41MTRjLS4xNzYgLjA0NiAtLjE4NyAuMDU4IC0uMzQgLS4xMTdjLS4xNzQgLS4xOTkgLS4zMDMgLS4zMjcgLS41NDggLS40NDRjLS43MzcgLS4zNjIgLTEuNDUgLS4yNTcgLTIuMTE1IC4xNzVjLS43OTUgLjUxNCAtMS4yMDQgMS4yNzQgLTEuMTkyIDIuMjJjLjAxMSAuOTM1IC42NTQgMS43MDYgMS41NzcgMS44MzVjLjc5NSAuMTA1IDEuNDYgLS4xNzUgMS45ODcgLS43N2MuMTA1IC0uMTMgLjE5OCAtLjI3IC4zMTUgLS40MzRIMTAuNDdjLS4yNDUgMCAtLjMwNCAtLjE1MiAtLjIyMiAtLjM1Yy4xNTIgLS4zNjIgLjQzMiAtLjk3IC41OTYgLTEuMjc0YS4zMTUgLjMxNSAwIDAgMSAuMjkyIC0uMTg3aDQuMjUzYy0uMDIzIC4zMTYgLS4wMjMgLjYzMSAtLjA3IC45NDdhNC45ODMgNC45ODMgMCAwIDEgLS45NTggMi4yOWMtLjg0MSAxLjExIC0xLjk0IDEuOCAtMy4zMyAxLjk4NmMtMS4xNDUgLjE1MiAtMi4yMDkgLS4wNyAtMy4xNDMgLS43N2MtLjg2NSAtLjY1NSAtMS4zNTYgLTEuNTIgLTEuNDg0IC0yLjU5NWMtLjE1MiAtMS4yNzQgLjIyMiAtMi40MTkgLjk5MyAtMy40MjRjLjgzIC0xLjA4NiAxLjkyOCAtMS43NzYgMy4yNzIgLTIuMDJjMS4wOTggLS4yIDIuMTUgLS4wNyAzLjA5NiAuNTcxYy42MiAuNDEgMS4wNjMgLjk3IDEuMzU2IDEuNjQ4Yy4wNyAuMTA1IC4wMjMgLjE2NCAtLjExNyAuMm0zLjg2OCA2LjQ2MWMtMS4wNjQgLS4wMjQgLTIuMDM0IC0uMzI4IC0yLjg1MiAtMS4wMjlhMy42NjUgMy42NjUgMCAwIDEgLTEuMjYyIC0yLjI1NWMtLjIxIC0xLjMyIC4xNTIgLTIuNDg5IC45NDcgLTMuNTI5Yy44NTMgLTEuMTIyIDEuODgxIC0xLjcwNiAzLjI3MiAtMS45NWMxLjE5MiAtLjIxIDIuMzE0IC0uMDk1IDMuMzMgLjU5NWMuOTIzIC42MyAxLjQ5NiAxLjQ4NCAxLjY0OCAyLjYwNWMuMTk4IDEuNTc4IC0uMjU3IDIuODYzIC0xLjM0NCAzLjk2MmMtLjc3MSAuNzgzIC0xLjcxOCAxLjI3MyAtMi44MDUgMS40OTVjLS4zMTUgLjA2IC0uNjMgLjA3IC0uOTM0IC4xMDZ6bTIuNzggLTQuNzJjLS4wMTEgLS4xNTMgLS4wMTEgLS4yNyAtLjAzNCAtLjM4N2MtLjIxIC0xLjE1NyAtMS4yNzQgLTEuODEgLTIuMzg0IC0xLjU1NGMtMS4wODcgLjI0NSAtMS43ODggLjkzNSAtMi4wNDUgMi4wMzNjLS4yMSAuOTEyIC4yMzQgMS44MzUgMS4wNzUgMi4yMWMuNjQzIC4yOCAxLjI4NSAuMjQ0IDEuOTA1IC0uMDdjLjkyMyAtLjQ4IDEuNDI1IC0xLjIyOCAxLjQ4NCAtMi4yMzN6Ii8+PC9nPjwvc3ZnPgo=",
+   "manifest": {
+    "id": "io.github.aideplus.go",
+    "name": "Go",
+    "version": "1.0",
+    "versionCode": 1,
+    "icon": "icon.svg",
+    "author": "AIDE+",
+    "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus",
+    "description": "Completion, go to definition, find usages, diagnostics and file structure for .go files through the gopls language server running in the terminal environment (install it with one tap in the plugin details, or in Termux: pkg install golang gopls). Folders with go.mod open as Go projects: Run executes go run . (go mod tidy first while go.sum is missing). Adds a console and a net/http web server project template.",
+    "descriptions": {
+     "zh-CN": "借助终端环境里的 gopls 语言服务器，为 .go 文件提供补全、转到声明、查找用法、诊断与文件结构（可在插件详情里一键安装，或在 Termux 里 pkg install golang gopls）。有 go.mod 的文件夹按 Go 项目打开：运行按钮执行 go run .（还没有 go.sum 时先 go mod tidy）。另带控制台与 net/http Web 服务器两个新建项目模板。",
+     "de": "Vervollständigung, Gehe zu Definition, Verwendungen suchen, Diagnosen und Dateistruktur für .go-Dateien über den Sprachserver gopls in der Terminalumgebung (mit einem Tippen in den Plugin-Details installieren oder in Termux: pkg install golang gopls). Ordner mit go.mod werden als Go-Projekte geöffnet: Ausführen startet go run . (solange go.sum fehlt, vorher go mod tidy). Dazu Projektvorlagen für ein Konsolenprogramm und einen net/http-Webserver.",
+     "pt": "Conclusão de código, ir para a definição, localizar utilizações, diagnósticos e estrutura do ficheiro para ficheiros .go através do servidor de linguagem gopls no ambiente de terminal (instale-o com um toque nos detalhes do plugin ou, no Termux, pkg install golang gopls). Pastas com go.mod abrem como projetos Go: Executar corre go run . (antes go mod tidy enquanto faltar o go.sum). Inclui modelos de projeto para um programa de consola e um servidor web net/http."
+    },
+    "languageServers": [
+     {
+      "id": "gopls",
+      "name": "Go (gopls)",
+      "extensions": [
+       "go"
+      ],
+      "languageId": "go",
+      "command": [
+       "gopls"
+      ],
+      "environment": "",
+      "rootMarkers": [
+       "go.work",
+       "go.mod"
+      ],
+      "handshakeTimeoutMs": 30000,
+      "install": {
+       "termux": [
+        "apt-get update",
+        "apt-get install -y golang gopls"
+       ],
+       "apt": [
+        "apt-get update",
+        "apt-get install -y curl ca-certificates",
+        "case \"$(uname -m)\" in aarch64|arm64) GOARCH_=arm64; GOSUM=3392582988a273a87ab5043ee1b2c9c17a2c3c00580bf9326c47a2e0aaaeac92;; x86_64|amd64) GOARCH_=amd64; GOSUM=7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840;; armv7l|armv8l) GOARCH_=armv6l; GOSUM=e50964c41c6e187375387939e2f380de7250eba44e2259dfeb75c540d9d585c3;; *) echo \"No Go build for $(uname -m)\" >&2; exit 1;; esac",
+        "curl -fLo /tmp/go.tar.gz \"https://go.dev/dl/go1.27.4.linux-$GOARCH_.tar.gz\"",
+        "echo \"$GOSUM  /tmp/go.tar.gz\" | sha256sum -c -",
+        "rm -rf /usr/local/go && tar -C /usr/local -xzf /tmp/go.tar.gz && rm -f /tmp/go.tar.gz",
+        "ln -sf /usr/local/go/bin/go /usr/local/bin/go && ln -sf /usr/local/go/bin/gofmt /usr/local/bin/gofmt",
+        "GOBIN=/usr/local/bin go install golang.org/x/tools/gopls@v0.24.0"
+       ],
+       "pacman": [
+        "pacman -Sy --noconfirm --needed go gopls"
+       ]
+      }
+     }
+    ],
+    "settings": [
+     {
+      "key": "staticcheck",
+      "type": "boolean",
+      "default": false,
+      "title": {
+       "en": "Staticcheck analyses",
+       "zh-CN": "Staticcheck 分析",
+       "de": "Staticcheck-Analysen",
+       "pt": "Análises do Staticcheck"
+      },
+      "summary": {
+       "en": "Report the extra staticcheck findings in diagnostics (gopls staticcheck); uses more memory and CPU",
+       "zh-CN": "诊断里加上 staticcheck 的检查结果（gopls 的 staticcheck）；更占内存与 CPU",
+       "de": "Zusätzliche staticcheck-Befunde in den Diagnosen melden (gopls staticcheck); braucht mehr Speicher und CPU",
+       "pt": "Mostrar nos diagnósticos as verificações extra do staticcheck (gopls staticcheck); usa mais memória e CPU"
+      },
+      "lsp": "gopls.staticcheck",
+      "lspTarget": "configuration"
+     },
+     {
+      "key": "gofumpt",
+      "type": "boolean",
+      "default": false,
+      "title": {
+       "en": "Format with gofumpt",
+       "zh-CN": "用 gofumpt 格式化",
+       "de": "Mit gofumpt formatieren",
+       "pt": "Formatar com gofumpt"
+      },
+      "summary": {
+       "en": "Formatting applies the stricter gofumpt rules on top of gofmt (gopls gofumpt)",
+       "zh-CN": "格式化时在 gofmt 之上再按更严格的 gofumpt 规则（gopls 的 gofumpt）",
+       "de": "Beim Formatieren zusätzlich zu gofmt die strengeren gofumpt-Regeln anwenden (gopls gofumpt)",
+       "pt": "A formatação aplica as regras mais rígidas do gofumpt além do gofmt (gopls gofumpt)"
+      },
+      "lsp": "gopls.gofumpt",
+      "lspTarget": "configuration"
+     }
+    ],
+    "templates": [
+     {
+      "name": "Go Console",
+      "zip": "templates/go-console.zip",
+      "description": "Console program with a function and table-driven tests (go test ./...). Run executes go run .; needs Go 1.22 or newer in the terminal environment.",
+      "category": "console",
+      "technology": "Go",
+      "package": false,
+      "module": "",
+      "open": [
+       "main.go",
+       "greeting.go"
+      ]
+     },
+     {
+      "name": "Go Web Server",
+      "zip": "templates/go-web.zip",
+      "description": "Web server on net/http only (no modules to download) that serves the embedded static/ folder and a JSON endpoint. Run starts it on port 8080; needs Go 1.22 or newer in the terminal environment.",
+      "category": "web",
+      "technology": "Go",
+      "package": false,
+      "module": "",
+      "open": [
+       "main.go",
+       "static/index.html"
+      ]
+     }
+    ],
+    "minHostApi": 11
+   }
+  },
+  {
+   "file": "io.github.aideplus.rust-1.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.rust-1/io.github.aideplus.rust-1.aplug",
+   "size": 10284,
+   "sha256": "9767d1656cf36dfb8464b632515f1192f8e5651f6743eb8733b090893319471a",
+   "published": "2026-12-03T16:48:25Z",
+   "license": "AGPL-3.0",
+   "icon": "data:image/svg+xml;base64,PCEtLSBTaW1wbGUgSWNvbnM6IHJ1c3QgKENDMC0xLjAp77yM55SxIHRvb2xzL2ljb25zL2JyYW5kX2ljb24ucHkg55Sf5oiQIC0tPgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDQ4IDQ4Ij48Y2xpcFBhdGggaWQ9InQiPjxwYXRoIGQ9Ik0xMCAwSDM4QTEwIDEwIDAgMCAxIDQ4IDEwVjM4QTEwIDEwIDAgMCAxIDM4IDQ4SDEwQTEwIDEwIDAgMCAxIDAgMzhWMTBBMTAgMTAgMCAwIDEgMTAgMFoiLz48L2NsaXBQYXRoPjxnIGNsaXAtcGF0aD0idXJsKCN0KSI+PHBhdGggZmlsbD0iI0I3NDEwRSIgZD0iTTAgMEg0OFY0OEgwWiIvPjxwYXRoIGZpbGw9IiNGRkZGRkYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcuMiA3LjIpIHNjYWxlKDEuNCkiIGQ9Ik0yMy44MzQ2IDExLjcwMzNsLTEuMDA3MyAtLjYyMzZhMTMuNzI2OCAxMy43MjY4IDAgMCAwIC0uMDI4MyAtLjI5MzZsLjg2NTYgLS44MDY5YS4zNDgzIC4zNDgzIDAgMCAwIC0uMTE1NCAtLjU3OGwtMS4xMDY2IC0uNDE0YTguNDk1OCA4LjQ5NTggMCAwIDAgLS4wODcgLS4yODU2bC42OTA0IC0uOTU4N2EuMzQ2MiAuMzQ2MiAwIDAgMCAtLjIyNTcgLS41NDQ2bC0xLjE2NjMgLS4xODk0YTkuMzU3NCA5LjM1NzQgMCAwIDAgLS4xNDA3IC0uMjYyMmwuNDkgLTEuMDc2MWEuMzQzNyAuMzQzNyAwIDAgMCAtLjAyNzQgLS4zMzYxYS4zNDg2IC4zNDg2IDAgMCAwIC0uMzAwNiAtLjE1NGwtMS4xODQ1IC4wNDE2YTYuNzQ0NCA2Ljc0NDQgMCAwIDAgLS4xODczIC0uMjI2OGwuMjcyMyAtMS4xNTNhLjM0NzIgLjM0NzIgMCAwIDAgLS40MTcgLS40MTcybC0xLjE1MzIgLjI3MjRhMTQuMDE4MyAxNC4wMTgzIDAgMCAwIC0uMjI3OCAtLjE4NzNsLjA0MTUgLTEuMTg0NWEuMzQ0MiAuMzQ0MiAwIDAgMCAtLjQ5IC0uMzI4bC0xLjA3NiAuNDkxYy0uMDg3MiAtLjA0NzYgLS4xNzQyIC0uMDk1MiAtLjI2MjMgLS4xNDA3bC0uMTkwMyAtMS4xNjczQS4zNDgzIC4zNDgzIDAgMCAwIDE2LjI1NiAuOTU1bC0uOTU5NyAuNjkwNWE4LjQ4NjcgOC40ODY3IDAgMCAwIC0uMjg1NSAtLjA4NmwtLjQxNCAtMS4xMDY2YS4zNDgzIC4zNDgzIDAgMCAwIC0uNTc4MSAtLjExNTRsLS44MDY5IC44NjY2YTkuMjkzNiA5LjI5MzYgMCAwIDAgLS4yOTM2IC0uMDI4NEwxMi4yOTQ2IC4xNjgzYS4zNDYyIC4zNDYyIDAgMCAwIC0uNTg5MiAwbC0uNjIzNiAxLjAwNzNhMTMuNzM4MyAxMy43MzgzIDAgMCAwIC0uMjkzNiAuMDI4NEw5Ljk4MDMgLjMzNzRhLjM0NjIgLjM0NjIgMCAwIDAgLS41NzggLjExNTRsLS40MTQxIDEuMTA2NWMtLjA5NjIgLjAyNzQgLS4xOTAzIC4wNTY3IC0uMjg1NSAuMDg2TDcuNzQ0IC45NTVhLjM0ODMgLjM0ODMgMCAwIDAgLS41NDQ3IC4yMjU4TDcuMDA5IDIuMzQ4YTkuMzU3NCA5LjM1NzQgMCAwIDAgLS4yNjIyIC4xNDA3bC0xLjA3NjIgLS40OTFhLjM0NjIgLjM0NjIgMCAwIDAgLS40OSAuMzI4bC4wNDE2IDEuMTg0NWE3Ljk4MjYgNy45ODI2IDAgMCAwIC0uMjI3OCAuMTg3M0wzLjg0MTMgMy40MjVhLjM0NzIgLjM0NzIgMCAwIDAgLS40MTcxIC40MTcxbC4yNzEzIDEuMTUzMWMtLjA2MjggLjA3NSAtLjEyNTUgLjE1MDkgLS4xODYzIC4yMjY4bC0xLjE4NDUgLS4wNDE1YS4zNDYyIC4zNDYyIDAgMCAwIC0uMzI4IC40OWwuNDkxIDEuMDc2MWE5LjE2NyA5LjE2NyAwIDAgMCAtLjE0MDcgLjI2MjJsLTEuMTY2MiAuMTg5NGEuMzQ4MyAuMzQ4MyAwIDAgMCAtLjIyNTggLjU0NDZsLjY5MDQgLjk1ODdhMTMuMzAzIDEzLjMwMyAwIDAgMCAtLjA4NyAuMjg1NWwtMS4xMDY1IC40MTRhLjM0ODMgLjM0ODMgMCAwIDAgLS4xMTU1IC41NzgxbC44NjU2IC44MDdhOS4yOTM2IDkuMjkzNiAwIDAgMCAtLjAyODMgLjI5MzVsLTEuMDA3MyAuNjIzNmEuMzQ0MiAuMzQ0MiAwIDAgMCAwIC41ODkybDEuMDA3MyAuNjIzNmMuMDA4IC4wOTgyIC4wMTgyIC4xOTY0IC4wMjgzIC4yOTM2bC0uODY1NiAuODA3OWEuMzQ2MiAuMzQ2MiAwIDAgMCAuMTE1NSAuNTc4bDEuMTA2NSAuNDE0MWMuMDI3MyAuMDk2MiAuMDU2NyAuMTkxNCAuMDg3IC4yODU1bC0uNjkwNCAuOTU4N2EuMzQ1MiAuMzQ1MiAwIDAgMCAuMjI2OCAuNTQ0N2wxLjE2NjIgLjE4OTNjLjA0NTYgLjA4OCAuMDkyMiAuMTc1MSAuMTQwOCAuMjYyMmwtLjQ5MSAxLjA3NjJhLjM0NjIgLjM0NjIgMCAwIDAgLjMyOCAuNDlsMS4xODM0IC0uMDQxNWMuMDYxOCAuMDc2OSAuMTIzNSAuMTUyOCAuMTg3MyAuMjI3N2wtLjI3MTMgMS4xNTQxYS4zNDYyIC4zNDYyIDAgMCAwIC40MTcxIC40MTYxbDEuMTUzIC0uMjcxM2MuMDc1IC4wNjM4IC4xNTEgLjEyNTUgLjIyNzkgLjE4NjNsLS4wNDE1IDEuMTg0NWEuMzQ0MiAuMzQ0MiAwIDAgMCAuNDkgLjMyN2wxLjA3NjEgLS40OWMuMDg3IC4wNDg2IC4xNzQxIC4wOTUxIC4yNjIyIC4xNDA3bC4xOTAzIDEuMTY2MmEuMzQ4MyAuMzQ4MyAwIDAgMCAuNTQ0NyAuMjI2OGwuOTU4NyAtLjY5MDRhOS4yOTkgOS4yOTkgMCAwIDAgLjI4NTUgLjA4N2wuNDE0IDEuMTA2NmEuMzQ1MiAuMzQ1MiAwIDAgMCAuNTc4MSAuMTE1NGwuODA3OSAtLjg2NTZjLjA5NzIgLjAxMTEgLjE5NTQgLjAyMDMgLjI5MzYgLjAyOTRsLjYyMzYgMS4wMDczYS4zNDcyIC4zNDcyIDAgMCAwIC41ODkyIDBsLjYyMzYgLTEuMDA3M2MuMDk4MiAtLjAwOTEgLjE5NjQgLS4wMTgzIC4yOTM2IC0uMDI5NGwuODA2OSAuODY1NmEuMzQ4MyAuMzQ4MyAwIDAgMCAuNTc4IC0uMTE1NGwuNDE0MSAtMS4xMDY2YTguNDYyNiA4LjQ2MjYgMCAwIDAgLjI4NTUgLS4wODdsLjk1ODcgLjY5MDRhLjM0NTIgLjM0NTIgMCAwIDAgLjU0NDcgLS4yMjY4bC4xOTAzIC0xLjE2NjJjLjA4OCAtLjA0NTYgLjE3NTEgLS4wOTMxIC4yNjIyIC0uMTQwN2wxLjA3NjIgLjQ5YS4zNDcyIC4zNDcyIDAgMCAwIC40OSAtLjMyN2wtLjA0MTUgLTEuMTg0NWE2LjcyNjcgNi43MjY3IDAgMCAwIC4yMjY3IC0uMTg2M2wxLjE1MzEgLjI3MTNhLjM0NzIgLjM0NzIgMCAwIDAgLjQxNzEgLS40MTZsLS4yNzEzIC0xLjE1NDJjLjA2MjggLS4wNzQ5IC4xMjU1IC0uMTUwOCAuMTg2MyAtLjIyNzhsMS4xODQ1IC4wNDE1YS4zNDQyIC4zNDQyIDAgMCAwIC4zMjggLS40OWwtLjQ5IC0xLjA3NmMuMDQ3NSAtLjA4NzIgLjA5NTEgLS4xNzQyIC4xNDA3IC0uMjYyM2wxLjE2NjIgLS4xODkzYS4zNDgzIC4zNDgzIDAgMCAwIC4yMjU4IC0uNTQ0N2wtLjY5MDQgLS45NTg3bC4wODcgLS4yODU1bDEuMTA2NiAtLjQxNGEuMzQ2MiAuMzQ2MiAwIDAgMCAuMTE1NCAtLjU3ODFsLS44NjU2IC0uODA3OWMuMDEwMSAtLjA5NzIgLjAyMDIgLS4xOTU0IC4wMjgzIC0uMjkzNmwxLjAwNzMgLS42MjM2YS4zNDQyIC4zNDQyIDAgMCAwIDAgLS41ODkyem0tNi43NDEzIDguMzU1MWEuNzEzOCAuNzEzOCAwIDAgMSAuMjk4NiAtMS4zOTZhLjcxNCAuNzE0IDAgMSAxIC0uMjk5NyAxLjM5NnptLS4zNDIyIC0yLjMxNDJhLjY0OSAuNjQ5IDAgMCAwIC0uNzcxNSAuNWwtLjM1NzMgMS42Njg1Yy0xLjEwMzUgLjUwMSAtMi4zMjg1IC43Nzk1IC0zLjYxOTMgLjc3OTVhOC43MzY4IDguNzM2OCAwIDAgMSAtMy42OTUxIC0uODE0bC0uMzU3NCAtMS42Njg0YS42NDggLjY0OCAwIDAgMCAtLjc3MTQgLS40OTlsLTEuNDczIC4zMTU4YTguNzIxNiA4LjcyMTYgMCAwIDEgLS43NjEzIC0uODk4aDcuMTY3NmMuMDgxIDAgLjEzNTYgLS4wMTQxIC4xMzU2IC0uMDg4di0yLjUzNmMwIC0uMDc0IC0uMDUzNiAtLjA4ODEgLS4xMzU2IC0uMDg4MWgtMi4wOTY2di0xLjYwNzdoMi4yNjc3Yy4yMDY1IDAgMS4xMDY1IC4wNTg3IDEuMzk0IDEuMjA4OGMuMDkwMSAuMzUzMyAuMjg3NSAxLjUwNDQgLjQyMzIgMS44NzI5Yy4xMzQ2IC40MTMgLjY4MzMgMS4yMzgxIDEuMjY4NSAxLjIzODFoMy41NzE2YS43NDkyIC43NDkyIDAgMCAwIC4xMjk2IC0uMDEzMWE4Ljc4NzQgOC43ODc0IDAgMCAxIC0uODExOSAuOTUyNnpNNi44MzY5IDIwLjAyNGEuNzE0IC43MTQgMCAxIDEgLS4yOTk3IC0xLjM5NmEuNzE0IC43MTQgMCAwIDEgLjI5OTcgMS4zOTZ6TTQuMTE3NyA4Ljk5NzJhLjcxMzcgLjcxMzcgMCAxIDEgLTEuMzA0IC41NzkxYS43MTM3IC43MTM3IDAgMCAxIDEuMzA0IC0uNTc5em0tLjgzNTIgMS45ODEzbDEuNTM0NyAtLjY4MjRhLjY1IC42NSAwIDAgMCAuMzMgLS44NTg1bC0uMzE1OCAtLjcxNDdoMS4yNDMydjUuNjAyNUgzLjU2NjlhOC43NzUzIDguNzc1MyAwIDAgMSAtLjI4MzQgLTMuMzQ4em02LjczNDMgLS41NDM3VjguNzgzNmgyLjk2MDFjLjE1MyAwIDEuMDc5MiAuMTc3MiAxLjA3OTIgLjg2OTdjMCAuNTc1IC0uNzEwNyAuNzgxNSAtMS4yOTQ4IC43ODE1em0xMC43NTc0IDEuNDg2MmMwIC4yMTg3IC0uMDA4IC40MzYzIC0uMDI0MyAuNjUxaC0uOWMtLjA5IDAgLS4xMjY1IC4wNTg2IC0uMTI2NSAuMTQ3N3YuNDEzYzAgLjk3MyAtLjU0ODcgMS4xODQ2IC0xLjAyOTYgMS4yMzgyYy0uNDU3NiAuMDUxNyAtLjk2NDggLS4xOTEzIC0xLjAyNzUgLS40NzE3Yy0uMjcwNCAtMS41MTg2IC0uNzE5OCAtMS44NDM2IC0xLjQzMDUgLTIuNDAzNGMuODgxNyAtLjU1OTkgMS43OTkgLTEuMzg2IDEuNzk5IC0yLjQ5MTVjMCAtMS4xOTM2IC0uODE5IC0xLjk0NTggLTEuMzc2OSAtMi4zMTUzYy0uNzgyNSAtLjUxNjMgLTEuNjQ5MSAtLjYxOTUgLTEuODgzIC0uNjE5NUg1LjQ2ODJhOC43NjUxIDguNzY1MSAwIDAgMSA0LjkwNyAtMi43Njk5bDEuMDk3NCAxLjE1MWEuNjQ4IC42NDggMCAwIDAgLjkxODIgLjAyMTNsMS4yMjcgLTEuMTc0M2E4Ljc3NTMgOC43NzUzIDAgMCAxIDYuMDA0NCA0LjI3NjJsLS44NDAzIDEuODk4MmEuNjUyIC42NTIgMCAwIDAgLjMzIC44NTg1bDEuNjE3OCAuNzE4OGMuMDI4MyAuMjg3NSAuMDQyNSAuNTc3IC4wNDI1IC44NzE3em0tOS4zMDA2IC05LjU5OTNhLjcxMjggLjcxMjggMCAxIDEgLjk4NCAxLjAzMTZhLjcxMzcgLjcxMzcgMCAwIDEgLS45ODQgLTEuMDMxNnptOC4zMzg5IDYuNzFhLjcxMDcgLjcxMDcgMCAwIDEgLjkzOTUgLS4zNjI1YS43MTM3IC43MTM3IDAgMSAxIC0uOTQwNSAuMzYzNXoiLz48L2c+PC9zdmc+Cg==",
+   "manifest": {
+    "id": "io.github.aideplus.rust",
+    "name": "Rust",
+    "version": "1.0",
+    "versionCode": 1,
+    "icon": "icon.svg",
+    "author": "AIDE+",
+    "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus",
+    "description": "Completion, go to definition, find usages, diagnostics and file structure for .rs files through rust-analyzer running in the terminal environment (install it with one tap in the plugin details, or in Termux: pkg install rust rust-src rust-analyzer as the plugin README describes). Folders with Cargo.toml open as Rust projects: Run executes cargo run with the build directory in the environment's home folder, because programs cannot run from shared storage. Adds a console and a web server project template without dependencies.",
+    "descriptions": {
+     "zh-CN": "借助终端环境里的 rust-analyzer，为 .rs 文件提供补全、转到声明、查找用法、诊断与文件结构（可在插件详情里一键安装，或在 Termux 里按插件 README 执行 pkg install rust rust-src rust-analyzer）。有 Cargo.toml 的文件夹按 Rust 项目打开：运行按钮执行 cargo run，构建目录放在环境的家目录里（共享存储上不能运行程序）。另带不依赖第三方库的控制台与 Web 服务器两个新建项目模板。",
+     "de": "Vervollständigung, Gehe zu Definition, Verwendungen suchen, Diagnosen und Dateistruktur für .rs-Dateien über rust-analyzer in der Terminalumgebung (mit einem Tippen in den Plugin-Details installieren oder in Termux: pkg install rust rust-src rust-analyzer wie in der README des Plugins beschrieben). Ordner mit Cargo.toml werden als Rust-Projekte geöffnet: Ausführen startet cargo run mit dem Build-Verzeichnis im Home-Ordner der Umgebung, weil Programme im gemeinsamen Speicher nicht laufen können. Dazu Projektvorlagen ohne Abhängigkeiten für ein Konsolenprogramm und einen Webserver.",
+     "pt": "Conclusão de código, ir para a definição, localizar utilizações, diagnósticos e estrutura do ficheiro para ficheiros .rs através do rust-analyzer no ambiente de terminal (instale-o com um toque nos detalhes do plugin ou, no Termux, pkg install rust rust-src rust-analyzer como descrito no README do plugin). Pastas com Cargo.toml abrem como projetos Rust: Executar corre cargo run com a pasta de compilação na pasta pessoal do ambiente, porque não é possível executar programas no armazenamento partilhado. Inclui modelos de projeto sem dependências para um programa de consola e um servidor web."
+    },
+    "languageServers": [
+     {
+      "id": "rust-analyzer",
+      "name": "Rust (rust-analyzer)",
+      "extensions": [
+       "rs"
+      ],
+      "languageId": "rust",
+      "command": [
+       "rust-analyzer"
+      ],
+      "environment": "",
+      "rootMarkers": [
+       "Cargo.toml",
+       "rust-project.json"
+      ],
+      "handshakeTimeoutMs": 60000,
+      "install": {
+       "termux": [
+        "apt-get update",
+        "apt-get install -y rust rust-src rust-analyzer clang",
+        "mkdir -p \"$HOME/.cargo\" && if ! grep -qs '^\\[build\\]' \"$HOME/.cargo/config.toml\"; then printf '\\n[build]\\ntarget-dir = \"%s\"\\n' \"$HOME/.cache/aide-cargo-target\" >> \"$HOME/.cargo/config.toml\"; fi"
+       ],
+       "apt": [
+        "apt-get update",
+        "apt-get install -y curl ca-certificates gcc libc6-dev",
+        "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs -o /tmp/rustup-init.sh",
+        "sh /tmp/rustup-init.sh -y --profile minimal --component rust-analyzer,rust-src,rustfmt --no-modify-path && rm -f /tmp/rustup-init.sh",
+        "for tool in cargo rustc rustup rust-analyzer rustfmt; do ln -sf \"$HOME/.cargo/bin/$tool\" \"/usr/local/bin/$tool\"; done",
+        "mkdir -p \"$HOME/.cargo\" && if ! grep -qs '^\\[build\\]' \"$HOME/.cargo/config.toml\"; then printf '\\n[build]\\ntarget-dir = \"%s\"\\n' \"$HOME/.cache/aide-cargo-target\" >> \"$HOME/.cargo/config.toml\"; fi"
+       ],
+       "pacman": [
+        "pacman -Sy --noconfirm --needed rustup gcc",
+        "rustup set profile minimal",
+        "rustup default stable",
+        "rustup component add rust-analyzer rust-src rustfmt",
+        "command -v rust-analyzer >/dev/null 2>&1 || ln -sf \"$(command -v rustup)\" /usr/local/bin/rust-analyzer",
+        "mkdir -p \"$HOME/.cargo\" && if ! grep -qs '^\\[build\\]' \"$HOME/.cargo/config.toml\"; then printf '\\n[build]\\ntarget-dir = \"%s\"\\n' \"$HOME/.cache/aide-cargo-target\" >> \"$HOME/.cargo/config.toml\"; fi"
+       ]
+      }
+     }
+    ],
+    "templates": [
+     {
+      "name": "Rust Console",
+      "zip": "templates/rust-console.zip",
+      "description": "Console program with a module and unit tests (cargo test), no dependencies. Run executes cargo run; needs Rust (cargo) in the terminal environment.",
+      "category": "console",
+      "technology": "Rust",
+      "package": false,
+      "module": "",
+      "open": [
+       "src/main.rs",
+       "src/greeting.rs"
+      ]
+     },
+     {
+      "name": "Rust Web Server",
+      "zip": "templates/rust-web.zip",
+      "description": "Web server on the standard library only (std::net, no crates to download) that serves an embedded page and a JSON endpoint. Run starts it on port 8080; needs Rust (cargo) in the terminal environment.",
+      "category": "web",
+      "technology": "Rust",
+      "package": false,
+      "module": "",
+      "open": [
+       "src/main.rs",
+       "static/index.html"
+      ]
+     }
+    ],
+    "minHostApi": 11
+   }
+  },
+  {
+   "file": "io.github.aideplus.php-2.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.php-2/io.github.aideplus.php-2.aplug",
+   "size": 7989,
+   "sha256": "6a020f39e8ab63a236fd7bb64472710d7284294bdcca182ad1da77c3dc3cdc4c",
+   "published": "2026-12-03T16:48:29Z",
+   "license": "AGPL-3.0",
+   "icon": "data:image/svg+xml;base64,PCEtLSBTaW1wbGUgSWNvbnM6IHBocCAoQ0MwLTEuMCnvvIznlLEgdG9vbHMvaWNvbnMvYnJhbmRfaWNvbi5weSDnlJ/miJAgLS0+CjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNDggNDgiPjxjbGlwUGF0aCBpZD0idCI+PHBhdGggZD0iTTEwIDBIMzhBMTAgMTAgMCAwIDEgNDggMTBWMzhBMTAgMTAgMCAwIDEgMzggNDhIMTBBMTAgMTAgMCAwIDEgMCAzOFYxMEExMCAxMCAwIDAgMSAxMCAwWiIvPjwvY2xpcFBhdGg+PGcgY2xpcC1wYXRoPSJ1cmwoI3QpIj48cGF0aCBmaWxsPSIjNzc3QkI0IiBkPSJNMCAwSDQ4VjQ4SDBaIi8+PHBhdGggZmlsbD0iI0ZGRkZGRiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNC44IDQuOCkgc2NhbGUoMS42KSIgZD0iTTcuMDEgMTAuMjA3aC0uOTQ0bC0uNTE1IDIuNjQ4aC44MzhjLjU1NiAwIC45NyAtLjEwNSAxLjI0MiAtLjMxNGMuMjcyIC0uMjEgLjQ1NSAtLjU1OSAuNTUgLTEuMDQ5Yy4wOTIgLS40NyAuMDUgLS44MDIgLS4xMjQgLS45OTVjLS4xNzUgLS4xOTMgLS41MjMgLS4yOSAtMS4wNDcgLS4yOXpNMTIgNS42ODhDNS4zNzMgNS42ODggMCA4LjUxNCAwIDEyczUuMzczIDYuMzEzIDEyIDYuMzEzUzI0IDE1LjQ4NiAyNCAxMmMwIC0zLjQ4NiAtNS4zNzMgLTYuMzEyIC0xMiAtNi4zMTJ6bS0zLjI2IDcuNDUxYy0uMjYxIC4yNSAtLjU3NSAuNDM4IC0uOTE3IC41NTFjLS4zMzYgLjEwOCAtLjc2NSAuMTY0IC0xLjI4NSAuMTY0SDUuMzU3bC0uMzI3IDEuNjgxSDMuNjUybDEuMjMgLTYuMzI2aDIuNjVjLjc5NyAwIDEuMzc4IC4yMDkgMS43NDQgLjYyOGMuMzY2IC40MTggLjQ3NiAxLjAwMiAuMzMgMS43NTJhMi44MzYgMi44MzYgMCAwIDEgLS4zMDUgLjg0N2MtLjE0MyAuMjU1IC0uMzMgLjQ5IC0uNTYxIC43MDN6bTQuMDI0IC43MTVsLjU0MyAtMi43OTljLjA2MyAtLjMxOCAuMDM5IC0uNTM2IC0uMDY4IC0uNjUxYy0uMTA3IC0uMTE2IC0uMzM2IC0uMTc0IC0uNjg3IC0uMTc0SDExLjQ2bC0uNzA0IDMuNjI1SDkuMzg4bDEuMjMgLTYuMzI3aDEuMzY3bC0uMzI3IDEuNjgyaDEuMjE4Yy43NjcgMCAxLjI5NSAuMTM0IDEuNTg2IC40MDFzLjM3OCAuNyAuMjYzIDEuMjk5bC0uNTcyIDIuOTQ0aC0xLjM4OXptNy41OTcgLTIuMjY1YTIuNzgyIDIuNzgyIDAgMCAxIC0uMzA1IC44NDdjLS4xNDMgLjI1NSAtLjMzIC40OSAtLjU2MSAuNzAzYTIuNDQgMi40NCAwIDAgMSAtLjkxNyAuNTUxYy0uMzM2IC4xMDggLS43NjUgLjE2NCAtMS4yODYgLjE2NGgtMS4xOGwtLjMyNyAxLjY4MmgtMS4zNzhsMS4yMyAtNi4zMjZoMi42NDljLjc5NyAwIDEuMzc4IC4yMDkgMS43NDQgLjYyOGMuMzY2IC40MTcgLjQ3NyAxLjAwMSAuMzMxIDEuNzUxek0xNy43NjYgMTAuMjA3aC0uOTQzbC0uNTE2IDIuNjQ4aC44MzhjLjU1NyAwIC45NzEgLS4xMDUgMS4yNDIgLS4zMTRjLjI3MiAtLjIxIC40NTUgLS41NTkgLjU1MSAtMS4wNDljLjA5MiAtLjQ3IC4wNDkgLS44MDIgLS4xMjUgLS45OTVzLS41MjQgLS4yOSAtMS4wNDcgLS4yOXoiLz48L2c+PC9zdmc+Cg==",
+   "manifest": {
+    "id": "io.github.aideplus.php",
+    "name": "PHP",
+    "version": "1.1",
+    "versionCode": 2,
+    "icon": "icon.svg",
+    "author": "AIDE+",
+    "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus",
+    "description": "Completion, go to definition, find usages, diagnostics and file structure for .php and .phtml files through the Phpactor language server running in the terminal environment (install PHP 8.2 or newer there and make the phpactor command available, e.g. Termux: pkg install php composer, then phpactor.phar as the plugin README describes; the language server needs AIDE+ newer than 2.3.5.7-alpha11). Adds a plain PHP website and a Slim 4 project template.",
+    "descriptions": {
+     "zh-CN": "借助终端环境里的 Phpactor 语言服务器，为 .php、.phtml 文件提供补全、转到声明、查找用法、诊断与文件结构（需先在该环境装好 PHP 8.2 以上，并让 phpactor 命令能直接运行，例如 Termux：pkg install php composer，再按插件 README 装 phpactor.phar；语言服务器需要 2.3.5.7-alpha11 之后的 AIDE+）。另带 PHP 网站与 Slim 4 两个新建项目模板。",
+     "de": "Vervollständigung, Gehe zu Definition, Verwendungen suchen, Diagnosen und Dateistruktur für .php- und .phtml-Dateien über den Phpactor-Sprachserver in der Terminalumgebung (dort zuerst PHP 8.2 oder neuer installieren und den Befehl phpactor bereitstellen, z. B. Termux: pkg install php composer, danach phpactor.phar wie in der README des Plugins beschrieben; der Sprachserver braucht AIDE+ neuer als 2.3.5.7-alpha11). Dazu Projektvorlagen für eine einfache PHP-Website und Slim 4.",
+     "pt": "Conclusão de código, ir para a definição, localizar utilizações, diagnósticos e estrutura do ficheiro para ficheiros .php e .phtml através do servidor de linguagem Phpactor no ambiente de terminal (instale primeiro PHP 8.2 ou posterior nesse ambiente e disponibilize o comando phpactor, por exemplo no Termux: pkg install php composer e depois o phpactor.phar como descrito no README do plugin; o servidor de linguagem requer AIDE+ posterior a 2.3.5.7-alpha11). Inclui modelos de projeto para um site PHP simples e Slim 4."
+    },
+    "languageServers": [
+     {
+      "id": "phpactor",
+      "name": "PHP (Phpactor)",
+      "extensions": [
+       "php",
+       "phtml"
+      ],
+      "languageId": "php",
+      "command": [
+       "phpactor",
+       "language-server"
+      ],
+      "environment": "",
+      "rootMarkers": [
+       "composer.json"
+      ],
+      "initializationOptions": {
+       "language_server.diagnostic_outsource": false
+      },
+      "handshakeTimeoutMs": 60000,
+      "install": {
+       "termux": [
+        "apt-get update",
+        "apt-get install -y php composer curl",
+        "php -r 'exit(PHP_VERSION_ID >= 80200 ? 0 : 1);' || { echo 'phpactor needs PHP 8.2 or newer' >&2; exit 1; }",
+        "mkdir -p \"$PREFIX/opt/phpactor\"",
+        "curl -fLo \"$PREFIX/opt/phpactor/phpactor.phar\" https://github.com/phpactor/phpactor/releases/download/2026.10.07.0/phpactor.phar",
+        "echo \"b28bf6166e016d539fc2f2aec18ef918b12590e436a6f1ccbdf30b5bbdbdb16b  $PREFIX/opt/phpactor/phpactor.phar\" | sha256sum -c -",
+        "printf '#!%s/bin/sh\\nexec php %s/opt/phpactor/phpactor.phar \"$@\"\\n' \"$PREFIX\" \"$PREFIX\" > \"$PREFIX/bin/phpactor\"",
+        "chmod 700 \"$PREFIX/bin/phpactor\""
+       ],
+       "apt": [
+        "apt-get update",
+        "apt-get install -y php-cli php-mbstring composer unzip curl ca-certificates",
+        "php -r 'exit(PHP_VERSION_ID >= 80200 ? 0 : 1);' || { echo 'phpactor needs PHP 8.2 or newer' >&2; exit 1; }",
+        "curl -fLo /tmp/phpactor.phar https://github.com/phpactor/phpactor/releases/download/2026.10.07.0/phpactor.phar",
+        "echo \"b28bf6166e016d539fc2f2aec18ef918b12590e436a6f1ccbdf30b5bbdbdb16b  /tmp/phpactor.phar\" | sha256sum -c -",
+        "install -m 755 /tmp/phpactor.phar /usr/local/bin/phpactor",
+        "rm -f /tmp/phpactor.phar"
+       ],
+       "pacman": [
+        "pacman -Sy --noconfirm --needed php composer unzip curl",
+        "php -r 'exit(PHP_VERSION_ID >= 80200 ? 0 : 1);' || { echo 'phpactor needs PHP 8.2 or newer' >&2; exit 1; }",
+        "curl -fLo /tmp/phpactor.phar https://github.com/phpactor/phpactor/releases/download/2026.10.07.0/phpactor.phar",
+        "echo \"b28bf6166e016d539fc2f2aec18ef918b12590e436a6f1ccbdf30b5bbdbdb16b  /tmp/phpactor.phar\" | sha256sum -c -",
+        "install -m 755 /tmp/phpactor.phar /usr/local/bin/phpactor",
+        "rm -f /tmp/phpactor.phar"
+       ]
+      }
+     }
+    ],
+    "templates": [
+     {
+      "name": "PHP Website",
+      "zip": "templates/php-website.zip",
+      "description": "Minimal PHP website without dependencies (public/index.php and a function in src/). Run starts PHP's built-in server on port 8000 (php -S 127.0.0.1:8000 -t public); needs PHP in the terminal environment.",
+      "category": "web",
+      "technology": "PHP",
+      "package": false,
+      "module": "",
+      "open": [
+       "public/index.php",
+       "src/greeting.php"
+      ]
+     },
+     {
+      "name": "Slim (PHP)",
+      "zip": "templates/slim.zip",
+      "description": "Slim 4 micro-framework app with three routes and a class in src/. Run installs the dependencies with composer install first, then starts php -S on port 8000; needs PHP and Composer in the terminal environment.",
+      "category": "web",
+      "technology": "PHP/Slim",
+      "package": false,
+      "module": "",
+      "open": [
+       "public/index.php",
+       "src/Greeter.php"
+      ]
+     }
+    ],
+    "minHostApi": 9
+   }
+  },
+  {
+   "file": "io.github.aideplus.dart-2.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.dart-2/io.github.aideplus.dart-2.aplug",
+   "size": 8924,
+   "sha256": "656c56ebd9a4288cda28ca2f21225f7e96652572dae9966beaef9601a84dd66d",
+   "published": "2026-12-03T16:48:33Z",
+   "license": "AGPL-3.0",
+   "icon": "data:image/svg+xml;base64,PCEtLSBTaW1wbGUgSWNvbnM6IGRhcnQgKENDMC0xLjAp77yM55SxIHRvb2xzL2ljb25zL2JyYW5kX2ljb24ucHkg55Sf5oiQIC0tPgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDQ4IDQ4Ij48Y2xpcFBhdGggaWQ9InQiPjxwYXRoIGQ9Ik0xMCAwSDM4QTEwIDEwIDAgMCAxIDQ4IDEwVjM4QTEwIDEwIDAgMCAxIDM4IDQ4SDEwQTEwIDEwIDAgMCAxIDAgMzhWMTBBMTAgMTAgMCAwIDEgMTAgMFoiLz48L2NsaXBQYXRoPjxnIGNsaXAtcGF0aD0idXJsKCN0KSI+PHBhdGggZmlsbD0iIzAxNzVDMiIgZD0iTTAgMEg0OFY0OEgwWiIvPjxwYXRoIGZpbGw9IiNGRkZGRkYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDkuNiA5LjYpIHNjYWxlKDEuMikiIGQ9Ik00LjEwNSA0LjEwNVM5LjE1OCAxLjU4IDExLjY4NCAuMzE2YTMuMDc5IDMuMDc5IDAgMCAxIDEuNDgxIC0uMzE1Yy43NjYgLjA0NyAxLjY3NyAuNzg4IDEuNjc3IC43ODhMMjQgOS45NDh2OS43ODloLTQuMjYzVjI0SDkuNzg5bC05IC05Qy4zMDMgMTQuNSAwIDEzLjc5NSAwIDEzLjEwNWMwIC0uMzE5IC4xOCAtLjgxOCAuMzE2IC0xLjEwNWwzLjc4OSAtNy44OTV6bS42NzkgLjY3OXYxMS43ODdjLjAwMiAuNTQzIC4wMjEgMS4wMjQgLjQ5OCAxLjUwOEwxMC4yMDQgMjNoOC41MzN2LTQuMjYzTDQuNzg0IDQuNzg0em0xMi4wNTUgLS42NzhjLS44OTkgLS44OTYgLTEuODA5IC0xLjc4IC0yLjc0IC0yLjY0M2MtLjMwMiAtLjI2NyAtLjU2NyAtLjQ2OCAtMS4wNyAtLjQ2MmMtLjM3IC4wMTQgLS44NyAuMTk1IC0uODcgLjE5NUw2LjM0MSA0LjEwNWwxMC40OTggLjAwMXoiLz48L2c+PC9zdmc+Cg==",
+   "manifest": {
+    "id": "io.github.aideplus.dart",
+    "name": "Dart / Flutter",
+    "version": "1.1",
+    "versionCode": 2,
+    "icon": "icon.svg",
+    "author": "AIDE+",
+    "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus",
+    "description": "Completion, go to definition, find usages, diagnostics, formatting and file structure for .dart files through the Dart analysis server (dart language-server) running in the terminal environment. Install the Dart SDK there first (Termux: pkg install dart); Flutter projects need Flutter in a Linux environment. The analysis server needs about 0.6–1 GB of memory, and the language server needs AIDE+ newer than 2.3.5.7-alpha11. Adds Dart console and Flutter app project templates.",
+    "descriptions": {
+     "zh-CN": "借助终端环境里的 Dart 分析服务器（dart language-server），为 .dart 文件提供补全、转到声明、查找用法、诊断、格式化与文件结构。需先在该环境装好 Dart SDK（Termux：pkg install dart）；Flutter 项目要在 Linux 环境里装 Flutter。分析服务器约占 0.6～1 GB 内存；语言服务器需要 2.3.5.7-alpha11 之后的 AIDE+。另带 Dart 控制台与 Flutter 应用两个新建项目模板。",
+     "de": "Vervollständigung, Gehe zu Definition, Verwendungen suchen, Diagnosen, Formatierung und Dateistruktur für .dart-Dateien über den Dart-Analyseserver (dart language-server) in der Terminalumgebung. Dort zuerst das Dart-SDK installieren (Termux: pkg install dart); Flutter-Projekte brauchen Flutter in einer Linux-Umgebung. Der Analyseserver braucht etwa 0,6–1 GB Arbeitsspeicher, der Sprachserver AIDE+ neuer als 2.3.5.7-alpha11. Dazu Projektvorlagen für eine Dart-Konsolenanwendung und eine Flutter-App.",
+     "pt": "Conclusão de código, ir para a definição, localizar utilizações, diagnósticos, formatação e estrutura do ficheiro para ficheiros .dart através do servidor de análise do Dart (dart language-server) no ambiente de terminal. Instale primeiro o SDK do Dart nesse ambiente (Termux: pkg install dart); os projetos Flutter precisam do Flutter num ambiente Linux. O servidor de análise usa cerca de 0,6–1 GB de memória e o servidor de linguagem requer AIDE+ posterior a 2.3.5.7-alpha11. Inclui modelos de projeto de consola Dart e de aplicação Flutter."
+    },
+    "languageServers": [
+     {
+      "id": "dart",
+      "name": "Dart",
+      "extensions": [
+       "dart"
+      ],
+      "languageId": "dart",
+      "command": [
+       "dart",
+       "language-server",
+       "--protocol=lsp"
+      ],
+      "environment": "",
+      "initializationOptions": {
+       "onlyAnalyzeProjectsWithOpenFiles": true
+      },
+      "handshakeTimeoutMs": 30000,
+      "install": {
+       "termux": [
+        "apt-get update",
+        "apt-get install -y dart"
+       ],
+       "apt": [
+        "apt-get update",
+        "apt-get install -y wget gpg ca-certificates",
+        "wget -qO- https://dl-ssl.google.com/linux/linux_signing_key.pub | gpg --dearmor --yes -o /usr/share/keyrings/dart.gpg",
+        "echo \"deb [signed-by=/usr/share/keyrings/dart.gpg arch=$(dpkg --print-architecture)] https://storage.googleapis.com/download.dartlang.org/linux/debian stable main\" > /etc/apt/sources.list.d/dart_stable.list",
+        "apt-get update",
+        "apt-get install -y dart",
+        "command -v dart >/dev/null 2>&1 || ln -sf /usr/lib/dart/bin/dart /usr/local/bin/dart"
+       ]
+      }
+     }
+    ],
+    "templates": [
+     {
+      "name": "Dart Console",
+      "zip": "templates/dart-console.zip",
+      "description": "Command-line Dart program with a library and a unit test. Run executes dart run (fetches packages first); needs the Dart SDK in the terminal environment (Termux: pkg install dart).",
+      "category": "console",
+      "technology": "Dart",
+      "package": false,
+      "module": "",
+      "open": [
+       "bin/console_app.dart",
+       "lib/console_app.dart"
+      ]
+     },
+     {
+      "name": "Flutter App",
+      "zip": "templates/flutter-app.zip",
+      "description": "Minimal Flutter app (counter page and widget test). Needs Flutter in a Linux environment; run flutter create --platforms=android,web . once before the first Run (see README). Run serves a web preview on http://127.0.0.1:8080; only debug APKs can be built.",
+      "category": "android",
+      "technology": "Dart/Flutter",
+      "package": false,
+      "module": "",
+      "open": [
+       "README.md",
+       "lib/main.dart"
+      ]
+     }
+    ],
+    "minHostApi": 9
+   }
+  },
+  {
+   "file": "io.github.aideplus.lua-3.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.lua-3/io.github.aideplus.lua-3.aplug",
+   "size": 26675727,
+   "sha256": "900a09e62ab58e4e0f7a36e6b1e2dc8e7c7e6b61a66d0c711c9414f3ccaf864f",
+   "published": "2026-12-03T16:49:38Z",
+   "license": "AGPL-3.0; Lua, LuaLS, AndroLua: MIT; GNU binutils: GPL-3.0",
+   "icon": "data:image/svg+xml;base64,PCEtLSBTaW1wbGUgSWNvbnM6IGx1YSAoQ0MwLTEuMCnvvIznlLEgdG9vbHMvaWNvbnMvYnJhbmRfaWNvbi5weSDnlJ/miJAgLS0+CjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNDggNDgiPjxjbGlwUGF0aCBpZD0idCI+PHBhdGggZD0iTTEwIDBIMzhBMTAgMTAgMCAwIDEgNDggMTBWMzhBMTAgMTAgMCAwIDEgMzggNDhIMTBBMTAgMTAgMCAwIDEgMCAzOFYxMEExMCAxMCAwIDAgMSAxMCAwWiIvPjwvY2xpcFBhdGg+PGcgY2xpcC1wYXRoPSJ1cmwoI3QpIj48cGF0aCBmaWxsPSIjMkMyRDcyIiBkPSJNMCAwSDQ4VjQ4SDBaIi8+PHBhdGggZmlsbD0iI0ZGRkZGRiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNy4yIDcuMikgc2NhbGUoMS40KSIgZD0iTS4zOCAxMC4zNzdsLS4yNzIgLS4wMzdjLS4wNDggLjM0NCAtLjA4MiAuNjk1IC0uMTAxIDEuMDQxbC4yNzUgLjAxNmMuMDE4IC0uMzQgLjA1MSAtLjY4MiAuMDk4IC0xLjAyek00LjEzNiAzLjI4OWwtLjE4NCAtLjIwNWMtLjI1OCAuMjMyIC0uNTA5IC40OCAtLjc0NiAuNzM0bC4yMDIgLjE4OGMuMjMxIC0uMjQ4IC40NzYgLS40OSAuNzI4IC0uNzE3ek01Ljc2OSAyLjA1OWwtLjE0NiAtLjIzNWMtLjI5NiAuMTg2IC0uNTg2IC4zODUgLS44NjMgLjU5NGwuMTY2IC4yMTljLjI3IC0uMjAzIC41NTQgLS4zOTkgLjg0MyAtLjU3OHpNMS44MjQgMTguMzY5Yy4xODUgLjI5NyAuMzg0IC41ODYgLjU5MyAuODYzbC4yMiAtLjE2NGMtLjIwNSAtLjI3MSAtLjM5OSAtLjU1NSAtLjU4IC0uODQ0bC0uMjMzIC4xNDV6TTEuMTI3IDE2LjQwMmwtLjI1NSAuMTA0Yy4xMjkgLjMxOCAuMjc0IC42MzUgLjQzMSAuOTQzbC4wMDUgLjAxbC4yNDUgLS4xMjVsLS4wMDUgLS4wMWMtLjE1MyAtLjMwMSAtLjI5NSAtLjYxMSAtLjQyMSAtLjkyMnpNLjI5OCA5LjMwOWwuMjY5IC4wNjNjLjA3NiAtLjMzMiAuMTY4IC0uNjY0IC4yNzIgLS45ODZsLS4yNjEgLS4wODdjLS4xMDggLjMzMiAtLjIwMiAuNjcyIC0uMjggMS4wMXpNLjI3NCAxMi40MmwtLjI3NSAuMDFjLjAxMiAuMzQ4IC4wNCAuNjk5IC4wODMgMS4wNDNsLjI3MyAtLjAzM2MtLjA0MiAtLjMzNiAtLjA2OSAtLjY4IC0uMDgxIC0xLjAyek0uMjU2IDE0LjUwNmMuMDczIC4zNCAuMTYyIC42ODIgLjI2NCAxLjAxNGwuMjYzIC0uMDhjLS4xIC0uMzI2IC0uMTg3IC0uNjU4IC0uMjU4IC0uOTlsLS4yNjkgLjA1NnpNMTEuNTczIC4yNzVMMTEuNTYzIDBjLS4zNDggLjAxMiAtLjY5OSAuMDM5IC0xLjA0NCAuMDgybC4wMzQgLjI3M2MuMzM4IC0uMDQxIC42OCAtLjA2OCAxLjAyIC0uMDh6TTIzLjIyMSA4LjU2NmMuMSAuMzI2IC4xODYgLjY2IC4yNTYgLjk5MmwuMjcgLS4wNTljLS4wNzIgLS4zNCAtLjE2IC0uNjgyIC0uMjYyIC0xLjAxNGwtLjI2NCAuMDgxek0xNy42MjEgMS4zODljLS4zMDkgLS4xNjQgLS42MjcgLS4zMTQgLS45NDcgLS40NDlsLS4xMDcgLjI1MmMuMzE0IC4xMzMgLjYyNSAuMjgxIC45MjYgLjQzOWwuMTI4IC0uMjQyek0xNS42OTMgLjU3MmMtLjMzMiAtLjEwNSAtLjY3IC0uMTk5IC0xLjAxIC0uMjc3bC0uMDYzIC4yNjhjLjMzMiAuMDc2IC42NjQgLjE2OCAuOTg4IC4yNzNsLjA4NSAtLjI2NHpNNi42NzQgMS41NDVjLjI5OCAtLjE1IC42MDYgLS4yOTEgLjkxNiAtLjQxOEw3LjQ4NiAuODczYy0uMzE3IC4xMjcgLS42MzIgLjI3MiAtLjkzNyAuNDI4bC0uMDE1IC4wMDhsLjEyNSAuMjQ0bC4wMTUgLS4wMDh6TTIzLjcyNyAxMS41ODhsLjI3NSAtLjAxYTExLjc5NyAxMS43OTcgMCAwIDAgLS4wODIgLTEuMDQ1bC0uMjczIC4wMzNjLjA0MSAuMzM4IC4wNjggLjY4MiAuMDggMS4wMjJ6TTEzLjY1NCAuMTA1Yy0uMzQ2IC0uMDQ3IC0uNjk2IC0uMDggLTEuMDQzIC0uMDk4bC0uMDE0IC4yNzNjLjMzOSAuMDE4IC42ODMgLjA1MSAxLjAxOSAuMDk4bC4wMzggLS4yNzN6TTkuNTQ0IC41MjdsLS4wNTggLS4yN2MtLjM0IC4wNzIgLS42ODEgLjE2IC0xLjAxNCAuMjY0bC4wODEgLjI2MmMuMzI1IC0uMDk5IC42NTkgLS4xODUgLjk5MSAtLjI1NnpNMS45MjEgNS40NjlsLjIzMSAuMTVjLjE4NSAtLjI4NSAuMzg0IC0uNTY2IC41OTIgLS44MzRsLS4yMTcgLS4xN2MtLjIxMyAuMjc2IC0uNDE3IC41NjMgLS42MDYgLjg1NHpNLjk0MyA3LjMxOGwuMjUzIC4xMDdjLjEzMiAtLjMxMyAuMjggLS42MjUgLjQzOSAtLjkyNGwtLjI0MyAtLjEyOGMtLjE2MyAuMzA3IC0uMzE0IC42MjUgLS40NDkgLjk0NXpNMTguMjIzIDIxLjk0M2wuMTQ1IC4yMzRjLjI5NSAtLjE4NiAuNTg2IC0uMzg1IC44NjMgLS41OTRsLS4xNjQgLS4yMTljLS4yNzIgLjIwNCAtLjU1NyAuNCAtLjg0NCAuNTc5ek0yMS4yNDggMTkuMjE5bC4yMTcgLjE3Yy4yMTUgLS4yNzMgLjQxOCAtLjU2MSAuNjA3IC0uODU0bC0uMjMgLS4xNDhjLS4xODYgLjI4NSAtLjM4NSAuNTY0IC0uNTk0IC44MzJ6TTE5Ljg1NSAyMC43MTVsLjE4NCAuMjAzYy4yNTggLS4yMyAuNTEgLS40NzkgLjc0NiAtLjczMmwtLjIwMSAtLjE4OGMtLjIzIC4yNDggLS40NzcgLjQ4OCAtLjcyOSAuNzE3ek0yMi4zNTkgMTcuNTA0bC4yNDQgLjEyOWMuMTYyIC0uMzA3IC4zMTQgLS42MjUgLjQ0OSAtLjk0NWwtLjI1NCAtLjEwN2ExMS4yNyAxMS4yNyAwIDAgMSAtLjQzOSAuOTIzek0yMy42MTcgMTMuNjI5bC4yNzMgLjAzOWMuMDQ5IC0uMzQ2IC4wODIgLS42OTUgLjEwMiAtMS4wNDNsLS4yNzUgLS4wMTRjLS4wMTggLjMzOCAtLjA1MSAuNjgyIC0uMSAxLjAxOHpNMjMuMTU2IDE1LjYyMWwuMjY0IC4wODZjLjEwNyAtLjMzMiAuMjAxIC0uNjcgLjI3OSAtMS4wMWwtLjI2OCAtLjA2M2MtLjA3NyAuMzMzIC0uMTY5IC42NjUgLS4yNzUgLjk4N3pNMjIuNDUzIDYuNjcyYy4xNTQgLjMwMyAuMjk3IC42MTcgLjQyNCAuOTMybC4yNTYgLS4xMDRjLS4xMzEgLS4zMjIgLS4yNzcgLS42NDMgLS40MzYgLS45NTNsLS4yNDQgLjEyNXpNOC4yOTYgMjMuNDE4Yy4zMzEgLjEwNyAuNjcgLjIwMSAxLjAwOSAuMjc5bC4wNjIgLS4yNjhjLS4zMzEgLS4wNzYgLS42NjMgLS4xNjggLS45ODYgLS4yNzNsLS4wODUgLjI2MnpNMTAuMzM1IDIzLjg4OWMuMzQ1IC4wNDkgLjY5NiAuMDgyIDEuMDQzIC4xMDJsLjAxNCAtLjI3NWMtLjMzOSAtLjAxOCAtLjY4MiAtLjA1MSAtMS4wMTkgLS4wOThsLS4wMzggLjI3MXpNMTcuMzI2IDIyLjQ0OWMtLjMwMyAuMTU0IC0uNjEzIC4yOTcgLS45MjYgLjQyNGwuMTA0IC4yNTZjLjMxOCAtLjEzMSAuNjM5IC0uMjc1IC45NDcgLS40MzRsLjAwNCAtLjAwMmwtLjEyMyAtLjI0NmwtLjAwNiAuMDAyek00LjYxMyAyMS40NjdjLjI3NCAuMjEzIC41NjIgLjQxOCAuODU0IC42MDVsLjE0OSAtLjIzYy0uMjg1IC0uMTg0IC0uNTY1IC0uMzg1IC0uODMzIC0uNTkybC0uMTcgLjIxN3pNMTIuNDE3IDIzLjcyNWwuMDA5IC4yNzVjLjM0OCAtLjAxNCAuNjk5IC0uMDQxIDEuMDQ1IC0uMDg0bC0uMDM1IC0uMjcxYy0uMzM2IC4wNDEgLS42OCAuMDY4IC0xLjAxOSAuMDh6TTYuMzcgMjIuNjA0Yy4zMDcgLjE2MiAuNjI1IC4zMTQgLjk0NiAuNDQ5bC4xMDcgLS4yNTRjLS4zMTMgLS4xMzMgLS42MjQgLS4yNzkgLS45MjQgLS40MzlsLS4xMjkgLjI0NHpNMy4wODMgMjAuMDQxYy4yMzMgLjI1OCAuNDggLjUxIC43MzQgLjc0NmwuMTg4IC0uMjAxYy0uMjQ5IC0uMjMgLS40OSAtLjQ3NyAtLjcxNyAtLjcyOWwtLjIwNSAuMTg0ek0xNC40NDUgMjMuNDc1bC4wNTkgLjI3Yy4zNCAtLjA3NCAuNjggLS4xNjIgMS4wMTQgLS4yNjZsLS4wODIgLS4yNjJjLS4zMjUgLjA5OSAtLjY1OSAuMTg1IC0uOTkxIC4yNTh6TTIxLjE4IC4xMjlBMi42ODkgMi42ODkgMCAxIDAgMjEuMTggNS41MDdBMi42ODkgMi42ODkgMCAxIDAgMjEuMTggLjEyOXpNMTUuMzI0IDE1LjQ0N2MwIC40NzEgLjMxNCAuNjYgLjg1MiAuNjZjLjY3IDAgMS4yOTcgLS4zOTYgMS4yOTcgLTEuMDE2di0uNjQ1Yy0uMjMgLjEwNyAtLjM3OSAuMTQxIC0xLjEwNyAuMjRjLS43MzUgLjEwOSAtMS4wNDIgLjMwNiAtMS4wNDIgLjc2MXpNMTIgMi44MThjLTUuMDcgMCAtOS4xOCA0LjEwOSAtOS4xOCA5LjE4YzAgNS4wNjggNC4xMSA5LjE4IDkuMTggOS4xOGM1LjA3IDAgOS4xOCAtNC4xMTEgOS4xOCAtOS4xOGMwIC01LjA3IC00LjExIC05LjE4IC05LjE4IC05LjE4em0tMi40ODcgMTMuNzdINS43NzF2LTYuMDIzaC43Njl2NS4zNDZoMi45NzR2LjY3N3ptNC4xMyAwaC0uNjE5di0uNjdjLS40MDUgLjU3IC0uODExIC43OTMgLTEuNDQ2IC43OTNjLS44NDMgMCAtMS4zOCAtLjQ2MyAtMS4zOCAtMS4xODJ2LTMuMjcxaC42ODZ2M2MwIC41MiAuMzQ3IC44NSAuODkzIC44NWMuNzE5IDAgMS4xODEgLS41NzggMS4xODEgLTEuNDYxdi0yLjM4OWguNjg2djQuMzN6bS0uNTMgLTguMzkzYzAgLTEuNDg0IDEuMjA1IC0yLjY4OSAyLjY4OSAtMi42ODlzMi42ODggMS4yMDUgMi42ODggMi42ODlzLTEuMjAzIDIuNjg4IC0yLjY4OCAyLjY4OHMtMi42ODkgLTEuMjAzIC0yLjY4OSAtMi42ODh6bTUuNTY3IDcuODU2di41MmMtLjIyMyAuMDU5IC0uMzMgLjA3NCAtLjQ3MSAuMDc0Yy0uMzQgMCAtLjYzNyAtLjIzOCAtLjcxMSAtLjU3Yy0uMzgxIC40MDYgLS45MTggLjYzNyAtMS40NzEgLjYzN2MtLjg3NyAwIC0xLjQyMiAtLjQ2MyAtMS40MjIgLTEuMjQ4YzAgLS41MjcgLjI1NiAtLjkxNiAuNzYgLTEuMTIzYy4yNjYgLS4xMDcgLjQxNCAtLjE0MSAxLjM4OSAtLjI2NGMuNTQ1IC0uMDY2IC43MTkgLS4xOTEgLjcxOSAtLjQ4di0uMTgyYzAgLS40MTIgLS4zNDggLS42NDUgLS45NjcgLS42NDVjLS42NDUgMCAtLjk1NyAuMjQgLTEuMDE2IC43N2gtLjY5M2MuMDQxIC0xIC42ODYgLTEuNDA0IDEuNzM0IC0xLjQwNGMxLjA2NiAwIDEuNjI3IC40MTIgMS42MjcgMS4xODJ2Mi40MTJjMCAuMjE1IC4xMzMgLjMzOCAuMzczIC4zMzhjLjA0MSAtLjAwMiAuMDc0IC0uMDAyIC4xNDkgLS4wMTd6Ii8+PC9nPjwvc3ZnPgo=",
+   "manifest": {
+    "id": "io.github.aideplus.lua",
+    "name": "Lua",
+    "version": "1.2",
+    "versionCode": 3,
+    "icon": "icon.svg",
+    "author": "AIDE+",
+    "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus",
+    "description": "Completion, diagnostics and navigation for .lua files with the bundled lua-language-server, including the aide.* API of AIDE+ plugins and AndroLua+ scripts. Run and an interactive console use the bundled Lua 5.3; Android builds pack src/main/lua. Adds a console and an AndLua app project template.",
+    "descriptions": {
+     "zh-CN": "内置 lua-language-server：.lua 文件的补全、诊断与跳转，认识 AIDE+ 插件的 aide.* 接口和 AndroLua+ 脚本。内置 Lua 5.3，可以直接运行脚本、打开交互控制台；构建 Android 项目时把 src/main/lua 打进 APK。新建项目里多了 Lua 控制台与 AndLua 应用两个模板。",
+     "de": "Vervollständigung, Diagnosen und Navigation für .lua-Dateien mit dem mitgelieferten lua-language-server, auch für die aide.*-Schnittstelle von AIDE+-Plugins und AndroLua+-Skripte. Ausführen und interaktive Konsole nutzen das mitgelieferte Lua 5.3; Android-Builds packen src/main/lua ein. Dazu Projektvorlagen für ein Konsolenprogramm und eine AndLua-App.",
+     "pt": "Conclusão, diagnósticos e navegação para ficheiros .lua com o lua-language-server incluído, também para a API aide.* dos plugins do AIDE+ e scripts AndroLua+. Executar e a consola interativa usam o Lua 5.3 incluído; as compilações Android empacotam src/main/lua. Inclui modelos de projeto para um programa de consola e uma app AndLua."
+    },
+    "entry": "io.github.aideplus.lua.LuaPlugin",
+    "settingsPage": {
+     "title": "Lua",
+     "summary": {
+      "en": "Language server, running and packaging",
+      "zh-CN": "语言服务器、运行与打包",
+      "de": "Sprachserver, Ausführen und Packen",
+      "pt": "Servidor de linguagem, execução e empacotamento"
+     },
+     "icon": "file-code",
+     "group": "code"
+    },
+    "settings": [
+     {
+      "key": "version",
+      "type": "enum",
+      "default": "auto",
+      "title": {
+       "en": "Lua version",
+       "zh-CN": "Lua 版本",
+       "de": "Lua-Version",
+       "pt": "Versão do Lua"
+      },
+      "summary": {
+       "en": "Version that completion and diagnostics assume. Automatic: 5.2 for AIDE+ plugins, otherwise 5.3 like the bundled interpreter and AndroLua+",
+       "zh-CN": "补全与诊断按哪个版本。自动：AIDE+ 插件用 5.2，其他工程用 5.3（与内置解释器、AndroLua+ 相同）",
+       "de": "Version für Vervollständigung und Diagnosen. Automatisch: 5.2 für AIDE+-Plugins, sonst 5.3 wie der mitgelieferte Interpreter und AndroLua+",
+       "pt": "Versão usada na conclusão e nos diagnósticos. Automático: 5.2 para plugins do AIDE+, caso contrário 5.3, como o interpretador incluído e o AndroLua+"
+      },
+      "options": [
+       {
+        "value": "auto",
+        "title": {
+         "en": "Automatic",
+         "zh-CN": "自动",
+         "de": "Automatisch",
+         "pt": "Automático"
+        }
+       },
+       "Lua 5.1",
+       "Lua 5.2",
+       "Lua 5.3",
+       "Lua 5.4",
+       "Lua 5.5",
+       "LuaJIT"
+      ],
+      "restart": true
+     },
+     {
+      "key": "diagnostics",
+      "type": "boolean",
+      "default": true,
+      "title": {
+       "en": "Show problems",
+       "zh-CN": "显示问题",
+       "de": "Probleme anzeigen",
+       "pt": "Mostrar problemas"
+      },
+      "summary": {
+       "en": "Errors and warnings from the language server",
+       "zh-CN": "语言服务器报告的错误与警告",
+       "de": "Fehler und Warnungen des Sprachservers",
+       "pt": "Erros e avisos do servidor de linguagem"
+      },
+      "lsp": "Lua.diagnostics.enable",
+      "lspTarget": "configuration"
+     },
+     {
+      "key": "globals",
+      "type": "string",
+      "default": "",
+      "title": {
+       "en": "Known global variables",
+       "zh-CN": "已知的全局变量",
+       "de": "Bekannte globale Variablen",
+       "pt": "Variáveis globais conhecidas"
+      },
+      "summary": {
+       "en": "Names that are not reported as undefined, separated by commas",
+       "zh-CN": "这些名字不报“未定义”，用逗号分隔",
+       "de": "Namen, die nicht als undefiniert gemeldet werden, durch Kommas getrennt",
+       "pt": "Nomes que não são indicados como indefinidos, separados por vírgulas"
+      },
+      "restart": true
+     },
+     {
+      "key": "interpreter",
+      "type": "string",
+      "default": "",
+      "title": {
+       "en": "Interpreter",
+       "zh-CN": "解释器",
+       "de": "Interpreter",
+       "pt": "Interpretador"
+      },
+      "summary": {
+       "en": "Command that Run uses, such as lua5.4. Empty: the bundled Lua 5.3, or lua from the terminal environment",
+       "zh-CN": "运行时用的命令，例如 lua5.4。留空用内置的 Lua 5.3，终端环境里用不了内置的就用那里装的 lua",
+       "de": "Befehl zum Ausführen, z. B. lua5.4. Leer: das mitgelieferte Lua 5.3 oder lua aus der Terminalumgebung",
+       "pt": "Comando usado em Executar, como lua5.4. Vazio: o Lua 5.3 incluído ou o lua do ambiente de terminal"
+      }
+     },
+     {
+      "key": "args",
+      "type": "string",
+      "default": "",
+      "title": {
+       "en": "Arguments",
+       "zh-CN": "运行参数",
+       "de": "Argumente",
+       "pt": "Argumentos"
+      },
+      "summary": {
+       "en": "Passed to the script. Set entry and args for a single project in its lua.properties",
+       "zh-CN": "传给脚本的参数。只给某个工程设置时，写在它的 lua.properties 里（entry、args）",
+       "de": "Werden an das Skript übergeben. Für ein einzelnes Projekt entry und args in dessen lua.properties setzen",
+       "pt": "Passados ao script. Para um único projeto, defina entry e args no respetivo lua.properties"
+      }
+     },
+     {
+      "key": "source",
+      "type": "string",
+      "default": "src/main/lua",
+      "title": {
+       "en": "Lua source folder",
+       "zh-CN": "Lua 源码目录",
+       "de": "Lua-Quellordner",
+       "pt": "Pasta das fontes Lua"
+      },
+      "summary": {
+       "en": "Scripts of an Android module that are added to the APK when it is built",
+       "zh-CN": "Android 模块里的这个目录在构建时打进 APK",
+       "de": "Skripte eines Android-Moduls, die beim Bauen in das APK kommen",
+       "pt": "Scripts de um módulo Android adicionados ao APK na compilação"
+      }
+     },
+     {
+      "key": "assets",
+      "type": "string",
+      "default": "lua",
+      "title": {
+       "en": "Folder in the APK",
+       "zh-CN": "在 APK 里的位置",
+       "de": "Ordner im APK",
+       "pt": "Pasta no APK"
+      },
+      "summary": {
+       "en": "Below assets/. Empty: directly in assets/",
+       "zh-CN": "assets/ 下的目录；留空直接放在 assets/ 里",
+       "de": "Unterhalb von assets/. Leer: direkt in assets/",
+       "pt": "Abaixo de assets/. Vazio: diretamente em assets/"
+      }
+     },
+     {
+      "key": "runtime",
+      "type": "boolean",
+      "default": true,
+      "title": {
+       "en": "Add the AndroLua+ runtime",
+       "zh-CN": "自动加入 AndroLua+ 运行库",
+       "de": "AndroLua+-Laufzeit hinzufügen",
+       "pt": "Adicionar o runtime do AndroLua+"
+      },
+      "summary": {
+       "en": "When a module has Lua sources but no androlua.jar, copy the bundled runtime into it",
+       "zh-CN": "模块有 Lua 源码却没有 androlua.jar 时，把内置的运行库复制进去",
+       "de": "Hat ein Modul Lua-Quellen, aber keine androlua.jar, wird die mitgelieferte Laufzeit hineinkopiert",
+       "pt": "Se um módulo tiver fontes Lua mas não androlua.jar, copia para ele o runtime incluído"
+      }
+     },
+     {
+      "key": "server",
+      "type": "string",
+      "default": "",
+      "title": {
+       "en": "Language server",
+       "zh-CN": "语言服务器",
+       "de": "Sprachserver",
+       "pt": "Servidor de linguagem"
+      },
+      "summary": {
+       "en": "Path of another lua-language-server. Empty: the bundled one",
+       "zh-CN": "改用别的 lua-language-server 时填它的路径；留空用内置的",
+       "de": "Pfad eines anderen lua-language-server. Leer: der mitgelieferte",
+       "pt": "Caminho de outro lua-language-server. Vazio: o incluído"
+      },
+      "restart": true
+     },
+     {
+      "key": "serverArgs",
+      "type": "string",
+      "default": "",
+      "title": {
+       "en": "Language server arguments",
+       "zh-CN": "语言服务器参数",
+       "de": "Argumente des Sprachservers",
+       "pt": "Argumentos do servidor de linguagem"
+      },
+      "summary": {
+       "en": "Added to its command line, such as --loglevel=trace",
+       "zh-CN": "加到它的命令行上，例如 --loglevel=trace",
+       "de": "Werden an die Befehlszeile angehängt, z. B. --loglevel=trace",
+       "pt": "Adicionados à linha de comandos, como --loglevel=trace"
+      },
+      "restart": true
+     }
+    ],
+    "templates": [
+     {
+      "name": "Lua Console",
+      "zip": "templates/lua-console.zip",
+      "description": "Console program with a module. Run executes main.lua in the terminal with the bundled Lua 5.3; the interactive console can load the project's modules.",
+      "category": "console",
+      "technology": "Lua",
+      "package": false,
+      "module": "",
+      "open": [
+       "main.lua",
+       "greeting.lua"
+      ]
+     },
+     {
+      "name": "AndLua App",
+      "zip": "templates/andlua-app.zip",
+      "description": "Android app written in Lua with the AndroLua+ runtime (import, loadlayout). Run builds and installs the APK; works on arm64-v8a and armeabi-v7a devices.",
+      "category": "android",
+      "technology": "Lua/AndroLua+",
+      "package": true,
+      "module": "app",
+      "open": [
+       "app/src/main/assets/main.lua",
+       "app/src/main/assets/layout.lua"
+      ]
+     }
+    ],
+    "minHostApi": 16
+   }
+  },
+  {
+   "file": "io.github.aideplus.javac-1.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.javac-1/io.github.aideplus.javac-1.aplug",
+   "size": 1349090,
+   "sha256": "33ef0e29f7e572b09e1527513fe47947afd9c997c356253c108ee735e03b3345",
+   "published": "2026-12-03T16:51:23Z",
+   "license": "AGPL-3.0; OpenJDK javac: GPL-2.0 with Classpath Exception",
+   "icon": "data:image/svg+xml;base64,PCEtLSBTaW1wbGUgSWNvbnM6IG9wZW5qZGsgKENDMC0xLjAp77yM55SxIHRvb2xzL2ljb25zL2JyYW5kX2ljb24ucHkg55Sf5oiQIC0tPgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDQ4IDQ4Ij48Y2xpcFBhdGggaWQ9InQiPjxwYXRoIGQ9Ik0xMCAwSDM4QTEwIDEwIDAgMCAxIDQ4IDEwVjM4QTEwIDEwIDAgMCAxIDM4IDQ4SDEwQTEwIDEwIDAgMCAxIDAgMzhWMTBBMTAgMTAgMCAwIDEgMTAgMFoiLz48L2NsaXBQYXRoPjxnIGNsaXAtcGF0aD0idXJsKCN0KSI+PHBhdGggZmlsbD0iI0QyNjkxRSIgZD0iTTAgMEg0OFY0OEgwWiIvPjxwYXRoIGZpbGw9IiNGRkZGRkYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDguMTYgOC4xNikgc2NhbGUoMS4zMikiIGQ9Ik0xMS45MTUgMEwxMS43IC4yMTVDOS41MTUgMi40IDcuNDcgNi4zOSA2LjA0NiAxMC40ODNjLTEuMDY0IDEuMDI0IC0zLjYzMyAyLjgxIC0zLjcxMSAzLjU1MWMtLjA5MyAuODcgMS43NDYgMi42MTEgMS41NSAzLjIzNWMtLjE5OCAuNjI1IC0xLjMwNCAxLjQwOCAtMS4wMTQgMS45MzljLjEgLjE4OCAuODIzIC4wMTEgMS4yNzcgLS40OTFhMTMuMzg5IDEzLjM4OSAwIDAgMCAtLjAxNyAyLjE0Yy4wNzYgLjkwNiAuMjcgMS42NjggLjY0MyAyLjIzMmMuMzcyIC41NjMgLjk1NiAuOTExIDEuNjY3IC45MTFjLjM5NyAwIC43MjcgLS4xMTQgMS4wMjQgLS4yNjRjLjI5OCAtLjE0OSAuNTcxIC0uMzMgLjkxIC0uNWMuNjggLS4zNCAxLjYzNCAtLjY2NiAzLjUzIC0uNjA0YzEuOTAzIC4wNjIgMi44NzIgLjM5IDMuNTU5IC43MDRjLjY4NyAuMzE0IDEuMTUgLjY2NCAxLjkyNSAuNjY0Yy43NjcgMCAxLjM5NSAtLjMzNiAxLjgwNyAtLjljLjQxMiAtLjU2MyAuNjMxIC0xLjMzIC43MiAtMi4yNGMuMDYgLS42MjMgLjA1NSAtMS4zMiAwIC0yLjA2NmMuNDU0IC40NSAxLjExNyAuNjA0IDEuMjEzIC40MjRjLjI5IC0uNTMgLS44MTYgLTEuMzE0IC0xLjAxMyAtMS45MzdjLS4xOTggLS42MjQgMS42NDIgLTIuMzY2IDEuNTQ5IC0zLjIzNmMtLjA4IC0uNzQ4IC0yLjcwNyAtMi41NjggLTMuNzQ4IC0zLjU4NkMxNi40MjggNi4zNzQgMTQuMzA4IDIuMzk0IDEyLjEzIC4yMTV6bS4xNzUgNi4wMzhhMi45NSAyLjk1IDAgMCAxIDIuOTQzIDIuOTQyYTIuOTUgMi45NSAwIDAgMSAtMi45NDMgMi45NDNBMi45NSAyLjk1IDAgMCAxIDkuMTQ4IDguOThhMi45NSAyLjk1IDAgMCAxIDIuOTQyIC0yLjk0MnpNOC42ODUgNy45ODNhMy41MTUgMy41MTUgMCAwIDAgLS4xNDUgLjk5N2MwIDEuOTUxIDEuNiAzLjU1IDMuNTUgMy41NWMxLjk1IDAgMy41NSAtMS41OTggMy41NSAtMy41NWMwIC0uMzI5IC0uMDQ2IC0uNjQ4IC0uMTMyIC0uOTUxYy4zMzQgLjA5NSAuNjQgLjIwOCAuOTE1IC4zMzZhNDIuNjk5IDQyLjY5OSAwIDAgMSAyLjA0MiA1LjgyOWMuNjc4IDIuNTQ1IDEuMDEgNC45MiAuODQ2IDYuNjA3Yy0uMDgyIC44NDQgLS4yOSAxLjUxIC0uNjA2IDEuOTRjLS4zMTUgLjQzMSAtLjcxMyAuNjUxIC0xLjMxNSAuNjUxYy0uNTkzIDAgLS45MzIgLS4yNyAtMS42NzMgLS42MWMtLjc0MSAtLjMzOCAtMS44MjUgLS42OTQgLTMuNzkyIC0uNzU4Yy0xLjk3NCAtLjA2NCAtMy4wNzMgLjI5MyAtMy44MjEgLjY2OWMtLjM3NSAuMTg4IC0uNjU5IC4zNzMgLS45MTEgLjVzLS40NjYgLjIgLS43NTIgLjJjLS41MyAwIC0uODc2IC0uMjA5IC0xLjE2IC0uNjRjLS4yODUgLS40MyAtLjQ3NCAtMS4xMDEgLS41NDUgLTEuOTQ4Yy0uMTQxIC0xLjY5MyAuMTc2IC00LjA2OSAuODIzIC02LjYxNGE0My4xNTUgNDMuMTU1IDAgMCAxIDEuOTM0IC01Ljc4M2MuMzQ4IC0uMTY3IC43NDkgLS4zMSAxLjE5MiAtLjQyNXptLTMuMzgyIDQuMzYyYS4yMTYgLjIxNiAwIDAgMSAuMTMgLjAzMWMtLjE2NiAuNTYgLS4zMjMgMS4xMTYgLS40NjMgMS42NjVhMzMuODQ5IDMzLjg0OSAwIDAgMCAtLjU0NyAyLjU1NWEzLjkgMy45IDAgMCAwIC0uMiAtLjM5Yy0uNTggLTEuMDEyIC0uOTE0IC0xLjY0MiAtMS4xNiAtMi4wOGMuMzE1IC0uMjQgMS42NzkgLTEuNzU1IDIuMjQgLTEuNzgxem0xMy4zOTQgLjAxYy41NjIgLjAyNyAxLjkyNiAxLjU0MyAyLjI0IDEuNzgzYy0uMjQ2IC40MzggLS41OCAxLjA2OCAtMS4xNiAyLjA4YTQuNDI4IDQuNDI4IDAgMCAwIC0uMTYzIC4zMDlhMzIuMzU0IDMyLjM1NCAwIDAgMCAtLjU2MiAtMi40OWE0MC41NzkgNDAuNTc5IDAgMCAwIC0uNDgyIC0xLjY1MmEuMjE2IC4yMTYgMCAwIDEgLjEyNyAtLjAzeiIvPjwvZz48L3N2Zz4K",
+   "manifest": {
+    "id": "io.github.aideplus.javac",
+    "name": "javac Annotation Processing",
+    "version": "1.0",
+    "versionCode": 1,
+    "icon": "icon.svg",
+    "author": "AIDE+",
+    "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus",
+    "description": "Runs annotationProcessor dependencies (Dagger, Hilt, Room, AutoValue, ...) with the bundled OpenJDK javac instead of the built-in ECJ. Disable the plugin to go back to ECJ.",
+    "descriptions": {
+     "zh-CN": "用内置的 OpenJDK javac 代替 ECJ 运行 annotationProcessor 声明的注解处理器（Dagger、Hilt、Room、AutoValue 等）。停用插件即回到 ECJ。",
+     "de": "Führt annotationProcessor-Abhängigkeiten (Dagger, Hilt, Room, AutoValue, …) mit dem mitgelieferten OpenJDK-javac statt mit ECJ aus. Plugin deaktivieren, um zu ECJ zurückzukehren.",
+     "pt": "Executa os processadores de anotações de annotationProcessor (Dagger, Hilt, Room, AutoValue, …) com o javac do OpenJDK incluído em vez do ECJ. Desative o plugin para voltar ao ECJ."
+    },
+    "entry": "io.github.aideplus.javac.JavacPlugin",
+    "minHostApi": 16
+   }
+  },
+  {
+   "file": "io.github.aideplus.bundle-2.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.bundle-2/io.github.aideplus.bundle-2.aplug",
+   "size": 48800929,
+   "sha256": "04debb6f2ba664fa51aa5d8836fc6179c1b00ab90d871ff0a6a05e09e553e1d8",
+   "published": "2026-12-03T16:52:09Z",
+   "license": "AGPL-3.0; bundletool: Apache-2.0",
+   "icon": "data:image/svg+xml;base64,PCEtLSBTaW1wbGUgSWNvbnM6IGFuZHJvaWQgKENDMC0xLjAp77yM55SxIHRvb2xzL2ljb25zL2JyYW5kX2ljb24ucHkg55Sf5oiQIC0tPgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDQ4IDQ4Ij48Y2xpcFBhdGggaWQ9InQiPjxwYXRoIGQ9Ik0xMCAwSDM4QTEwIDEwIDAgMCAxIDQ4IDEwVjM4QTEwIDEwIDAgMCAxIDM4IDQ4SDEwQTEwIDEwIDAgMCAxIDAgMzhWMTBBMTAgMTAgMCAwIDEgMTAgMFoiLz48L2NsaXBQYXRoPjxnIGNsaXAtcGF0aD0idXJsKCN0KSI+PHBhdGggZmlsbD0iIzFFOEUzRSIgZD0iTTAgMEg0OFY0OEgwWiIvPjxwYXRoIGZpbGw9IiNGRkZGRkYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDguMTYgOC4xNikgc2NhbGUoMS4zMikiIGQ9Ik0xOC40Mzk1IDUuNTU4NmMtLjY3NSAxLjE2NjQgLTEuMzUyIDIuMzMxOCAtMi4wMjc0IDMuNDk4Yy0uMDM2NiAtLjAxNTUgLS4wNzQyIC0uMDI4NiAtLjExMTMgLS4wNDNjLTEuODI0OSAtLjY5NTcgLTMuNDg0IC0uOCAtNC40MiAtLjc4N2MtMS44NTUxIC4wMTg1IC0zLjM1NDQgLjQ2NDMgLTQuMjU5NyAuODIwM2MtLjA4NCAtLjE0OTQgLTEuNzUyNiAtMy4wMjEgLTIuMDIxNSAtMy40ODY0YTEuMTQ1MSAxLjE0NTEgMCAwIDAgLS4xNDA2IC0uMTkxNGMtLjMzMTIgLS4zNjQgLS45MDU0IC0uNDg1OSAtMS4zNzkgLS4yMDNjLS40NzUgLjI4MiAtLjcxMzYgLjkzNjEgLS4zODg2IDEuNTAxOWMxLjk0NjYgMy4zNjk2IC0uMDk2NiAtLjIxNTggMS45NDczIDMuMzU5M2MuMDE3MiAuMDMxIC0uNDk0NiAuMjY0MiAtMS4zOTI2IDEuMDE3N0MyLjg5ODcgMTIuMTc2IC40NTIgMTQuNzcyIDAgMTguOTkwMmgyNGMtLjExOSAtMS4xMTA4IC0uMzY4NiAtMi4wOTkgLS43NDYxIC0zLjA2ODNjLS43NDM4IC0xLjkxMTggLTEuODQzNSAtMy4yOTI4IC0yLjc0MDIgLTQuMTgzNmExMi4xMDQ4IDEyLjEwNDggMCAwIDAgLTIuMTMwOSAtMS42ODc1Yy42NTk0IC0xLjEyMiAxLjMxMiAtMi4yNTU5IDEuOTY0OSAtMy4zODQ4Yy4yMDc3IC0uMzYxNSAuMTg4NiAtLjc5NTYgLS4wMDc5IC0xLjExOTFhMS4xMDAxIDEuMTAwMSAwIDAgMCAtLjg1MTUgLS41MzMyYy0uNTIyNSAtLjA1MzYgLS45MzkyIC4zMTI4IC0xLjA0ODggLjU0NDl6bS0uMDM5MSA4LjQ2MWMuMzk0NCAuNTkyNiAuMzI0IDEuMzMwNiAtLjE1NjMgMS42NTAzYy0uNDc5OSAuMzE5NyAtMS4xODggLjA5ODUgLTEuNTgyIC0uNDk0MWMtLjM5NDQgLS41OTI3IC0uMzI0IC0xLjMzMDcgLjE1NjMgLTEuNjUwNGMuNDcyNyAtLjMxNSAxLjE4MTIgLS4xMDg2IDEuNTgyIC40OTQxek03LjIwNyAxMy41MjczYy40ODAzIC4zMTk3IC41NTA2IDEuMDU3NyAuMTU2MyAxLjY1MDRjLS4zOTQgLjU5MjYgLTEuMTAzOCAuODEzOCAtMS41ODQgLjQ5NDFjLS40OCAtLjMxOTcgLS41NTAzIC0xLjA1NzcgLS4xNTYzIC0xLjY1MDRjLjQwMDggLS42MDIxIDEuMTA4NyAtLjgxMDYgMS41ODQgLS40OTQxeiIvPjwvZz48L3N2Zz4K",
+   "manifest": {
+    "id": "io.github.aideplus.bundle",
+    "name": "Android App Bundle",
+    "version": "1.1",
+    "versionCode": 2,
+    "icon": "icon.svg",
+    "author": "AIDE+",
+    "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus",
+    "description": "Includes the required runtime tools. Extracts and verifies bundled files on demand; explicit external tool configuration is preserved.",
+    "descriptions": {
+     "zh-CN": "内置 bundletool，首次构建时自动校验和释放；保留自定义工具配置。",
+     "de": "Enthält Laufzeitwerkzeuge; überprüft und entpackt sie bei Bedarf. Eigene Werkzeugpfade bleiben erhalten.",
+     "pt": "Inclui as ferramentas necessárias, verificadas e extraídas quando necessário. Mantém caminhos personalizados."
+    },
+    "entry": "io.github.aideplus.bundle.BundlePlugin",
+    "minHostApi": 16
+   }
+  },
+  {
+   "file": "io.github.aideplus.radare2-1.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.radare2-1/io.github.aideplus.radare2-1.aplug",
+   "size": 35078876,
+   "sha256": "82bd3f9a46ed4c23a09d90dd52e751ea6888d4c6e165058d5056a485a9062c97",
+   "published": "2026-12-03T16:53:38Z",
+   "license": "GPL-3.0",
+   "icon": "data:image/svg+xml;base64,PCEtLSBNYXRlcmlhbCBTeW1ib2xzOiBtZW1vcnkgKEdvb2dsZSwgQXBhY2hlLTIuMCnvvIznlLEgdG9vbHMvaWNvbnMvYnJhbmRfaWNvbi5weSDnlJ/miJAgLS0+CjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNDggNDgiPjxjbGlwUGF0aCBpZD0idCI+PHBhdGggZD0iTTEwIDBIMzhBMTAgMTAgMCAwIDEgNDggMTBWMzhBMTAgMTAgMCAwIDEgMzggNDhIMTBBMTAgMTAgMCAwIDEgMCAzOFYxMEExMCAxMCAwIDAgMSAxMCAwWiIvPjwvY2xpcFBhdGg+PGcgY2xpcC1wYXRoPSJ1cmwoI3QpIj48cGF0aCBmaWxsPSIjMkY1RDczIiBkPSJNMCAwSDQ4VjQ4SDBaIi8+PHBhdGggZmlsbD0iI0ZGRkZGRiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOC4xNiAzOS44NCkgc2NhbGUoMC4wMzMpIiBkPSJNMzYwIC0zNjB2LTI0MGgyNDB2MjQwSDM2MFptMCAyNDB2LTgwaC04MHEtMzMgMCAtNTYuNSAtMjMuNVQyMDAgLTI4MHYtODBoLTgwdi04MGg4MHYtODBoLTgwdi04MGg4MHYtODBxMCAtMzMgMjMuNSAtNTYuNVQyODAgLTc2MGg4MHYtODBoODB2ODBoODB2LTgwaDgwdjgwaDgwcTMzIDAgNTYuNSAyMy41VDc2MCAtNjgwdjgwaDgwdjgwaC04MHY4MGg4MHY4MGgtODB2ODBxMCAzMyAtMjMuNSA1Ni41VDY4MCAtMjAwaC04MHY4MGgtODB2LTgwaC04MHY4MGgtODBabTMyMCAtMTYwdi00MDBIMjgwdjQwMGg0MDBaIi8+PC9nPjwvc3ZnPgo=",
+   "manifest": {
+    "id": "io.github.aideplus.radare2",
+    "name": "radare2",
+    "version": "1.0",
+    "versionCode": 1,
+    "icon": "icon.svg",
+    "author": "AIDE+",
+    "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus",
+    "description": "Static analysis of native libraries and executables (ELF, including .so files inside APKs) with the bundled radare2 6.2.6: overview, sections, imports, exports, strings, functions and disassembly. Adds a radare2 terminal action.",
+    "descriptions": {
+     "zh-CN": "用内置的 radare2 6.2.6 静态分析原生库与可执行文件（ELF，含 APK 里的 .so）：概览、段、导入导出、字符串、函数与反汇编；运行菜单里可打开 radare2 终端。",
+     "de": "Statische Analyse nativer Bibliotheken und Programme (ELF, auch .so in APKs) mit dem enthaltenen radare2 6.2.6: Übersicht, Sektionen, Importe, Exporte, Strings, Funktionen und Disassembly. Dazu ein radare2-Terminal.",
+     "pt": "Análise estática de bibliotecas nativas e executáveis (ELF, incluindo .so dentro de APKs) com o radare2 6.2.6 incluído: visão geral, secções, importações, exportações, strings, funções e desmontagem. Inclui um terminal radare2."
+    },
+    "entry": "io.github.aideplus.radare2.Radare2Plugin",
+    "minHostApi": 16
+   }
+  },
+  {
+   "file": "io.github.aideplus.mermaid-1.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.mermaid-1/io.github.aideplus.mermaid-1.aplug",
+   "size": 1576014,
+   "sha256": "51ff6f2c072d060361583540dc56e4d790b0e7809fe6e98b2d4b2acad76b8e87",
+   "published": "2026-12-03T16:53:44Z",
+   "license": "MIT",
+   "icon": "data:image/svg+xml;base64,PCEtLSBTaW1wbGUgSWNvbnM6IG1lcm1haWQgKENDMC0xLjAp77yM55SxIHRvb2xzL2ljb25zL2JyYW5kX2ljb24ucHkg55Sf5oiQIC0tPgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDQ4IDQ4Ij48Y2xpcFBhdGggaWQ9InQiPjxwYXRoIGQ9Ik0xMCAwSDM4QTEwIDEwIDAgMCAxIDQ4IDEwVjM4QTEwIDEwIDAgMCAxIDM4IDQ4SDEwQTEwIDEwIDAgMCAxIDAgMzhWMTBBMTAgMTAgMCAwIDEgMTAgMFoiLz48L2NsaXBQYXRoPjxnIGNsaXAtcGF0aD0idXJsKCN0KSI+PHBhdGggZmlsbD0iI0Q5MjQ1QyIgZD0iTTAgMEg0OFY0OEgwWiIvPjxwYXRoIGZpbGw9IiNGRkZGRkYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDkuMTIgOS4xMikgc2NhbGUoMS4yNCkiIGQ9Ik0yMy45OSAyLjExNUExMi4yMjMgMTIuMjIzIDAgMCAwIDEyIDEwLjE0OUExMi4yMjMgMTIuMjIzIDAgMCAwIC4wMSAyLjExNWExMi4yMyAxMi4yMyAwIDAgMCA1LjMyIDEwLjYwNGE2LjU2MiA2LjU2MiAwIDAgMSAyLjg0NSA1LjQyM3YzLjc1NGg3LjY1di0zLjc1NGE2LjU2MSA2LjU2MSAwIDAgMSAyLjg0NCAtNS40MjNhMTIuMjIzIDEyLjIyMyAwIDAgMCA1LjMyIC0xMC42MDRaIi8+PC9nPjwvc3ZnPgo=",
+   "manifest": {
+    "id": "io.github.aideplus.mermaid",
+    "name": "Mermaid (full)",
+    "names": {
+     "zh-CN": "Mermaid 完整版",
+     "de": "Mermaid (vollständig)",
+     "pt": "Mermaid (completo)"
+    },
+    "version": "12.2.0",
+    "versionCode": 1,
+    "icon": "icon.svg",
+    "author": "AIDE+",
+    "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus",
+    "description": "The full Mermaid 12.2.0 build for Markdown previews and documents. AIDE+ ships the smaller tiny build (flowcharts, sequence, class, state, ER, Gantt, pie charts and more); with this plugin, mind maps, architecture diagrams and formulas inside diagrams are drawn as well. Needs AIDE+ newer than 2.3.5.7-alpha11 (host API 11) and takes about 5.5 MB once installed.",
+    "descriptions": {
+     "zh-CN": "完整版 Mermaid 12.2.0，用于 Markdown 预览与文档。AIDE+ 自带体积更小的 tiny 版（流程图、时序图、类图、状态图、ER 图、甘特图、饼图等）；装上本插件后，思维导图、架构图与图中的数学公式也能画出来。需要 2.3.5.7-alpha11 之后的 AIDE+（宿主 API 11），安装后约占 5.5 MB。",
+     "de": "Die vollständige Mermaid-12.2.0-Version für Markdown-Vorschauen und -Dokumente. AIDE+ enthält die kleinere Tiny-Version (Fluss-, Sequenz-, Klassen-, Zustands-, ER-, Gantt-, Kreisdiagramme u. a.); mit diesem Plugin werden auch Mindmaps, Architekturdiagramme und Formeln in Diagrammen dargestellt. Benötigt AIDE+ neuer als 2.3.5.7-alpha11 (Host-API 11) und belegt installiert etwa 5,5 MB.",
+     "pt": "A versão completa do Mermaid 12.2.0 para pré-visualizações e documentos Markdown. O AIDE+ inclui a versão tiny, mais pequena (fluxogramas, diagramas de sequência, de classes, de estados, ER, Gantt, circulares e outros); com este plugin, também são desenhados mapas mentais, diagramas de arquitetura e fórmulas dentro dos diagramas. Requer AIDE+ posterior a 2.3.5.7-alpha11 (API de anfitrião 11) e ocupa cerca de 5,5 MB depois de instalado."
+    },
+    "markdownAssets": "markdown",
+    "minHostApi": 11
+   }
+  }
+ ]
+}
