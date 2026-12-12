@@ -56,7 +56,7 @@
   "markdownAssets": "markdown",              // 可选（宿主 API 11）：给 Markdown 页面提供的文件所在的目录，见“Markdown 页面文件”（只有它时也不需要 entry 与 classes.dex）
   "settings": [ /* 见“插件设置” */ ],         // 可选（宿主 API 12）：用户在插件详情页改的设置，可带给插件的语言服务器
   "settingsPage": { /* 见“插件设置页” */ },    // 可选（宿主 API 15）：应用设置首页里这个插件的设置页
-  "minHostApi": 16                           // 需要的宿主 API 版本（PluginManager.HOST_API，当前为 23）；有 entry 的 Java 插件至少写 16，见下；Shell 后端写 21
+  "minHostApi": 16                           // 需要的宿主 API 版本（PluginManager.HOST_API，当前为 24）；有 entry 的 Java 插件至少写 16，见下；Shell 后端写 21
 }
 ```
 
@@ -275,9 +275,27 @@ BuildArtifacts.register(BuildArtifacts.session(),
 - 在 `BEFORE_BUILD`、`AFTER_SOURCE_GENERATION` 写进 `generatedResDir` 的资源参与这次的资源编译（排在模块自己的 main 资源后面）；
   目录由插件自己建，不再需要时自己删。不要与模块自己的资源同类型、同名、同限定符，重名会报资源重复。
 - 内容没变时不要重写文件，否则资源每次都重新编译。
-- 宿主不执行构建脚本：要按脚本里的设置做事（如 `aboutLibraries { … }`）时自己读 `<模块>/build.gradle`。
+- 宿主不执行构建脚本：要按脚本里的设置做事（如 `aboutLibraries { … }`）时自己读 `<模块>/build.gradle`；宿主读不出的值可以由插件回填，
+  见下面的“构建脚本的插件扩展（宿主 API 24）”。
 - Lua 插件的 `request` 有同名字段：`mavenLibraries`（数组，每项 `group`、`name`、`version`、`classifier`、`file`、`pom`）、
   `mavenRepositories`（路径数组）、`generatedResDirs`（模块路径 → 生成资源目录）。
+
+## APK 保护插件（宿主 API 24）
+
+官方保护插件各用一个 `.aplug`，清单的 `minHostApi` 为 `24`，入口实现
+`io.github.greglee.aide.plugin.protection.ApkProtectionProvider`。**安装并启用后，还要在模块里选择该功能**；安装不会更改已有项目配置。
+StringFog 和 BlackObfuscator 可以一起使用，DexVMP、DPT Shell、Arkjiagu 三者只选一个；冲突时保留原先启用的插件并提示名称。
+
+打包进程只加载模块选中的官方插件 ID 的已启用版本，不调用其 `onLoad`。没有启用所需插件、模块同时选了两个互斥项，或保护步骤失败时，构建会停止。
+
+| 方法 | 执行时机与输入 |
+|---|---|
+| `prepareProgram(request, classes, libraries)` | StringFog 在 D8/R8 前处理 class/JAR，只读原文件，返回 `request.workRoot` 中的全部新输入 |
+| `protect(request, apk)` | 其它保护插件在 D8/R8 和资源打包之后、对齐签名之前依次执行，只处理传入的 APK 副本，返回工作目录内的 APK |
+
+`ApkProtectionRequest` 带模块路径、minSdk、ABI、映射文件与只读选项。通过 `request.tools` 调用宿主 D8、NDK 工具和任务日志；
+签名校验只读取公开的证书 SHA-256，不把密钥或密码传给插件。`ApkTools` 是 APK/二进制清单操作的公共门面。
+插件各自打包实现依赖，不把 API JAR 打进包；打包临时目录由宿主清理，最终对齐和签名仍由宿主完成。
 
 ## build.gradle 里的自定义任务（宿主 API 19）
 
@@ -353,6 +371,108 @@ if aide.hasFeature("taskType") then
       ctx:output("banner: " .. tostring(task.settings.text and task.settings.text[1]))
     end,
   }
+end
+```
+
+## 构建脚本的插件扩展（宿主 API 24）
+
+AIDE+ 不执行构建脚本，读不出、做不了的部分可以由插件补上，三样都不改 build.gradle（同一份工程在 Android Studio 里不受影响），
+都支持进程隔离的插件与 Lua 插件。用到它们的插件 `minHostApi` 写 24。
+
+### 追加源码目录
+
+```java
+context.registerSourceDirectories(new SourceDirectoryProvider() {   // io.github.greglee.aide.build.plugin.SourceDirectoryProvider
+    @Override public String id() { return "com.example.proto.sources"; }
+    @Override public List<SourceDirectory> directories(SourceDirectoryRequest request) {
+        if (!new File(request.module(), "src/main/proto").isDirectory()) return Collections.emptyList();
+        return Arrays.asList(
+                SourceDirectory.main(SourceDirectory.Kind.JAVA, new File("build/generated/proto/java")),   // 相对模块目录
+                new SourceDirectory(SourceDirectory.Kind.RES, "debug", new File("/sdcard/shared/res")));
+    }
+});
+```
+
+- 效果与 `sourceSets.<源码集>.<类型>.srcDir '<目录>'` 相同：追加在脚本配置的（或默认的）目录后面。`Kind` 有 `JAVA`、`KOTLIN`、`AIDL`、
+  `RES`、`ASSETS`、`JNI_LIBS`、`RESOURCES`；源码集是 `main`、产品风味名或构建类型名。
+- java / kotlin / aidl 参与编译、代码分析、补全与跳转；res / assets / jniLibs / resources 参与资源编译与打包（库模块的 AAR、JAR 也算）。
+- 工程里还不存在的目录宿主先建好（引擎只收录存在的目录），之后在构建步骤里（`BEFORE_BUILD`、`AFTER_SOURCE_GENERATION`）写进去的
+  源码参与这次编译；工程以外的目录必须已经存在，否则忽略。
+- `directories` 可能在界面线程上调，只算路径、不生成文件。宿主按模块记住结果，打开 / 重新加载工程与调 `refreshBuildModel()` 时重新问；
+  登记与停用插件后工程自动刷新一次。
+
+### 变量求解器
+
+宿主读构建脚本时求不出的值（方法调用的结果、脚本里没定义的变量、Gradle 属性、环境里才有的值）交给插件回填。插件可以自己找脚本里的变量，
+把求值“翻译”成等效的 Java / Lua 逻辑：
+
+```java
+context.registerBuildVariables(new BuildVariableResolver() {        // io.github.greglee.aide.build.plugin.BuildVariableResolver
+    @Override public String id() { return "com.example.git.version"; }
+    @Override public Object resolve(BuildVariableRequest r) {
+        // build.gradle：versionCode getGitCommitCount()   versionName gitDescribe   applicationId findProperty('appId')
+        if (r.kind() == BuildVariableRequest.Kind.CALL && r.name().equals("getGitCommitCount")) return commitCount;  // 后台算好的
+        if (r.kind() == BuildVariableRequest.Kind.VARIABLE && r.name().equals("gitDescribe")) return describe;
+        return null;                                                // 不管的返回 null
+    }
+});
+// 固定的值：BuildVariableResolver.of("com.example.vars", Map.of("gitDescribe", "1.2.0", "getGitCommitCount()", 42))
+```
+
+| `kind()` | 写法 | `name()` |
+|---|---|---|
+| `VARIABLE` | `gitCode`、`ext.x`、`project.x`、`rootProject.ext.x`、字符串里的 `$x` | 去掉 `project.`、`ext.`、`rootProject.ext.` 等前缀的名字 |
+| `PROPERTY` | `findProperty('x')`、`property('x')`、`providers.gradleProperty('x')` | 属性名 |
+| `CALL` | `getGitCommitCount()`、`versionOf('lib')` | 方法名（不含接收者）；`arguments()` 是宿主求得出的参数值 |
+| `EXPRESSION` | 其他，如 `"git rev-list --count HEAD".execute().text` | null；看 `text()` |
+
+- 只在宿主**自己求不出**时问：脚本、`ext`、`gradle.properties`、版本目录里写明的值照旧，插件改不了；`def x = getCode()` 这种定义了但值是方法调用的，
+  问的是 `getCode()`。
+- 返回 String、Integer / Long、Double、Boolean、List、Map（键为 String）；不管时返回 null。多个求解器按登记的先后，第一个不返回 null 的为准。
+- 用到的地方：构建读的模块设置（versionCode、versionName、applicationId、依赖、sourceSets 等，旧的文本读法与 Groovy 读法都接了）、build.gradle
+  自定义任务的设置（`Setting.isResolved()` 为 true）、新的构建脚本模型（模块属性页）。打包进程里读的打包设置（混淆规则、ABI 过滤、DEX 保护）不经过插件。
+- `resolve` 可能在界面线程上调，要快：宿主记住每一处的结果（含 null）。要跑命令、联网才知道的值放到后台算，算好后调
+  `context.refreshBuildModel()`：宿主丢掉记住的结果、重新读构建脚本，并在稍后刷新工程（连续调用只刷新一次，构建中时等构建结束），再问时返回新值。
+
+### 任务执行器
+
+`TaskTypeProvider`（宿主 API 19）按脚本里写的类型名匹配；任务执行器自己判断认不认，没写类型的任务与 Gradle 自带、AIDE+ 不认识的类型
+（`Zip`、`JavaExec`……）都能认领，用插件写的等效逻辑执行。`DeclaredTask.actions()` 给出 `doFirst` / `doLast` 的原文（`kind()`、
+`text()`、花括号里的 `body()`、`line()`）：
+
+```java
+context.registerTaskExecutor(new TaskExecutor() {                   // io.github.greglee.aide.build.plugin.TaskExecutor
+    @Override public String id() { return "com.example.stamp"; }
+    @Override public boolean accepts(DeclaredTask task) {             // build.gradle：task writeStamp { doLast { file('stamp.txt').text = new Date() } }
+        return task.name().equals("writeStamp");
+    }
+    @Override public String run(DeclaredTask task, BuildTaskRequest request, BuildTaskContext ctx) throws Exception {
+        Files.write(new File(task.module(), "stamp.txt").toPath(), new Date().toString().getBytes());
+        return null;                                                  // 非 null 为失败原因
+    }
+});
+```
+
+- 认领的执行器优先于任务类型；多个执行器按登记的先后，第一个认领的为准。`accepts` 要快（菜单与构建前都会调），出错当作不认领。
+- 什么时候跑与任务类型相同：接进构建的（`preBuild.dependsOn 'writeStamp'` 等）在对应阶段跑，其余从“构建”菜单单独运行。认领后不再提示
+  “doFirst / doLast 里的代码不执行”。
+- 不依赖 build.gradle 的独立任务用构建步骤（`registerBuildTask`，插在构建的某个阶段）或工程动作（`registerProjectAction`，从运行菜单单独运行）。
+
+Lua：
+
+```lua
+if aide.hasFeature("taskExecutor") then
+  aide.sourceDirectories { id = "lua.proto.sources",
+    directories = function(r) return { { kind = "java", dir = "build/generated/proto/java" } } end }   -- sourceSet 省略为 main
+  aide.buildVariables { id = "lua.git",
+    values = { gitDescribe = "1.2.0", ["getGitCommitCount()"] = 42 },   -- 按名字绑定；方法调用写“名字()”
+    resolve = function(r)                    -- r.kind（"variable"、"property"、"call"、"expression"）、r.name、r.arguments、r.text、r.module
+      if r.kind == "property" and r.name == "appId" then return "com.example.app" end
+    end }
+  aide.taskExecutor { id = "lua.stamp",
+    accepts = function(task) return task.name == "writeStamp" end,    -- task.actions[1].kind / text / body / line
+    run = function(task, request, ctx) ctx:output("stamp") end }
+  -- 后台算出新值以后：aide.refreshBuildModel()
 end
 ```
 

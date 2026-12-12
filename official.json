@@ -621,18 +621,18 @@
    }
   },
   {
-   "file": "io.github.aideplus.dart-2.aplug",
-   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.dart-2/io.github.aideplus.dart-2.aplug",
-   "size": 8924,
-   "sha256": "656c56ebd9a4288cda28ca2f21225f7e96652572dae9966beaef9601a84dd66d",
-   "published": "2026-12-03T16:48:33Z",
+   "file": "io.github.aideplus.dart-3.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.dart-3/io.github.aideplus.dart-3.aplug",
+   "size": 9169,
+   "sha256": "e01a992dfa5c119cf035b477a0bef17c12aad4a0d39d48370abca4c54e7458db",
+   "published": "2026-12-12T16:15:45Z",
    "license": "AGPL-3.0",
    "icon": "data:image/svg+xml;base64,PCEtLSBTaW1wbGUgSWNvbnM6IGRhcnQgKENDMC0xLjAp77yM55SxIHRvb2xzL2ljb25zL2JyYW5kX2ljb24ucHkg55Sf5oiQIC0tPgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDQ4IDQ4Ij48Y2xpcFBhdGggaWQ9InQiPjxwYXRoIGQ9Ik0xMCAwSDM4QTEwIDEwIDAgMCAxIDQ4IDEwVjM4QTEwIDEwIDAgMCAxIDM4IDQ4SDEwQTEwIDEwIDAgMCAxIDAgMzhWMTBBMTAgMTAgMCAwIDEgMTAgMFoiLz48L2NsaXBQYXRoPjxnIGNsaXAtcGF0aD0idXJsKCN0KSI+PHBhdGggZmlsbD0iIzAxNzVDMiIgZD0iTTAgMEg0OFY0OEgwWiIvPjxwYXRoIGZpbGw9IiNGRkZGRkYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDkuNiA5LjYpIHNjYWxlKDEuMikiIGQ9Ik00LjEwNSA0LjEwNVM5LjE1OCAxLjU4IDExLjY4NCAuMzE2YTMuMDc5IDMuMDc5IDAgMCAxIDEuNDgxIC0uMzE1Yy43NjYgLjA0NyAxLjY3NyAuNzg4IDEuNjc3IC43ODhMMjQgOS45NDh2OS43ODloLTQuMjYzVjI0SDkuNzg5bC05IC05Qy4zMDMgMTQuNSAwIDEzLjc5NSAwIDEzLjEwNWMwIC0uMzE5IC4xOCAtLjgxOCAuMzE2IC0xLjEwNWwzLjc4OSAtNy44OTV6bS42NzkgLjY3OXYxMS43ODdjLjAwMiAuNTQzIC4wMjEgMS4wMjQgLjQ5OCAxLjUwOEwxMC4yMDQgMjNoOC41MzN2LTQuMjYzTDQuNzg0IDQuNzg0em0xMi4wNTUgLS42NzhjLS44OTkgLS44OTYgLTEuODA5IC0xLjc4IC0yLjc0IC0yLjY0M2MtLjMwMiAtLjI2NyAtLjU2NyAtLjQ2OCAtMS4wNyAtLjQ2MmMtLjM3IC4wMTQgLS44NyAuMTk1IC0uODcgLjE5NUw2LjM0MSA0LjEwNWwxMC40OTggLjAwMXoiLz48L2c+PC9zdmc+Cg==",
    "manifest": {
     "id": "io.github.aideplus.dart",
     "name": "Dart / Flutter",
-    "version": "1.1",
-    "versionCode": 2,
+    "version": "1.2",
+    "versionCode": 3,
     "icon": "icon.svg",
     "author": "AIDE+",
     "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus",
@@ -673,6 +673,13 @@
         "apt-get update",
         "apt-get install -y dart",
         "command -v dart >/dev/null 2>&1 || ln -sf /usr/lib/dart/bin/dart /usr/local/bin/dart"
+       ],
+       "pacman": [
+        "pacman -Sy --noconfirm --needed curl unzip ca-certificates",
+        "case \"$(uname -m)\" in aarch64|arm64) DART_ARCH=arm64;; x86_64|amd64) DART_ARCH=x64;; armv7l|armv8l) DART_ARCH=arm;; *) echo \"unsupported architecture: $(uname -m)\" >&2; exit 1;; esac",
+        "curl -fLo /tmp/dart-sdk.zip \"https://storage.googleapis.com/dart-archive/channels/stable/release/latest/sdk/dartsdk-linux-$DART_ARCH-release.zip\"",
+        "rm -rf /opt/dart-sdk && unzip -q /tmp/dart-sdk.zip -d /opt && rm -f /tmp/dart-sdk.zip",
+        "ln -sf /opt/dart-sdk/bin/dart /usr/local/bin/dart"
        ]
       }
      }
@@ -1101,6 +1108,135 @@
     },
     "markdownAssets": "markdown",
     "minHostApi": 11
+   }
+  },
+  {
+   "file": "io.github.aideplus.stringfog-1.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.stringfog-1/io.github.aideplus.stringfog-1.aplug",
+   "size": 105156,
+   "sha256": "92d6ebecac23317f03c72034aef0ae5f21c2604e5cc98e6c58c676621fbc31fe",
+   "published": "2026-12-12T16:15:54Z",
+   "license": "AGPL-3.0; StringFog: Apache-2.0; ASM: BSD-3-Clause",
+   "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTAiIGZpbGw9IiMzMjYxYWQiLz48cGF0aCBkPSJNMTIgMThoOXY3aC00djVoLTV6bTE1IDBoOXY3aC00djVoLTV6IiBmaWxsPSIjZmZmIi8+PC9zdmc+Cg==",
+   "manifest": {
+    "id": "io.github.aideplus.stringfog",
+    "name": "StringFog",
+    "version": "1.0",
+    "versionCode": 1,
+    "author": "AIDE+ / MegatronKing",
+    "homepage": "https://github.com/MegatronKing/StringFog",
+    "icon": "icon.svg",
+    "entry": "io.github.greglee.aide.obfuscation.StringFogPlugin",
+    "minHostApi": 24,
+    "description": "Obfuscates string constants before D8 or R8. Configure it in Module properties, under Build features.",
+    "descriptions": {
+     "zh-CN": "在 D8 或 R8 之前混淆字符串常量。在模块属性的编译功能中配置。",
+     "de": "Verschleiert Zeichenfolgen vor D8 oder R8. Die Konfiguration steht in den Moduleigenschaften unter Build-Funktionen.",
+     "pt": "Ofusca constantes de texto antes do D8 ou R8. Configure nas propriedades do módulo, nas opções de compilação."
+    }
+   }
+  },
+  {
+   "file": "io.github.aideplus.blackobfuscator-1.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.blackobfuscator-1/io.github.aideplus.blackobfuscator-1.aplug",
+   "size": 1582204,
+   "sha256": "6dd74d6dad79b4347263fb2e3d77ef919c88004f4f870e1a55053db18236a8df",
+   "published": "2026-12-12T16:16:16Z",
+   "license": "AGPL-3.0; upstream: Apache-2.0; ASM: BSD-3-Clause",
+   "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTAiIGZpbGw9IiMzMDM3NDciLz48cGF0aCBkPSJNMTIgMTVoMTFsMTIgMThNMTIgMzNoMTFsMTItMThtLTYgMGg2djZtLTYgMTJoNnYtNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+Cg==",
+   "manifest": {
+    "id": "io.github.aideplus.blackobfuscator",
+    "name": "BlackObfuscator",
+    "version": "1.0",
+    "versionCode": 1,
+    "author": "AIDE+ / CodingGay",
+    "homepage": "https://github.com/CodingGay/BlackObfuscator",
+    "icon": "icon.svg",
+    "entry": "io.github.greglee.aide.obfuscation.BlackProtectionPlugin",
+    "minHostApi": 24,
+    "description": "Obfuscates DEX control flow before signing. It can run alongside StringFog and one VM or shell plugin.",
+    "descriptions": {
+     "zh-CN": "在签名前混淆 DEX 控制流，可和 StringFog 及一个虚拟化或加壳插件配合使用。",
+     "de": "Verschleiert den DEX-Kontrollfluss vor dem Signieren. Kombinierbar mit StringFog und einem VM- oder Shell-Plugin.",
+     "pt": "Ofusca o fluxo de controlo do DEX antes da assinatura. Pode ser combinado com o StringFog e um plugin de VM ou encapsulamento."
+    }
+   }
+  },
+  {
+   "file": "io.github.aideplus.dexvmp-1.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.dexvmp-1/io.github.aideplus.dexvmp-1.aplug",
+   "size": 1387435,
+   "sha256": "f9782b00d25fc0ec71858a2989dd13bb52f5693f45dd5c68b47e90b60bf8feb7",
+   "published": "2026-12-12T16:16:35Z",
+   "license": "See bundled notices",
+   "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTAiIGZpbGw9IiM0YjM5OTEiLz48cGF0aCBkPSJNMjQgMTFsMTIgN3YxMmwtMTIgNy0xMi03VjE4em0tMTIgN2wxMiA3IDEyLTdNMjQgMjV2MTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPgo=",
+   "manifest": {
+    "id": "io.github.aideplus.dexvmp",
+    "name": "DexVMP",
+    "version": "1.0",
+    "versionCode": 1,
+    "author": "AIDE+ / nmmp contributors",
+    "homepage": "https://github.com/maoabc/nmmp",
+    "icon": "icon.svg",
+    "entry": "io.github.greglee.aide.obfuscation.DexVmpPlugin",
+    "minHostApi": 24,
+    "description": "Virtualizes selected DEX methods using the configured Android NDK. Cannot be enabled with DPT Shell or Arkjiagu.",
+    "descriptions": {
+     "zh-CN": "使用已配置的 Android NDK 虚拟化选定的 DEX 方法。不能与 DPT Shell 或 Arkjiagu 同时启用。",
+     "de": "Virtualisiert ausgewählte DEX-Methoden mit dem konfigurierten Android-NDK. Nicht gleichzeitig mit DPT Shell oder Arkjiagu aktivierbar.",
+     "pt": "Virtualiza os métodos DEX selecionados com o NDK Android configurado. Não pode ser ativado com o DPT Shell ou o Arkjiagu."
+    }
+   }
+  },
+  {
+   "file": "io.github.aideplus.dptshell-1.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.dptshell-1/io.github.aideplus.dptshell-1.aplug",
+   "size": 2427049,
+   "sha256": "b182ccea7b890a198908b13262d1c663d05e6b1bbca8a2a856cd730e37c25cc0",
+   "published": "2026-12-12T16:16:54Z",
+   "license": "AGPL-3.0; dpt-shell: MIT; dependencies: Apache-2.0 and BSD-3-Clause",
+   "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTAiIGZpbGw9IiMxNjczNjIiLz48cGF0aCBkPSJNMjQgMTBsMTEgNXY4YzAgNi00IDExLTExIDE1LTctNC0xMS05LTExLTE1di04em0tNSAxNGw0IDQgNi04IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4K",
+   "manifest": {
+    "id": "io.github.aideplus.dptshell",
+    "name": "DPT Shell",
+    "version": "2.21.0",
+    "versionCode": 1,
+    "author": "AIDE+ / luoyesiqiu",
+    "homepage": "https://github.com/luoyesiqiu/dpt-shell",
+    "icon": "icon.svg",
+    "entry": "io.github.greglee.aide.dptshell.DptShellPlugin",
+    "minHostApi": 24,
+    "description": "Applies DPT Shell v2.21.0 to the APK before signing. Cannot be enabled with DexVMP or Arkjiagu.",
+    "descriptions": {
+     "zh-CN": "在签名前对 APK 应用 DPT Shell v2.21.0。不能与 DexVMP 或 Arkjiagu 同时启用。",
+     "de": "Wendet DPT Shell v2.21.0 vor dem Signieren auf die APK an. Nicht gleichzeitig mit DexVMP oder Arkjiagu aktivierbar.",
+     "pt": "Aplica o DPT Shell v2.21.0 ao APK antes da assinatura. Não pode ser ativado com o DexVMP ou o Arkjiagu."
+    }
+   }
+  },
+  {
+   "file": "io.github.aideplus.arkjiagu-1.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.arkjiagu-1/io.github.aideplus.arkjiagu-1.aplug",
+   "size": 2366020,
+   "sha256": "20268a092eaaddd07ccae26c5b7e78591a886f3841bf0338918a56b8dfea8a85",
+   "published": "2026-12-12T16:17:44Z",
+   "license": "See bundled notices",
+   "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTAiIGZpbGw9IiM5ODUxMjEiLz48cGF0aCBkPSJNMTMgMzNsMTEtMTkgMTEgMTlIMTN6bTYtN2gxMG0tNS00djgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPgo=",
+   "manifest": {
+    "id": "io.github.aideplus.arkjiagu",
+    "name": "Arkjiagu",
+    "version": "0.1",
+    "versionCode": 1,
+    "author": "菜鸟八哥 / AIDE+ adapter",
+    "icon": "icon.svg",
+    "entry": "io.github.aideplus.arkjiagu.ArkPlugin",
+    "minHostApi": 24,
+    "description": "Experimental Arkjiagu shell for APKs with minSdk 26+. Cannot be enabled with DexVMP or DPT Shell. Test APK startup before use.",
+    "descriptions": {
+     "zh-CN": "试验性的 Arkjiagu 加壳，支持 minSdk 26 及以上的 APK。与 DexVMP、DPT Shell 互斥，使用前请测试 APK 启动。",
+     "de": "Experimentelle Arkjiagu-Shell für APKs ab minSdk 26. Nicht gleichzeitig mit DexVMP oder DPT Shell aktivierbar. APK-Start vor der Verwendung prüfen.",
+     "pt": "Encapsulamento experimental Arkjiagu para APKs com minSdk 26 ou superior. Incompatível com DexVMP e DPT Shell. Teste o arranque do APK antes da utilização."
+    }
    }
   }
  ]
