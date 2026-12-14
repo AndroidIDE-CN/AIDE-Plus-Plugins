@@ -290,26 +290,127 @@
    }
   },
   {
-   "file": "io.github.aideplus.go-1.aplug",
-   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.go-1/io.github.aideplus.go-1.aplug",
-   "size": 8069,
-   "sha256": "b913bb4c11819654ea55509c16b7a4f8158a8c19f466e3dc7a39a5621c242557",
-   "published": "2026-12-03T16:48:21Z",
+   "file": "io.github.aideplus.p4a-2.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.p4a-2/io.github.aideplus.p4a-2.aplug",
+   "size": 8198,
+   "sha256": "7af6b6529203abb1784580fbdd5e5309075fda5d4fd1a2861c650fafd507f11b",
+   "published": "2026-12-14T22:43:05Z",
+   "license": "AGPL-3.0; python-for-android: MIT; Kivy: MIT",
+   "icon": "data:image/svg+xml;base64,PCEtLSBNYXRlcmlhbCBTeW1ib2xzOiBhbmRyb2lkIChHb29nbGUsIEFwYWNoZS0yLjAp77yM55SxIHRvb2xzL2ljb25zL2JyYW5kX2ljb24ucHkg55Sf5oiQIC0tPgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDQ4IDQ4Ij48Y2xpcFBhdGggaWQ9InQiPjxwYXRoIGQ9Ik0xMCAwSDM4QTEwIDEwIDAgMCAxIDQ4IDEwVjM4QTEwIDEwIDAgMCAxIDM4IDQ4SDEwQTEwIDEwIDAgMCAxIDAgMzhWMTBBMTAgMTAgMCAwIDEgMTAgMFoiLz48L2NsaXBQYXRoPjxnIGNsaXAtcGF0aD0idXJsKCN0KSI+PHBhdGggZmlsbD0iIzM1NkE4QSIgZD0iTTAgMEg0OFY0OEgwWiIvPjxwYXRoIGZpbGw9IiNGRkZGRkYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDguMTYgMzkuODQpIHNjYWxlKDAuMDMzKSIgZD0iTTQwIC0yNDBxMTAgLTEwNSA2NCAtMTkxdDEzOSAtMTQwbC03NyAtMTI5cS05IC0xNCAtNC41IC0zMHQxOC41IC0yNHExNCAtOSAzMCAtNXQyNCAxOGw4MCAxMzNxMzggLTE2IDc5LjUgLTI0dDg2LjUgLThxNDUgMCA4Ni41IDh0NzkuNSAyNGw4MCAtMTMzcTggLTE0IDI0IC0xOHQzMCA1cTE0IDggMTggMjR0LTQgMzBsLTc3IDEyOXE4NSA1NCAxMzkgMTQwdDY0IDE5MUg0MFptNjgwLjUgLTE1MS41UTcyMiAtNDA5IDcxMSAtNDI2dC0yNyAtMjJxLTE2IC01IC0yOSA0dC0xNSAyNnEtMiAxNyA5IDM0dDI3LjUgMjIuNVE2OTMgLTM1NiA3MDYgLTM2NXQxNC41IC0yNi41Wk0yODQgLTM2MnExNiAtNSAyNyAtMjJ0OS41IC0zNC41UTMxOSAtNDM2IDMwNiAtNDQ1dC0yOS41IC0zLjVRMjYwIC00NDMgMjQ5IC00MjZ0LTkgMzRxMiAxNyAxNSAyNnQyOSA0WiIvPjwvZz48L3N2Zz4K",
+   "manifest": {
+    "id": "io.github.aideplus.p4a",
+    "name": "Python for Android",
+    "version": "1.1",
+    "versionCode": 2,
+    "icon": "icon.svg",
+    "author": "AIDE+",
+    "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus",
+    "description": "Create Kivy Android projects and build debug APKs with python-for-android in a Linux terminal environment. Python source editing and LSP support are provided by the separate Python plugin.",
+    "descriptions": {
+     "zh-CN": "创建 Kivy Android 工程，并在 Linux 终端环境中使用 python-for-android 构建调试 APK。Python 源码编辑与 LSP 由独立的 Python 插件提供，请为两者选择同一个 Linux 环境。",
+     "de": "Erstellt Kivy-Android-Projekte und Debug-APKs mit python-for-android in einer Linux-Terminalumgebung. Python-Bearbeitung und LSP werden vom separaten Python-Plugin bereitgestellt.",
+     "pt": "Cria projetos Android com Kivy e compila APKs de depuração com python-for-android num ambiente de terminal Linux. A edição de Python e o LSP são fornecidos pelo plugin Python separado."
+    },
+    "projectTypes": [
+     {
+      "id": "p4a",
+      "name": "Python for Android project",
+      "names": {
+       "zh-CN": "Python for Android 工程",
+       "de": "Python-for-Android-Projekt",
+       "pt": "Projeto Python for Android"
+      },
+      "files": [
+       "p4a.json"
+      ],
+      "run": "python3 p4a_build.py",
+      "commands": [
+       {
+        "id": "preview-command",
+        "title": "Preview build command",
+        "titles": {
+         "zh-CN": "预览构建命令",
+         "de": "Build-Befehl anzeigen",
+         "pt": "Pré-visualizar o comando de compilação"
+        },
+        "run": "python3 p4a_build.py --dry-run"
+       },
+       {
+        "id": "python-tests",
+        "title": "Run Python tests",
+        "titles": {
+         "zh-CN": "运行 Python 测试",
+         "de": "Python-Tests ausführen",
+         "pt": "Executar testes de Python"
+        },
+        "run": "python3 -m unittest"
+       }
+      ],
+      "runtimes": [
+       {
+        "command": "p4a",
+        "name": "python-for-android",
+        "version": "p4a --version",
+        "install": {
+         "apt": [
+          "apt-get update",
+          "apt-get install -y ant autoconf automake autopoint ccache cmake g++ gcc git lbzip2 libffi-dev libltdl-dev libtool libssl-dev make openjdk-17-jdk patch pkg-config python3 python3-dev python3-pip python3-venv unzip zip wget",
+          "mkdir -p \"$HOME/.cache/aide-p4a\" \"$HOME/.local/bin\" && python3 -m venv \"$HOME/.cache/aide-p4a/venv\" && \"$HOME/.cache/aide-p4a/venv/bin/python\" -m pip install --upgrade python-for-android && ln -sf \"$HOME/.cache/aide-p4a/venv/bin/p4a\" \"$HOME/.local/bin/p4a\""
+         ]
+        }
+       }
+      ],
+      "ignore": [
+       ".p4a",
+       "bin",
+       "build",
+       "dist",
+       "__pycache__",
+       ".venv"
+      ]
+     }
+    ],
+    "lua": "main.lua",
+    "templates": [
+     {
+      "name": "Kivy Android App",
+      "zip": "templates/p4a-kivy.zip",
+      "description": "Minimal Kivy app with a p4a.json build configuration and a Linux python-for-android APK build script.",
+      "category": "android",
+      "technology": "Python/Kivy",
+      "package": false,
+      "module": "",
+      "open": [
+       "README.md",
+       "main.py",
+       "p4a.json"
+      ]
+     }
+    ],
+    "minHostApi": 27
+   }
+  },
+  {
+   "file": "io.github.aideplus.go-3.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.go-3/io.github.aideplus.go-3.aplug",
+   "size": 10168,
+   "sha256": "0ec83e8eb265a0daa1463df2de80299d30eb12627fa3e89d62e2072da0ba885e",
+   "published": "2026-12-14T22:43:08Z",
    "license": "AGPL-3.0",
    "icon": "data:image/svg+xml;base64,PCEtLSBTaW1wbGUgSWNvbnM6IGdvIChDQzAtMS4wKe+8jOeUsSB0b29scy9pY29ucy9icmFuZF9pY29uLnB5IOeUn+aIkCAtLT4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PGNsaXBQYXRoIGlkPSJ0Ij48cGF0aCBkPSJNMTAgMEgzOEExMCAxMCAwIDAgMSA0OCAxMFYzOEExMCAxMCAwIDAgMSAzOCA0OEgxMEExMCAxMCAwIDAgMSAwIDM4VjEwQTEwIDEwIDAgMCAxIDEwIDBaIi8+PC9jbGlwUGF0aD48ZyBjbGlwLXBhdGg9InVybCgjdCkiPjxwYXRoIGZpbGw9IiMwMDkzQjgiIGQ9Ik0wIDBINDhWNDhIMFoiLz48cGF0aCBmaWxsPSIjRkZGRkZGIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1Ljc2IDUuNzYpIHNjYWxlKDEuNTIpIiBkPSJNMS44MTEgMTAuMjMxYy0uMDQ3IDAgLS4wNTggLS4wMjMgLS4wMzUgLS4wNTlsLjI0NiAtLjMxNWMuMDIzIC0uMDM1IC4wODEgLS4wNTggLjEyOCAtLjA1OGg0LjE3MmMuMDQ2IDAgLjA1OCAuMDM1IC4wMzUgLjA3bC0uMTk5IC4zMDNjLS4wMjMgLjAzNiAtLjA4MiAuMDcgLS4xMTcgLjA3ek0uMDQ3IDExLjMwNmMtLjA0NyAwIC0uMDU5IC0uMDIzIC0uMDM1IC0uMDU4bC4yNDUgLS4zMTZjLjAyMyAtLjAzNSAuMDgyIC0uMDU4IC4xMjkgLS4wNThoNS4zMjhjLjA0NyAwIC4wNyAuMDM1IC4wNTggLjA3bC0uMDkzIC4yOGMtLjAxMiAuMDQ3IC0uMDU4IC4wNyAtLjEwNSAuMDd6bTIuODI4IDEuMDc1Yy0uMDQ3IDAgLS4wNTkgLS4wMzUgLS4wMzUgLS4wN2wuMTYzIC0uMjkyYy4wMjMgLS4wMzUgLjA3IC0uMDcgLjExNyAtLjA3aDIuMzM3Yy4wNDcgMCAuMDcgLjAzNSAuMDcgLjA4MmwtLjAyMyAuMjhjMCAuMDQ3IC0uMDQ3IC4wODIgLS4wODIgLjA4MnptMTIuMTI5IC0yLjM2Yy0uNzM2IC4xODcgLTEuMjM5IC4zMjcgLTEuOTYzIC41MTRjLS4xNzYgLjA0NiAtLjE4NyAuMDU4IC0uMzQgLS4xMTdjLS4xNzQgLS4xOTkgLS4zMDMgLS4zMjcgLS41NDggLS40NDRjLS43MzcgLS4zNjIgLTEuNDUgLS4yNTcgLTIuMTE1IC4xNzVjLS43OTUgLjUxNCAtMS4yMDQgMS4yNzQgLTEuMTkyIDIuMjJjLjAxMSAuOTM1IC42NTQgMS43MDYgMS41NzcgMS44MzVjLjc5NSAuMTA1IDEuNDYgLS4xNzUgMS45ODcgLS43N2MuMTA1IC0uMTMgLjE5OCAtLjI3IC4zMTUgLS40MzRIMTAuNDdjLS4yNDUgMCAtLjMwNCAtLjE1MiAtLjIyMiAtLjM1Yy4xNTIgLS4zNjIgLjQzMiAtLjk3IC41OTYgLTEuMjc0YS4zMTUgLjMxNSAwIDAgMSAuMjkyIC0uMTg3aDQuMjUzYy0uMDIzIC4zMTYgLS4wMjMgLjYzMSAtLjA3IC45NDdhNC45ODMgNC45ODMgMCAwIDEgLS45NTggMi4yOWMtLjg0MSAxLjExIC0xLjk0IDEuOCAtMy4zMyAxLjk4NmMtMS4xNDUgLjE1MiAtMi4yMDkgLS4wNyAtMy4xNDMgLS43N2MtLjg2NSAtLjY1NSAtMS4zNTYgLTEuNTIgLTEuNDg0IC0yLjU5NWMtLjE1MiAtMS4yNzQgLjIyMiAtMi40MTkgLjk5MyAtMy40MjRjLjgzIC0xLjA4NiAxLjkyOCAtMS43NzYgMy4yNzIgLTIuMDJjMS4wOTggLS4yIDIuMTUgLS4wNyAzLjA5NiAuNTcxYy42MiAuNDEgMS4wNjMgLjk3IDEuMzU2IDEuNjQ4Yy4wNyAuMTA1IC4wMjMgLjE2NCAtLjExNyAuMm0zLjg2OCA2LjQ2MWMtMS4wNjQgLS4wMjQgLTIuMDM0IC0uMzI4IC0yLjg1MiAtMS4wMjlhMy42NjUgMy42NjUgMCAwIDEgLTEuMjYyIC0yLjI1NWMtLjIxIC0xLjMyIC4xNTIgLTIuNDg5IC45NDcgLTMuNTI5Yy44NTMgLTEuMTIyIDEuODgxIC0xLjcwNiAzLjI3MiAtMS45NWMxLjE5MiAtLjIxIDIuMzE0IC0uMDk1IDMuMzMgLjU5NWMuOTIzIC42MyAxLjQ5NiAxLjQ4NCAxLjY0OCAyLjYwNWMuMTk4IDEuNTc4IC0uMjU3IDIuODYzIC0xLjM0NCAzLjk2MmMtLjc3MSAuNzgzIC0xLjcxOCAxLjI3MyAtMi44MDUgMS40OTVjLS4zMTUgLjA2IC0uNjMgLjA3IC0uOTM0IC4xMDZ6bTIuNzggLTQuNzJjLS4wMTEgLS4xNTMgLS4wMTEgLS4yNyAtLjAzNCAtLjM4N2MtLjIxIC0xLjE1NyAtMS4yNzQgLTEuODEgLTIuMzg0IC0xLjU1NGMtMS4wODcgLjI0NSAtMS43ODggLjkzNSAtMi4wNDUgMi4wMzNjLS4yMSAuOTEyIC4yMzQgMS44MzUgMS4wNzUgMi4yMWMuNjQzIC4yOCAxLjI4NSAuMjQ0IDEuOTA1IC0uMDdjLjkyMyAtLjQ4IDEuNDI1IC0xLjIyOCAxLjQ4NCAtMi4yMzN6Ii8+PC9nPjwvc3ZnPgo=",
    "manifest": {
     "id": "io.github.aideplus.go",
     "name": "Go",
-    "version": "1.0",
-    "versionCode": 1,
+    "version": "1.2",
+    "versionCode": 3,
     "icon": "icon.svg",
     "author": "AIDE+",
     "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus",
-    "description": "Completion, go to definition, find usages, diagnostics and file structure for .go files through the gopls language server running in the terminal environment (install it with one tap in the plugin details, or in Termux: pkg install golang gopls). Folders with go.mod open as Go projects: Run executes go run . (go mod tidy first while go.sum is missing). Adds a console and a net/http web server project template.",
+    "description": "Completion, go to definition, find usages, diagnostics and file structure for .go files through gopls running in the terminal environment (install it with one tap in the plugin details, or in Termux: pkg install golang gopls). On Android shared storage, completion supports single modules and go.work workspaces. Run the one-tap installer again after updating to 1.2. Folders with go.mod open as Go projects: Run executes go run . (go mod tidy first while go.sum is missing). Adds a console and a net/http web server project template.",
     "descriptions": {
-     "zh-CN": "借助终端环境里的 gopls 语言服务器，为 .go 文件提供补全、转到声明、查找用法、诊断与文件结构（可在插件详情里一键安装，或在 Termux 里 pkg install golang gopls）。有 go.mod 的文件夹按 Go 项目打开：运行按钮执行 go run .（还没有 go.sum 时先 go mod tidy）。另带控制台与 net/http Web 服务器两个新建项目模板。",
-     "de": "Vervollständigung, Gehe zu Definition, Verwendungen suchen, Diagnosen und Dateistruktur für .go-Dateien über den Sprachserver gopls in der Terminalumgebung (mit einem Tippen in den Plugin-Details installieren oder in Termux: pkg install golang gopls). Ordner mit go.mod werden als Go-Projekte geöffnet: Ausführen startet go run . (solange go.sum fehlt, vorher go mod tidy). Dazu Projektvorlagen für ein Konsolenprogramm und einen net/http-Webserver.",
-     "pt": "Conclusão de código, ir para a definição, localizar utilizações, diagnósticos e estrutura do ficheiro para ficheiros .go através do servidor de linguagem gopls no ambiente de terminal (instale-o com um toque nos detalhes do plugin ou, no Termux, pkg install golang gopls). Pastas com go.mod abrem como projetos Go: Executar corre go run . (antes go mod tidy enquanto faltar o go.sum). Inclui modelos de projeto para um programa de consola e um servidor web net/http."
+     "zh-CN": "借助终端环境里的 gopls 语言服务器，为 .go 文件提供补全、转到声明、查找用法、诊断与文件结构（可在插件详情里一键安装，或在 Termux 里 pkg install golang gopls）。Android 共享存储上的单模块和 go.work 工作区支持补全。升级到 1.2 后请重新一键安装语言服务器。有 go.mod 的文件夹按 Go 项目打开：运行按钮执行 go run .（还没有 go.sum 时先 go mod tidy）。另带控制台与 net/http Web 服务器两个新建项目模板。",
+     "de": "Vervollständigung, Gehe zu Definition, Verwendungen suchen, Diagnosen und Dateistruktur für .go-Dateien über gopls in der Terminalumgebung (mit einem Tippen in den Plugin-Details installieren oder in Termux: pkg install golang gopls). Die Vervollständigung im gemeinsamen Android-Speicher unterstützt einzelne Module und go.work-Arbeitsbereiche. Nach dem Update auf 1.2 die Installation in den Plugin-Details erneut ausführen. Ordner mit go.mod werden als Go-Projekte geöffnet: Ausführen startet go run . (solange go.sum fehlt, vorher go mod tidy). Dazu Projektvorlagen für ein Konsolenprogramm und einen net/http-Webserver.",
+     "pt": "Conclusão de código, ir para a definição, localizar utilizações, diagnósticos e estrutura do ficheiro para ficheiros .go através de gopls no ambiente de terminal (instale-o com um toque nos detalhes do plugin ou, no Termux: pkg install golang gopls). A conclusão no armazenamento partilhado do Android suporta módulos individuais e espaços de trabalho go.work. Após atualizar para a versão 1.2, repita a instalação nos detalhes do plugin. Pastas com go.mod abrem como projetos Go: Executar corre go run . (antes go mod tidy enquanto faltar o go.sum). Inclui modelos de projeto para um programa de consola e um servidor web net/http."
     },
     "languageServers": [
      {
@@ -320,7 +421,7 @@
       ],
       "languageId": "go",
       "command": [
-       "gopls"
+       "aide-gopls"
       ],
       "environment": "",
       "rootMarkers": [
@@ -331,20 +432,59 @@
       "install": {
        "termux": [
         "apt-get update",
-        "apt-get install -y golang gopls"
+        "apt-get install -y golang gopls coreutils python",
+        "bin=\"$PREFIX/bin\"; shim=\"$bin/../lib/aide-gopls\"; mkdir -p \"$bin\" \"$shim/work\" \"$shim/single\"",
+        "printf '#!%s\\n' \"$(command -v sh)\" > \"$bin/aide-gopls\"",
+        "printf '%s\\n' 'set -eu' 'case \"$PWD\" in /storage/*|/sdcard/*) ;; *) exec gopls \"$@\";; esac' 'AIDE_GO_ORIGINAL=$(command -v go) || exec gopls \"$@\"' 'export AIDE_GO_ORIGINAL' 'work=$(go env GOWORK 2>/dev/null || :)' 'shim=$(dirname \"$0\")/../lib/aide-gopls' 'if [ -n \"$work\" ] && [ \"$work\" != off ]; then' '  export PATH=\"$shim/work:$PATH\"' '  exec gopls \"$@\"' 'fi' '[ -f go.mod ] || exec gopls \"$@\"' 'export PATH=\"$shim/single:$PATH\"' 'key=$(printf \"%s\" \"$PWD\" | sha256sum)' 'key=${key%% *}' 'cache=${XDG_CACHE_HOME:-$HOME/.cache}/aide-go-modfiles' 'mkdir -p \"$cache\"' 'modfile=$cache/$key.mod; sumfile=$cache/$key.sum' >> \"$bin/aide-gopls\"",
+        "printf '%s\\n' 'copy_if_changed() { source=$1; target=$2; baseline=$3; [ -f \"$source\" ] || return 0; if [ ! -f \"$baseline\" ]; then cp \"$source\" \"$target\" && cp \"$source\" \"$baseline\"; elif ! cmp -s \"$source\" \"$baseline\"; then cp \"$source\" \"$target.tmp\" && mv \"$target.tmp\" \"$target\" && cp \"$source\" \"$baseline.tmp\" && mv \"$baseline.tmp\" \"$baseline\"; fi; }' 'copy_if_changed \"$PWD/go.mod\" \"$modfile\" \"$modfile.source\"' 'copy_if_changed \"$PWD/go.sum\" \"$sumfile\" \"$sumfile.source\"' '(while kill -0 \"$$\" 2>/dev/null; do sleep 2; copy_if_changed \"$PWD/go.mod\" \"$modfile\" \"$modfile.source\"; copy_if_changed \"$PWD/go.sum\" \"$sumfile\" \"$sumfile.source\"; done) </dev/null >/dev/null 2>&1 &' >> \"$bin/aide-gopls\"",
+        "printf '%s\\n' 'export GOFLAGS=\"${GOFLAGS:+$GOFLAGS }-modfile=$modfile -mod=mod\"' 'exec gopls \"$@\"' >> \"$bin/aide-gopls\"",
+        "printf '#!%s\\n' \"$(command -v sh)\" > \"$shim/single/go\"",
+        "printf '%s\\n' 'if [ \"${GO111MODULE:-}\" = off ]; then' '  flags=' '  for flag in ${GOFLAGS:-}; do case \"$flag\" in -modfile=*|-mod=*) ;; *) flags=\"${flags}${flags:+ }$flag\";; esac; done' '  export GOFLAGS=\"$flags\"' 'fi' 'exec \"$AIDE_GO_ORIGINAL\" \"$@\"' >> \"$shim/single/go\"",
+        "printf '#!%s\\n' \"$(command -v python3) -I\" > \"$shim/work/go\"",
+        "printf '%s\\n' 'import json, os, shlex, subprocess, sys, tempfile' 'go = os.environ[\"AIDE_GO_ORIGINAL\"]' 'args = sys.argv[1:]' 'def passthrough():' '    os.execv(go, [go] + args)' 'if args[:1] != [\"list\"] or os.getenv(\"GO111MODULE\") == \"off\":' '    passthrough()' 'work, flags = subprocess.check_output([go, \"env\", \"GOWORK\", \"GOFLAGS\"], text=True).splitlines()' 'if not work or work == \"off\":' '    passthrough()' '# go work edit -json resolves quoted use paths without evaluating shell text.' 'def overlay(options):' '    result = None' '    for i, opt in enumerate(options):' '        if opt.startswith(\"-overlay=\"):' '            result = opt.split(\"=\", 1)[1]' >> \"$shim/work/go\"",
+        "printf '%s\\n' '        elif opt == \"-overlay\" and i+1 < len(options):' '            result = options[i+1]' '    return result' 'edits = {}' 'for path in (overlay(shlex.split(flags)), overlay(args)):' '    if path:' '        with open(path, encoding=\"utf-8\") as file:' '            edits.update({os.path.abspath(k): v for k, v in json.load(file)[\"Replace\"].items()})' 'source = edits.get(work, work)' 'if not source:' '    passthrough()' 'info = json.loads(subprocess.check_output([go, \"work\", \"edit\", \"-json\", source]))' '# Self mappings use Go overlay reads for go.mod, go.sum and go.work.sum.' 'files = [work + \".sum\"]' 'for entry in info.get(\"Use\") or []:' >> \"$shim/work/go\"",
+        "printf '%s\\n' '    root = os.path.join(os.path.dirname(work), entry[\"DiskPath\"])' '    files.extend(os.path.abspath(os.path.join(root, name)) for name in (\"go.mod\", \"go.sum\"))' 'replace = {p: p for p in files if os.path.isfile(p)}' 'replace.update(edits)' 'with tempfile.NamedTemporaryFile(mode=\"w\") as file:' '    json.dump({\"Replace\": replace}, file)' '    file.flush()' '    for i, opt in enumerate(args):' '        if opt.startswith(\"-overlay=\"):' '            args[i] = \"-overlay=\" + file.name' '        elif opt == \"-overlay\" and i+1 < len(args):' '            args[i+1] = file.name' '    if not overlay(args):' '        args.insert(1, \"-overlay=\" + file.name)' >> \"$shim/work/go\"",
+        "printf '%s\\n' '    raise SystemExit(subprocess.call([go] + args))' >> \"$shim/work/go\"",
+        "chmod 755 \"$bin/aide-gopls\" \"$shim/single/go\" \"$shim/work/go\""
        ],
        "apt": [
         "apt-get update",
-        "apt-get install -y curl ca-certificates",
+        "apt-get install -y curl ca-certificates python3",
         "case \"$(uname -m)\" in aarch64|arm64) GOARCH_=arm64; GOSUM=3392582988a273a87ab5043ee1b2c9c17a2c3c00580bf9326c47a2e0aaaeac92;; x86_64|amd64) GOARCH_=amd64; GOSUM=7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840;; armv7l|armv8l) GOARCH_=armv6l; GOSUM=e50964c41c6e187375387939e2f380de7250eba44e2259dfeb75c540d9d585c3;; *) echo \"No Go build for $(uname -m)\" >&2; exit 1;; esac",
         "curl -fLo /tmp/go.tar.gz \"https://go.dev/dl/go1.27.4.linux-$GOARCH_.tar.gz\"",
         "echo \"$GOSUM  /tmp/go.tar.gz\" | sha256sum -c -",
         "rm -rf /usr/local/go && tar -C /usr/local -xzf /tmp/go.tar.gz && rm -f /tmp/go.tar.gz",
         "ln -sf /usr/local/go/bin/go /usr/local/bin/go && ln -sf /usr/local/go/bin/gofmt /usr/local/bin/gofmt",
-        "GOBIN=/usr/local/bin go install golang.org/x/tools/gopls@v0.24.0"
+        "GOBIN=/usr/local/bin go install golang.org/x/tools/gopls@v0.24.0",
+        "bin=/usr/local/bin; shim=\"$bin/../lib/aide-gopls\"; mkdir -p \"$bin\" \"$shim/work\" \"$shim/single\"",
+        "printf '#!%s\\n' \"$(command -v sh)\" > \"$bin/aide-gopls\"",
+        "printf '%s\\n' 'set -eu' 'case \"$PWD\" in /storage/*|/sdcard/*) ;; *) exec gopls \"$@\";; esac' 'AIDE_GO_ORIGINAL=$(command -v go) || exec gopls \"$@\"' 'export AIDE_GO_ORIGINAL' 'work=$(go env GOWORK 2>/dev/null || :)' 'shim=$(dirname \"$0\")/../lib/aide-gopls' 'if [ -n \"$work\" ] && [ \"$work\" != off ]; then' '  export PATH=\"$shim/work:$PATH\"' '  exec gopls \"$@\"' 'fi' '[ -f go.mod ] || exec gopls \"$@\"' 'export PATH=\"$shim/single:$PATH\"' 'key=$(printf \"%s\" \"$PWD\" | sha256sum)' 'key=${key%% *}' 'cache=${XDG_CACHE_HOME:-$HOME/.cache}/aide-go-modfiles' 'mkdir -p \"$cache\"' 'modfile=$cache/$key.mod; sumfile=$cache/$key.sum' >> \"$bin/aide-gopls\"",
+        "printf '%s\\n' 'copy_if_changed() { source=$1; target=$2; baseline=$3; [ -f \"$source\" ] || return 0; if [ ! -f \"$baseline\" ]; then cp \"$source\" \"$target\" && cp \"$source\" \"$baseline\"; elif ! cmp -s \"$source\" \"$baseline\"; then cp \"$source\" \"$target.tmp\" && mv \"$target.tmp\" \"$target\" && cp \"$source\" \"$baseline.tmp\" && mv \"$baseline.tmp\" \"$baseline\"; fi; }' 'copy_if_changed \"$PWD/go.mod\" \"$modfile\" \"$modfile.source\"' 'copy_if_changed \"$PWD/go.sum\" \"$sumfile\" \"$sumfile.source\"' '(while kill -0 \"$$\" 2>/dev/null; do sleep 2; copy_if_changed \"$PWD/go.mod\" \"$modfile\" \"$modfile.source\"; copy_if_changed \"$PWD/go.sum\" \"$sumfile\" \"$sumfile.source\"; done) </dev/null >/dev/null 2>&1 &' >> \"$bin/aide-gopls\"",
+        "printf '%s\\n' 'export GOFLAGS=\"${GOFLAGS:+$GOFLAGS }-modfile=$modfile -mod=mod\"' 'exec gopls \"$@\"' >> \"$bin/aide-gopls\"",
+        "printf '#!%s\\n' \"$(command -v sh)\" > \"$shim/single/go\"",
+        "printf '%s\\n' 'if [ \"${GO111MODULE:-}\" = off ]; then' '  flags=' '  for flag in ${GOFLAGS:-}; do case \"$flag\" in -modfile=*|-mod=*) ;; *) flags=\"${flags}${flags:+ }$flag\";; esac; done' '  export GOFLAGS=\"$flags\"' 'fi' 'exec \"$AIDE_GO_ORIGINAL\" \"$@\"' >> \"$shim/single/go\"",
+        "printf '#!%s\\n' \"$(command -v python3) -I\" > \"$shim/work/go\"",
+        "printf '%s\\n' 'import json, os, shlex, subprocess, sys, tempfile' 'go = os.environ[\"AIDE_GO_ORIGINAL\"]' 'args = sys.argv[1:]' 'def passthrough():' '    os.execv(go, [go] + args)' 'if args[:1] != [\"list\"] or os.getenv(\"GO111MODULE\") == \"off\":' '    passthrough()' 'work, flags = subprocess.check_output([go, \"env\", \"GOWORK\", \"GOFLAGS\"], text=True).splitlines()' 'if not work or work == \"off\":' '    passthrough()' '# go work edit -json resolves quoted use paths without evaluating shell text.' 'def overlay(options):' '    result = None' '    for i, opt in enumerate(options):' '        if opt.startswith(\"-overlay=\"):' '            result = opt.split(\"=\", 1)[1]' >> \"$shim/work/go\"",
+        "printf '%s\\n' '        elif opt == \"-overlay\" and i+1 < len(options):' '            result = options[i+1]' '    return result' 'edits = {}' 'for path in (overlay(shlex.split(flags)), overlay(args)):' '    if path:' '        with open(path, encoding=\"utf-8\") as file:' '            edits.update({os.path.abspath(k): v for k, v in json.load(file)[\"Replace\"].items()})' 'source = edits.get(work, work)' 'if not source:' '    passthrough()' 'info = json.loads(subprocess.check_output([go, \"work\", \"edit\", \"-json\", source]))' '# Self mappings use Go overlay reads for go.mod, go.sum and go.work.sum.' 'files = [work + \".sum\"]' 'for entry in info.get(\"Use\") or []:' >> \"$shim/work/go\"",
+        "printf '%s\\n' '    root = os.path.join(os.path.dirname(work), entry[\"DiskPath\"])' '    files.extend(os.path.abspath(os.path.join(root, name)) for name in (\"go.mod\", \"go.sum\"))' 'replace = {p: p for p in files if os.path.isfile(p)}' 'replace.update(edits)' 'with tempfile.NamedTemporaryFile(mode=\"w\") as file:' '    json.dump({\"Replace\": replace}, file)' '    file.flush()' '    for i, opt in enumerate(args):' '        if opt.startswith(\"-overlay=\"):' '            args[i] = \"-overlay=\" + file.name' '        elif opt == \"-overlay\" and i+1 < len(args):' '            args[i+1] = file.name' '    if not overlay(args):' '        args.insert(1, \"-overlay=\" + file.name)' >> \"$shim/work/go\"",
+        "printf '%s\\n' '    raise SystemExit(subprocess.call([go] + args))' >> \"$shim/work/go\"",
+        "chmod 755 \"$bin/aide-gopls\" \"$shim/single/go\" \"$shim/work/go\""
        ],
        "pacman": [
-        "pacman -Sy --noconfirm --needed go gopls"
+        "pacman -Sy --noconfirm --needed go gopls coreutils python",
+        "bin=/usr/local/bin; shim=\"$bin/../lib/aide-gopls\"; mkdir -p \"$bin\" \"$shim/work\" \"$shim/single\"",
+        "printf '#!%s\\n' \"$(command -v sh)\" > \"$bin/aide-gopls\"",
+        "printf '%s\\n' 'set -eu' 'case \"$PWD\" in /storage/*|/sdcard/*) ;; *) exec gopls \"$@\";; esac' 'AIDE_GO_ORIGINAL=$(command -v go) || exec gopls \"$@\"' 'export AIDE_GO_ORIGINAL' 'work=$(go env GOWORK 2>/dev/null || :)' 'shim=$(dirname \"$0\")/../lib/aide-gopls' 'if [ -n \"$work\" ] && [ \"$work\" != off ]; then' '  export PATH=\"$shim/work:$PATH\"' '  exec gopls \"$@\"' 'fi' '[ -f go.mod ] || exec gopls \"$@\"' 'export PATH=\"$shim/single:$PATH\"' 'key=$(printf \"%s\" \"$PWD\" | sha256sum)' 'key=${key%% *}' 'cache=${XDG_CACHE_HOME:-$HOME/.cache}/aide-go-modfiles' 'mkdir -p \"$cache\"' 'modfile=$cache/$key.mod; sumfile=$cache/$key.sum' >> \"$bin/aide-gopls\"",
+        "printf '%s\\n' 'copy_if_changed() { source=$1; target=$2; baseline=$3; [ -f \"$source\" ] || return 0; if [ ! -f \"$baseline\" ]; then cp \"$source\" \"$target\" && cp \"$source\" \"$baseline\"; elif ! cmp -s \"$source\" \"$baseline\"; then cp \"$source\" \"$target.tmp\" && mv \"$target.tmp\" \"$target\" && cp \"$source\" \"$baseline.tmp\" && mv \"$baseline.tmp\" \"$baseline\"; fi; }' 'copy_if_changed \"$PWD/go.mod\" \"$modfile\" \"$modfile.source\"' 'copy_if_changed \"$PWD/go.sum\" \"$sumfile\" \"$sumfile.source\"' '(while kill -0 \"$$\" 2>/dev/null; do sleep 2; copy_if_changed \"$PWD/go.mod\" \"$modfile\" \"$modfile.source\"; copy_if_changed \"$PWD/go.sum\" \"$sumfile\" \"$sumfile.source\"; done) </dev/null >/dev/null 2>&1 &' >> \"$bin/aide-gopls\"",
+        "printf '%s\\n' 'export GOFLAGS=\"${GOFLAGS:+$GOFLAGS }-modfile=$modfile -mod=mod\"' 'exec gopls \"$@\"' >> \"$bin/aide-gopls\"",
+        "printf '#!%s\\n' \"$(command -v sh)\" > \"$shim/single/go\"",
+        "printf '%s\\n' 'if [ \"${GO111MODULE:-}\" = off ]; then' '  flags=' '  for flag in ${GOFLAGS:-}; do case \"$flag\" in -modfile=*|-mod=*) ;; *) flags=\"${flags}${flags:+ }$flag\";; esac; done' '  export GOFLAGS=\"$flags\"' 'fi' 'exec \"$AIDE_GO_ORIGINAL\" \"$@\"' >> \"$shim/single/go\"",
+        "printf '#!%s\\n' \"$(command -v python3) -I\" > \"$shim/work/go\"",
+        "printf '%s\\n' 'import json, os, shlex, subprocess, sys, tempfile' 'go = os.environ[\"AIDE_GO_ORIGINAL\"]' 'args = sys.argv[1:]' 'def passthrough():' '    os.execv(go, [go] + args)' 'if args[:1] != [\"list\"] or os.getenv(\"GO111MODULE\") == \"off\":' '    passthrough()' 'work, flags = subprocess.check_output([go, \"env\", \"GOWORK\", \"GOFLAGS\"], text=True).splitlines()' 'if not work or work == \"off\":' '    passthrough()' '# go work edit -json resolves quoted use paths without evaluating shell text.' 'def overlay(options):' '    result = None' '    for i, opt in enumerate(options):' '        if opt.startswith(\"-overlay=\"):' '            result = opt.split(\"=\", 1)[1]' >> \"$shim/work/go\"",
+        "printf '%s\\n' '        elif opt == \"-overlay\" and i+1 < len(options):' '            result = options[i+1]' '    return result' 'edits = {}' 'for path in (overlay(shlex.split(flags)), overlay(args)):' '    if path:' '        with open(path, encoding=\"utf-8\") as file:' '            edits.update({os.path.abspath(k): v for k, v in json.load(file)[\"Replace\"].items()})' 'source = edits.get(work, work)' 'if not source:' '    passthrough()' 'info = json.loads(subprocess.check_output([go, \"work\", \"edit\", \"-json\", source]))' '# Self mappings use Go overlay reads for go.mod, go.sum and go.work.sum.' 'files = [work + \".sum\"]' 'for entry in info.get(\"Use\") or []:' >> \"$shim/work/go\"",
+        "printf '%s\\n' '    root = os.path.join(os.path.dirname(work), entry[\"DiskPath\"])' '    files.extend(os.path.abspath(os.path.join(root, name)) for name in (\"go.mod\", \"go.sum\"))' 'replace = {p: p for p in files if os.path.isfile(p)}' 'replace.update(edits)' 'with tempfile.NamedTemporaryFile(mode=\"w\") as file:' '    json.dump({\"Replace\": replace}, file)' '    file.flush()' '    for i, opt in enumerate(args):' '        if opt.startswith(\"-overlay=\"):' '            args[i] = \"-overlay=\" + file.name' '        elif opt == \"-overlay\" and i+1 < len(args):' '            args[i+1] = file.name' '    if not overlay(args):' '        args.insert(1, \"-overlay=\" + file.name)' >> \"$shim/work/go\"",
+        "printf '%s\\n' '    raise SystemExit(subprocess.call([go] + args))' >> \"$shim/work/go\"",
+        "chmod 755 \"$bin/aide-gopls\" \"$shim/single/go\" \"$shim/work/go\""
        ]
       }
      }
@@ -1028,18 +1168,18 @@
    }
   },
   {
-   "file": "io.github.aideplus.aboutlibraries-1.aplug",
-   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.aboutlibraries-1/io.github.aideplus.aboutlibraries-1.aplug",
-   "size": 20637,
-   "sha256": "727780a8fa4369a8f0990d1179df9dcbf8af640e0c18c8742306c43037d59f68",
-   "published": "2026-12-12T15:44:06Z",
+   "file": "io.github.aideplus.aboutlibraries-2.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.aboutlibraries-2/io.github.aideplus.aboutlibraries-2.aplug",
+   "size": 22187,
+   "sha256": "ca72ad2bf04cd26e7c5fc9466565c9be092baaf72d294f8049d6442f7557a517",
+   "published": "2026-12-14T22:43:16Z",
    "license": "AGPL-3.0",
    "icon": "data:image/svg+xml;base64,PCEtLSBNYXRlcmlhbCBTeW1ib2xzOiBsaWNlbnNlIChHb29nbGUsIEFwYWNoZS0yLjAp77yM55SxIHRvb2xzL2ljb25zL2JyYW5kX2ljb24ucHkg55Sf5oiQIC0tPgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDQ4IDQ4Ij48Y2xpcFBhdGggaWQ9InQiPjxwYXRoIGQ9Ik0xMCAwSDM4QTEwIDEwIDAgMCAxIDQ4IDEwVjM4QTEwIDEwIDAgMCAxIDM4IDQ4SDEwQTEwIDEwIDAgMCAxIDAgMzhWMTBBMTAgMTAgMCAwIDEgMTAgMFoiLz48L2NsaXBQYXRoPjxnIGNsaXAtcGF0aD0idXJsKCN0KSI+PHBhdGggZmlsbD0iIzZBNEM5MyIgZD0iTTAgMEg0OFY0OEgwWiIvPjxwYXRoIGZpbGw9IiNGRkZGRkYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDguMTYgMzkuODQpIHNjYWxlKDAuMDMzKSIgZD0iTTM5NSAtNDc1cS0zNSAtMzUgLTM1IC04NXQzNSAtODVxMzUgLTM1IDg1IC0zNXQ4NSAzNXEzNSAzNSAzNSA4NXQtMzUgODVxLTM1IDM1IC04NSAzNXQtODUgLTM1Wk0yNDAgLTQwdi0zMDlxLTM4IC00MiAtNTkgLTk2dC0yMSAtMTE1cTAgLTEzNCA5MyAtMjI3dDIyNyAtOTNxMTM0IDAgMjI3IDkzdDkzIDIyN3EwIDYxIC0yMSAxMTV0LTU5IDk2djMwOWwtMjQwIC04MGwtMjQwIDgwWm00MTAgLTM1MHE3MCAtNzAgNzAgLTE3MHQtNzAgLTE3MHEtNzAgLTcwIC0xNzAgLTcwdC0xNzAgNzBxLTcwIDcwIC03MCAxNzB0NzAgMTcwcTcwIDcwIDE3MCA3MHQxNzAgLTcwWiIvPjwvZz48L3N2Zz4K",
    "manifest": {
     "id": "io.github.aideplus.aboutlibraries",
     "name": "AboutLibraries",
-    "version": "1.0",
-    "versionCode": 1,
+    "version": "1.1",
+    "versionCode": 2,
     "icon": "icon.svg",
     "author": "AIDE+",
     "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus",
@@ -1050,41 +1190,41 @@
      "pt": "Substitui o plugin Gradle do AboutLibraries: módulos que o aplicam recebem res/raw/aboutlibraries.json com as bibliotecas Maven e licenças, gerado offline a partir dos POMs."
     },
     "entry": "io.github.aideplus.aboutlibraries.AboutLibrariesPlugin",
-    "minHostApi": 22
+    "minHostApi": 27
    }
   },
   {
-   "file": "io.github.aideplus.radare2-1.aplug",
-   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.radare2-1/io.github.aideplus.radare2-1.aplug",
-   "size": 35078876,
-   "sha256": "82bd3f9a46ed4c23a09d90dd52e751ea6888d4c6e165058d5056a485a9062c97",
-   "published": "2026-12-03T16:53:38Z",
+   "file": "io.github.aideplus.radare2-2.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.radare2-2/io.github.aideplus.radare2-2.aplug",
+   "size": 35104198,
+   "sha256": "f78a5a8a9a4bb60d9d1ecae10ddc3aa2ba130a80ead8a83db24074705f2a877b",
+   "published": "2026-12-14T22:43:59Z",
    "license": "GPL-3.0",
    "icon": "data:image/svg+xml;base64,PCEtLSBNYXRlcmlhbCBTeW1ib2xzOiBtZW1vcnkgKEdvb2dsZSwgQXBhY2hlLTIuMCnvvIznlLEgdG9vbHMvaWNvbnMvYnJhbmRfaWNvbi5weSDnlJ/miJAgLS0+CjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNDggNDgiPjxjbGlwUGF0aCBpZD0idCI+PHBhdGggZD0iTTEwIDBIMzhBMTAgMTAgMCAwIDEgNDggMTBWMzhBMTAgMTAgMCAwIDEgMzggNDhIMTBBMTAgMTAgMCAwIDEgMCAzOFYxMEExMCAxMCAwIDAgMSAxMCAwWiIvPjwvY2xpcFBhdGg+PGcgY2xpcC1wYXRoPSJ1cmwoI3QpIj48cGF0aCBmaWxsPSIjMkY1RDczIiBkPSJNMCAwSDQ4VjQ4SDBaIi8+PHBhdGggZmlsbD0iI0ZGRkZGRiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOC4xNiAzOS44NCkgc2NhbGUoMC4wMzMpIiBkPSJNMzYwIC0zNjB2LTI0MGgyNDB2MjQwSDM2MFptMCAyNDB2LTgwaC04MHEtMzMgMCAtNTYuNSAtMjMuNVQyMDAgLTI4MHYtODBoLTgwdi04MGg4MHYtODBoLTgwdi04MGg4MHYtODBxMCAtMzMgMjMuNSAtNTYuNVQyODAgLTc2MGg4MHYtODBoODB2ODBoODB2LTgwaDgwdjgwaDgwcTMzIDAgNTYuNSAyMy41VDc2MCAtNjgwdjgwaDgwdjgwaC04MHY4MGg4MHY4MGgtODB2ODBxMCAzMyAtMjMuNSA1Ni41VDY4MCAtMjAwaC04MHY4MGgtODB2LTgwaC04MHY4MGgtODBabTMyMCAtMTYwdi00MDBIMjgwdjQwMGg0MDBaIi8+PC9nPjwvc3ZnPgo=",
    "manifest": {
     "id": "io.github.aideplus.radare2",
     "name": "radare2",
-    "version": "1.0",
-    "versionCode": 1,
+    "version": "1.1",
+    "versionCode": 2,
     "icon": "icon.svg",
     "author": "AIDE+",
     "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus",
-    "description": "Static analysis of native libraries and executables (ELF, including .so files inside APKs) with the bundled radare2 6.2.6: overview, sections, imports, exports, strings, functions and disassembly. Adds a radare2 terminal action.",
+    "description": "Interactive static analysis of native libraries and ELF executables with bundled radare2 6.2.6: searchable lists, address navigation, cross references, disassembly and hex view. Adds a radare2 terminal action.",
     "descriptions": {
-     "zh-CN": "用内置的 radare2 6.2.6 静态分析原生库与可执行文件（ELF，含 APK 里的 .so）：概览、段、导入导出、字符串、函数与反汇编；运行菜单里可打开 radare2 终端。",
-     "de": "Statische Analyse nativer Bibliotheken und Programme (ELF, auch .so in APKs) mit dem enthaltenen radare2 6.2.6: Übersicht, Sektionen, Importe, Exporte, Strings, Funktionen und Disassembly. Dazu ein radare2-Terminal.",
-     "pt": "Análise estática de bibliotecas nativas e executáveis (ELF, incluindo .so dentro de APKs) com o radare2 6.2.6 incluído: visão geral, secções, importações, exportações, strings, funções e desmontagem. Inclui um terminal radare2."
+     "zh-CN": "用内置的 radare2 6.2.6 交互式静态分析原生库与 ELF 可执行文件：可搜索列表、地址跳转、交叉引用、反汇编和十六进制视图；运行菜单里保留 radare2 终端。",
+     "de": "Interaktive statische Analyse nativer Bibliotheken und ELF-Programme mit radare2 6.2.6: durchsuchbare Listen, Adressnavigation, Querverweise, Disassembly und Hex-Ansicht. Das radare2-Terminal bleibt verfügbar.",
+     "pt": "Análise estática interativa de bibliotecas nativas e executáveis ELF com o radare2 6.2.6: listas pesquisáveis, navegação por endereço, referências cruzadas, desmontagem e vista hexadecimal. O terminal radare2 continua disponível."
     },
     "entry": "io.github.aideplus.radare2.Radare2Plugin",
-    "minHostApi": 16
+    "minHostApi": 25
    }
   },
   {
-   "file": "io.github.aideplus.mermaid-1.aplug",
-   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.mermaid-1/io.github.aideplus.mermaid-1.aplug",
-   "size": 1576014,
-   "sha256": "51ff6f2c072d060361583540dc56e4d790b0e7809fe6e98b2d4b2acad76b8e87",
-   "published": "2026-12-03T16:53:44Z",
+   "file": "io.github.aideplus.mermaid-2.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.mermaid-2/io.github.aideplus.mermaid-2.aplug",
+   "size": 1576202,
+   "sha256": "614f7fd2e301c541725b590be0e265ebb79310421a56eada2f335febe859db87",
+   "published": "2026-12-14T22:44:03Z",
    "license": "MIT",
    "icon": "data:image/svg+xml;base64,PCEtLSBTaW1wbGUgSWNvbnM6IG1lcm1haWQgKENDMC0xLjAp77yM55SxIHRvb2xzL2ljb25zL2JyYW5kX2ljb24ucHkg55Sf5oiQIC0tPgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDQ4IDQ4Ij48Y2xpcFBhdGggaWQ9InQiPjxwYXRoIGQ9Ik0xMCAwSDM4QTEwIDEwIDAgMCAxIDQ4IDEwVjM4QTEwIDEwIDAgMCAxIDM4IDQ4SDEwQTEwIDEwIDAgMCAxIDAgMzhWMTBBMTAgMTAgMCAwIDEgMTAgMFoiLz48L2NsaXBQYXRoPjxnIGNsaXAtcGF0aD0idXJsKCN0KSI+PHBhdGggZmlsbD0iI0Q5MjQ1QyIgZD0iTTAgMEg0OFY0OEgwWiIvPjxwYXRoIGZpbGw9IiNGRkZGRkYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDkuMTIgOS4xMikgc2NhbGUoMS4yNCkiIGQ9Ik0yMy45OSAyLjExNUExMi4yMjMgMTIuMjIzIDAgMCAwIDEyIDEwLjE0OUExMi4yMjMgMTIuMjIzIDAgMCAwIC4wMSAyLjExNWExMi4yMyAxMi4yMyAwIDAgMCA1LjMyIDEwLjYwNGE2LjU2MiA2LjU2MiAwIDAgMSAyLjg0NSA1LjQyM3YzLjc1NGg3LjY1di0zLjc1NGE2LjU2MSA2LjU2MSAwIDAgMSAyLjg0NCAtNS40MjNhMTIuMjIzIDEyLjIyMyAwIDAgMCA1LjMyIC0xMC42MDRaIi8+PC9nPjwvc3ZnPgo=",
    "manifest": {
@@ -1095,8 +1235,8 @@
      "de": "Mermaid (vollständig)",
      "pt": "Mermaid (completo)"
     },
-    "version": "12.2.0",
-    "versionCode": 1,
+    "version": "12.2.0+ai1",
+    "versionCode": 2,
     "icon": "icon.svg",
     "author": "AIDE+",
     "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus",
@@ -1107,7 +1247,8 @@
      "pt": "A versão completa do Mermaid 12.2.0 para pré-visualizações e documentos Markdown. O AIDE+ inclui a versão tiny, mais pequena (fluxogramas, diagramas de sequência, de classes, de estados, ER, Gantt, circulares e outros); com este plugin, também são desenhados mapas mentais, diagramas de arquitetura e fórmulas dentro dos diagramas. Requer AIDE+ posterior a 2.3.5.7-alpha11 (API de anfitrião 11) e ocupa cerca de 5,5 MB depois de instalado."
     },
     "markdownAssets": "markdown",
-    "minHostApi": 11
+    "lua": "main.lua",
+    "minHostApi": 27
    }
   },
   {

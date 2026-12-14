@@ -56,7 +56,7 @@
   "markdownAssets": "markdown",              // 可选（宿主 API 11）：给 Markdown 页面提供的文件所在的目录，见“Markdown 页面文件”（只有它时也不需要 entry 与 classes.dex）
   "settings": [ /* 见“插件设置” */ ],         // 可选（宿主 API 12）：用户在插件详情页改的设置，可带给插件的语言服务器
   "settingsPage": { /* 见“插件设置页” */ },    // 可选（宿主 API 15）：应用设置首页里这个插件的设置页
-  "minHostApi": 16                           // 需要的宿主 API 版本（PluginManager.HOST_API，当前为 24）；有 entry 的 Java 插件至少写 16，见下；Shell 后端写 21
+  "minHostApi": 16                           // 需要的宿主 API 版本（PluginManager.HOST_API，当前为 27）；有 entry 的 Java 插件至少写 16，见下；Shell 后端写 21
 }
 ```
 
@@ -66,6 +66,49 @@
   没有重新编译的插件不会加载，插件详情页提示需要更新；反过来，新编译的插件装不到旧版 AIDE+ 上（`minHostApi` 会拦住）。
 - **Lua 插件**与只写清单的插件不受影响；Lua 里用 luajava 直接写了宿主类名的，把名字换成新的。
 - 下文各接口说的“`minHostApi` 写成 N”对 Java 插件都以 16 为下限。
+
+## AI 助手与 MCP 工具（宿主 API 27；登记入口自 API 25 起可用）
+
+在 `onLoad` 里登记一次，内置 AI 助手和本机 MCP 服务共用同一项工具。声明性质的插件把 `minHostApi` 写成 27；只使用旧执行类默认值的插件仍可按 API 25 构建，但建议升级后重新编译。
+外部客户端能否看到工具取决于本机 MCP 服务和工具开放设置。客户端缓存了工具列表时，重新获取 `tools/list`。
+
+```java
+context.registerMcpTool(new io.github.greglee.aide.plugin.McpTool() {
+    @Override public String id() { return "echo"; }
+    @Override public String description() { return "原样返回传入的 JSON 对象"; }
+    @Override public io.github.greglee.aide.plugin.McpTool.Kind kind() {
+        return io.github.greglee.aide.plugin.McpTool.Kind.READ_ONLY;
+    }
+    @Override public String call(String argumentsJson, java.io.File projectRoot) {
+        return argumentsJson;
+    }
+});
+```
+
+Lua 插件可按能力选用同一接口：
+
+```lua
+if aide.hasFeature and aide.hasFeature("mcpTool") then
+  aide.mcpTool {
+    id = "echo",
+    kind = "read_only", -- read_only、write 或 execution
+    description = "原样返回传入的 JSON 对象",
+    inputSchema = [[{"type":"object"}]],
+    call = function(json, root) return json end,
+  }
+end
+```
+
+- `id` 匹配 `[a-z][a-z0-9_]*`。宿主把插件 id 的点换成短横线，拼成 `plugin_<插件id>--<工具id>`，总长最多 64 个字符。例如 `com.example.demo` 的 `echo` 对外名为 `plugin_com-example-demo--echo`。
+- 登记时读取描述和参数定义。`description` 非空，最多 2000 个字符。`inputSchema()`（Lua 的 `inputSchema`）是 JSON Schema 字符串，最多 32768 个字符，默认 `{"type":"object"}`。顶层 `type` 必须为 `object`，`properties` 为对象，`required` 为数组，后两项可省略。插件仍须自行校验实参。
+- `kind()`（Lua 的 `kind`）只能是 `READ_ONLY` / `read_only`、`WRITE` / `write` 或 `EXECUTION` / `execution`。只读工具不改文件、不执行外部程序，按内置只读工具自动放行；写工具沿用“允许修改 / 本次对话允许 / 总是允许”的文件修改规则；执行工具沿用执行类规则（默认询问，只有执行自动设置与工具授权同时打开才免询问）。本机 MCP 还受 MCP 工具页的开放/静默偏好限制。
+- 这是插件的自报性质，宿主不能验证；声明只读却写文件或启动外部程序仍可能造成损失。所有性质都受 `PluginGuard`、30 秒后台超时和最多 64 Ki 个 Java 字符的输出上限保护，超时后请先核实操作结果。宿主不会向回调传入对话历史。
+- `call` 在后台收到 JSON 对象字符串和工程根目录（Java 的 `File` 或 Lua 的路径字符串，未打开工程时为 `null` 或 `nil`）。返回文本，失败时抛出异常或调用 Lua 的 `error`。
+- 同名重复登记保留首项。停用或卸载时撤销登记，重新加载后使用新登记的工具，旧引用失效。
+
+## 编辑器注册项与 AI（宿主 API 27）
+
+编辑器 API 26 的补全提供器与静态片段会被内置只读工具 `editor_completion_candidates` 汇总查询；它只接受工程内路径、有限的光标上下文，不替代 AIDE 引擎或语言服务器，也不提供诊断注册接口。语法高亮和编辑事件是界面/缓存回调，没有稳定的 AI 请求语义，因此不单独暴露工具；诊断继续使用 `get_diagnostics`。
 
 ## Shell 后端（宿主 API 21）
 
@@ -431,6 +474,7 @@ context.registerBuildVariables(new BuildVariableResolver() {        // io.github
 - 返回 String、Integer / Long、Double、Boolean、List、Map（键为 String）；不管时返回 null。多个求解器按登记的先后，第一个不返回 null 的为准。
 - 用到的地方：构建读的模块设置（versionCode、versionName、applicationId、依赖、sourceSets 等，旧的文本读法与 Groovy 读法都接了）、build.gradle
   自定义任务的设置（`Setting.isResolved()` 为 true）、新的构建脚本模型（模块属性页）。打包进程里读的打包设置（混淆规则、ABI 过滤、DEX 保护）不经过插件。
+- 内置 Gradle 工程构建时，主进程按回填后的依赖声明分类。分好的组（普通依赖、`compileOnly`、`runtimeOnly`、`libgdxNatives`，含运行时文件顺序）随打包任务一起交给独立打包进程，打包进程不再自己解析构建脚本来分组，也不加载插件。只使用变量求解器的插件仍可声明 API 24。
 - `resolve` 可能在界面线程上调，要快：宿主记住每一处的结果（含 null）。要跑命令、联网才知道的值放到后台算，算好后调
   `context.refreshBuildModel()`：宿主丢掉记住的结果、重新读构建脚本，并在稍后刷新工程（连续调用只刷新一次，构建中时等构建结束），再问时返回新值。
 
@@ -626,6 +670,37 @@ context.registerFileAction(new FileActionProvider() {         // io.github.gregl
   （两项都空时总是 true；写了任一项时工程是其中一种类型，或根目录下有其中一个文件 / 文件夹）。在 `priority` 里用它返回 `NONE`。
   隔离运行的插件也拿得到（宿主把工程信息一起传过去）。Lua 写 `projectTypes = {"android"}`、`markers = {"pubspec.yaml"}`。
 - 预览读取编辑器当前内容（含未保存的修改）；`textChanged` 在编辑后调用，自己决定多久刷新一次。
+
+## 编辑扩展（宿主 API 26）
+
+使用这些接口的插件写 `"minHostApi": 26`。Java 类型在 `io.github.greglee.aide.plugin.editor`。四种注册都返回 `void`，都能单独开关，卸载时自动撤销。Java 实现 `EditorProvider` 的 `String id()` 和 `List<String> filePatterns()`；注册时宿主复制元数据，这两个方法及 `priority()` 必须直接返回常量，不得做 I/O。id 用插件 id 加后缀（ASCII 字母或数字开头，可含 `._-`，最长 128）。文件名模式最多 64 条，不分大小写，如 `*.demo`、`Makefile`、`*`；空列表表示全部。Lua 用 `extensions = {'demo'}`，省略表示全部。按需限定文件，避免处理无关内容。
+
+| PluginContext 注册方法 | Java 回调或数据 | 行为 |
+|---|---|---|
+| `registerEditorHighlighter(EditorSyntaxHighlighter provider)` | `List<EditorHighlight> highlight(EditorHighlighterContext ctx)`，可选 `int priority()`（默认 0） | 既有或新后缀都适用。最多尝试 4 个，优先级从高到低，同优先级按 id；首份有效非空结果仅覆盖指定范围，其余沿用引擎、LSP、TextMate 或声明式着色。 |
+| `registerEditorCompletionProvider(EditorCompletionProvider provider)` | `List<EditorCompletionItem> complete(EditorCompletionContext ctx)` | 在原补全请求返回后追加，按名称前缀忽略大小写匹配，同名保留原候选，最多 100 项。不新建语言服务器。 |
+| `registerEditorSnippet(EditorSnippet snippet)` | `new EditorSnippet(id, trigger, title, body, filePatterns)` | 静态片段无需回调。触发词为字母或下划线开头的 ASCII 标识符，最多 128 字符，正文最多 32768。用户片段同名优先，成员访问后不展示；沿用缩进、`${1:name}`、`$0` 和 Tab 跳转。 |
+| `registerEditorEventListener(EditorEventListener listener)` | `void onEvent(EditorEvent event)` | 只读事件 `OPENED`、`CONTENT_CHANGED`、`SAVED`、`CLOSED`（Lua 小写）。`path`、`version`，变化附零基 `startLine/startColumn/endLine/endColumn`，末端不含。250 ms 内仅发最后一处变化，保存和关闭前冲刷待发变化；不含全文，不可阻止保存。 |
+
+高亮上下文 `path`、`text` 为编辑器快照（换行 `\n`，最多 262144 个 UTF-16 单元）。`new EditorHighlight(start, end, EditorHighlight.Kind.KEYWORD)` 按全文零基 UTF-16 `[start,end)`，最多 10000 段，按起点递增、非空、不重叠、不可越界；无效结果整份忽略。主题样式：`KEYWORD IDENTIFIER NAMESPACE TYPE FUNCTION OPERATOR SEPARATOR LITERAL PREPROCESSOR COMMENT DOCUMENTATION STRING NUMBER`。Lua 表用 `['end']`；Lua 字节下标不能直接作为 UTF-16 偏移。
+
+补全上下文为 `path`、`version`、从 1 起的 `line` 和替换起点 `column`、`prefix`（最多 512 字符）、`linePrefix`（光标前本行最后 4096 字符）。`new EditorCompletionItem(name, insertText, detail, kind)` 依次为匹配名（≤256）、插入文字（≤8192，null 用名称）、说明（≤512）、`EditorCompletionItem.Kind`（`METHOD FIELD PROPERTY VARIABLE CLASS KEYWORD PACKAGE UNKNOWN`）。Lua 使用同名字段，枚举不区分大小写。
+
+回调在后台执行，宿主每次最多等 100 ms，单轮补全预算 300 ms。超时会请求中断，不保证强制停止；队列满可丢弃，不能用事件做持久化日志。不要阻塞、联网或持有快照。`registerLanguage` 仍负责语言识别、词法与工具，`editing` 负责配对、注释、缩进及格式化；已有 LSP 的补全、诊断、悬停与代码操作仍走原协议。只需补色或片段时不要抢占文件关联。
+
+```java
+context.registerEditorHighlighter(new EditorSyntaxHighlighter() {
+    public String id() { return "com.example.demo.task"; }
+    public java.util.List<String> filePatterns() { return java.util.Collections.singletonList("*.demo"); }
+    public java.util.List<EditorHighlight> highlight(EditorHighlighterContext ctx) {
+        return ctx.text.startsWith("task")
+                ? java.util.Collections.singletonList(EditorHighlight.of(0, 4, EditorHighlight.Kind.KEYWORD))
+                : java.util.Collections.emptyList();
+    }
+});
+```
+
+完整 Lua 示例见源码仓库 `tools/plugin/examples/editor-api/main.lua`。兼容旧宿主的可选功能先用 `aide.hasFeature('editorHighlighter')` 等逐项检测。
 
 ## 编辑器动作（宿主 API 23）
 
@@ -869,8 +944,11 @@ Node.js、PHP、Dart 这类服务器通常装在终端环境里（Termux 的 `pk
 每个插件最多 16 个；清单不合法时整个插件装不上（错误显示在插件页）。服务器没装时不报错，装上之后不用重启应用。
 
 清单声明的服务器在插件详情页的“设置”里各有一行**语言服务器高级设置**（宿主 API 12）：用户可以换掉可执行文件
-（替换 `command` 的第一项）、在清单参数后面追加参数（按空白分开，含空格的用引号括起来）、加环境变量（每行一个 `NAME=value`）、
-换终端环境；保存或“恢复默认值”后宿主重启这个服务器。这些值存在插件自己的设置文件里，卸载插件时一起删掉。
+（替换 `command` 的第一项）、调整启动参数、加环境变量（每行一个 `NAME=value`）、换终端环境。
+默认在清单参数后追加。打开“完全自定义参数”后，只按填写顺序传入参数，留空则不传参数。
+例如清单自带 `--stdio` 时，若需要在它前面传入 `--lsp`，打开开关并在“全部启动参数”中填写 `--lsp --stdio` 即可。
+两种模式都按空白分隔参数，含空格的参数用引号括起来。保存更改或恢复默认值后宿主重启这个服务器。
+这些值存在插件自己的设置文件里，卸载插件时一起删掉。
 只声明 `languageServers`（没有 `languages`、`templates`）的插件也是纯声明插件；2.3.5.7-alpha11 及以前的宿主导入这种插件会报 “Missing entry”。
 
 #### 一键安装（`install`，宿主 API 11）
@@ -1592,18 +1670,23 @@ end
 | `filePreview{ id, extensions, render, priority, previewText }` | 文件预览：扩展名命中时调用 `render(path, text, name, entry)`，返回 HTML（片段会套上与应用一致的样式；完整页面原样显示）。`entry` 为压缩包内条目名，磁盘文件为 nil；`priority` 默认 150（高于内置）；`previewText = true` 时文本文件直接进预览而非编辑器 |
 | `editorPreview{ id, extensions, title, render, priority, projectTypes, markers }` | 编辑器预览：编辑器右上角“代码 \| 预览”切换里的一种预览（`projectTypes`、`markers` 宿主 API 23 起，可选，见“编辑器预览”），`render(path, text)` 返回 HTML，文本为编辑器当前内容（含未保存的修改），编辑后自动刷新 |
 | `onUnload(function)` | 停用或卸载前调用 |
-| `hasFeature(name)` | （宿主 API 9）宿主有没有这项能力：`markdown`、`filePreview`、`editorPreview`、`projectTemplate`、`projectAction`、`buildTask`、`terminal`，宿主 API 11 起还有 `coursePack`，12 起还有 `settings`，14 起还有 `fileAction`，15 起还有 `settingsAction`，16 起还有 `gotoProvider`，19 起还有 `taskType`，20 起还有 `console`，23 起还有 `editorAction`。旧宿主没有这个函数，先判断 `aide.hasFeature` 不为 nil |
+| `hasFeature(name)` | （宿主 API 9）宿主有没有这项能力：`markdown`、`filePreview`、`editorPreview`、`projectTemplate`、`projectAction`、`buildTask`、`terminal`，宿主 API 11 起还有 `coursePack`，12 起还有 `settings`，14 起还有 `fileAction`，15 起还有 `settingsAction`，16 起还有 `gotoProvider`，19 起还有 `taskType`，20 起还有 `console`，23 起还有 `editorAction`，25 起还有 `mcpTool`，26 起还有 `editorHighlighter`、`editorCompletion`、`editorSnippet`、`editorEvent`，27 起工具支持 `kind`。旧宿主没有这个函数，先判断 `aide.hasFeature` 不为 nil |
 | `settings` | （宿主 API 12）清单 `settings` 的值：`get(key)`、`all()`、`isDefault(key)`、`onChange(function(key, value) … end)`，见“插件设置” |
 | `coursePack(directory)` | （宿主 API 11）插件包里这个目录是一个课程包（目录里有 `course-pack.json`），课程由内置课程引擎上课与判题，见“课程包”；同清单的 `coursePacks` |
 | `projectTemplate{ name, zip, description, category, technology, package, module, open }` | （宿主 API 9）新建项目模板，键与校验同清单的 `templates`，`zip` 是插件包里的条目 |
 | `projectAction{ id, title, order, runs, appliesTo, run }` | （宿主 API 9）运行菜单里的工程动作，见下；`runs = true`（宿主 API 16）时脚本工程的运行按钮执行它 |
 | `fileAction{ id, title, order, places, appliesTo, run }` | （宿主 API 14）文件菜单项，见下与“文件菜单项” |
 | `editorAction{ id, title, order, places, extensions, appliesTo, run }` | （宿主 API 23）编辑器动作：选中文字的菜单、“更多 › 插件”与快捷工具栏，见“编辑器动作” |
+| `editorHighlighter{ id, extensions, priority, highlight }` | API 26，`highlight(ctx)` 返回 `{{start=0, ['end']=4, kind='keyword'}}` 或空表 |
+| `editorCompletion{ id, extensions, complete }` | API 26，`complete(ctx)` 返回 `{{name='task', kind='keyword'}}` 等候选 |
+| `editorSnippet{ id, extensions, trigger, title, body }` | API 26，静态片段，见“编辑扩展” |
+| `editorEvent{ id, extensions, onEvent }` | API 26，`onEvent(event)` 收到 `opened/content_changed/saved/closed`，无返回值 |
 | `gotoProvider{ id, title, search, adjust }` | （宿主 API 16）“跳转”里的条目，见下与“跳转” |
 | `settingsAction{ id, title, summary, icon, order, status, run }` | （宿主 API 15）插件设置页里的操作行，见“插件设置页” |
 | `buildTask{ id, phase, title, order, appliesTo, run }` | （宿主 API 9）构建步骤，见下 |
 | `runInTerminal(directory, script)` | （宿主 API 9）在内置终端新开会话跑一段 sh 脚本（设置里“构建命令的终端环境”）；异步，立刻返回，失败只写日志 |
 | `console{ id, title, start, input, close }` | （宿主 API 20）交互控制台：`input(session, line)` 每输入一行调用一次，`session.id`、`session:write(text)`（可带终端颜色）、`session:isCancelled()`；`error(...)` 显示在控制台里。见“交互控制台” |
+| `mcpTool{ id, kind, description, inputSchema, call }` | （宿主 API 25；`kind` 性质声明为 API 27）登记内置 AI 与对外 MCP 共用的工具，见“AI 助手与 MCP 工具” |
 | `openConsole(id)` | （宿主 API 20）打开登记过的交互控制台（新开一个页面），立刻返回 |
 
 页面允许脚本、禁止联网，链接只在点按时交给系统打开 http(s)。`render` 抛出的错误显示在预览中。
