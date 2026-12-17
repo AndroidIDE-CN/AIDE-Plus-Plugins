@@ -56,7 +56,8 @@
   "markdownAssets": "markdown",              // 可选（宿主 API 11）：给 Markdown 页面提供的文件所在的目录，见“Markdown 页面文件”（只有它时也不需要 entry 与 classes.dex）
   "settings": [ /* 见“插件设置” */ ],         // 可选（宿主 API 12）：用户在插件详情页改的设置，可带给插件的语言服务器
   "settingsPage": { /* 见“插件设置页” */ },    // 可选（宿主 API 15）：应用设置首页里这个插件的设置页
-  "minHostApi": 16                           // 需要的宿主 API 版本（PluginManager.HOST_API，当前为 27）；有 entry 的 Java 插件至少写 16，见下；Shell 后端写 21
+  "toolchains": ["ndk>=26", "build-tools"],  // 可选（宿主 API 28）：插件的工程动作要的工具链，运行前检查，见“工程类型”下的“运行前检查”
+  "minHostApi": 16                           // 需要的宿主 API 版本（PluginManager.HOST_API，当前为 28）；有 entry 的 Java 插件至少写 16，见下；Shell 后端写 21
 }
 ```
 
@@ -135,9 +136,11 @@ Java 插件可用 `context.registerShellBackend(backend)` 登记 `plugin.shell.S
 
 宿主通过现有 API 21 在已登记环境执行 `sh -c`，读取该环境的 `ANDROID_HOME`，检查 `ndk/<版本>` 与 `cmake/<版本>`；插件无需新增接口。NDK 需要适配环境架构的 clang、clang++、ld.lld 和 Android CMake 工具链文件，CMake 需要 cmake 与 ninja。探测只在管理页后台刷新或构建选择时进行，有执行时间及输出限制；枚举元数据不会执行探测命令。
 
-工具链管理可调整完整构建环境的优先级。本地主包与本包属于一组，可交叉组合；每个提供者环境各为一组，不能从其他环境补齐工具。环境优先级高于版本匹配度：在第一个工具齐全的环境内分别选择 NDK 与 CMake，优先项目指定版本，缺版或未指定时使用该环境可用的最新默认版本；本地同版本优先主包。缺少必需工具时才检查下一组，均缺项则报告错误；选定环境的兼容检查失败直接报错，不因低优先级环境版本更匹配而切换。管理页以“Shell 提供者 · 插件名”展示来源，环境及其工具列表可折叠；主包共享开关位于本地环境组。构建开始后失败或失联不换环境重跑。
+工具链管理可调整完整构建环境的优先级。本地主包与本包属于一组，可交叉组合；每个提供者环境各为一组，不能从其他环境补齐工具。环境优先级高于版本匹配度：在第一个工具齐全的环境内分别选择 NDK 与 CMake，优先项目指定版本，缺版或未指定时使用该环境可用的最新默认版本；本地同版本优先主包。缺少必需工具时才检查下一组，均缺项则报告错误；“默认版本与用途”里的 NDK、CMake 也可以选某个提供者环境里探测到的版本，项目没写版本时先试那个环境（工具不齐时仍按优先级往下），并在其中用选的版本（只选了 CMake 时 NDK 用该环境最新的）；选定环境的兼容检查失败直接报错，不因低优先级环境版本更匹配而切换。管理页以“Shell 提供者 · 插件名”展示来源，环境及其工具列表可折叠；主包共享开关位于本地环境组。构建开始后失败或失联不换环境重跑。
 
 提供者负责命令、变量、工具和子进程的执行环境，宿主不会注入本机 HOME、PATH 或 PRoot。源码与产物须共享可见，宿主会校验共享标记及构建回执；路径映射只转换前缀，不上传源码、不下载产物，独立远端文件系统暂不支持。缓存按环境登记、工具路径与配置隔离，卸载重装或映射变化使旧绑定失效。管理页中的提供者资源仅可查看，不执行本地激活或卸载；下载逻辑、旧 ndk-build 与本地编译器消费者保持原流程。
+
+clangd 跟着这里的选择走：“默认版本与用途”里的 NDK 选在某个提供者环境时，C/C++ 文件的 clangd 也在那个环境里运行（用该 NDK 的 `toolchains/llvm/prebuilt/<host>/bin/clangd`）；没选时按环境优先级，轮到本地且本地装着带 clangd 的 NDK 就照旧在本机。clangd 由分析进程经主进程的 Shell 后端启动，插件无需改动；编译数据库写在模块的 `build/.aide-clangd/`，项目路径两端不同时宿主给 clangd 加 `--path-mappings`。环境里没有 clangd 时回退到内置的 C/C++ 补全；clice 仍只在本机运行。
 
 ## Java API（宿主 API 1 起）
 
@@ -500,7 +503,7 @@ context.registerTaskExecutor(new TaskExecutor() {                   // io.github
 - 认领的执行器优先于任务类型；多个执行器按登记的先后，第一个认领的为准。`accepts` 要快（菜单与构建前都会调），出错当作不认领。
 - 什么时候跑与任务类型相同：接进构建的（`preBuild.dependsOn 'writeStamp'` 等）在对应阶段跑，其余从“构建”菜单单独运行。认领后不再提示
   “doFirst / doLast 里的代码不执行”。
-- 不依赖 build.gradle 的独立任务用构建步骤（`registerBuildTask`，插在构建的某个阶段）或工程动作（`registerProjectAction`，从运行菜单单独运行）。
+- 不依赖 build.gradle 的独立任务用构建步骤（`registerBuildTask`，插在构建的某个阶段）或工程动作（`registerProjectAction`，从构建面板单独运行）。
 
 Lua：
 
@@ -526,7 +529,7 @@ end
 （Gradle / Android / Java / Web / JS / 原生可执行）。这组有构建流程的工程类型是固定的，插件声明的工程类型（见“工程类型”）
 是在终端里跑命令，不经过它，所以"不是 Android 工程"的活——比如 Lua 的打包与运行——走不到 `BEFORE_BUILD`。
 
-这类"对着一个目录做一件事"用工程动作：与构建无关，用户从**运行菜单**点一次跑一次。
+这类"对着一个目录做一件事"用工程动作：与构建无关，用户从**构建面板**点一次跑一次（快捷工具栏的“构建”或长按运行按钮打开；2026-12-15 前在运行按钮弹出的菜单里）。面板里插件的动作按插件分组，同一插件有多项时折叠成一行，用户可以长按把某项从面板隐藏。
 
 ```java
 context.registerProjectAction(new ProjectActionProvider() {   // io.github.greglee.aide.build.plugin
@@ -630,7 +633,7 @@ aide.projectAction{ id = "lua.repl.open", title = "Lua 交互", run = function()
 
 ## 文件菜单项（宿主 API 14）
 
-工程动作对着整个工程，在运行菜单里；**文件菜单项**对着一个文件或文件夹，出现在文件列表、项目文件树长按的菜单里，
+工程动作对着整个工程，在构建面板里；**文件菜单项**对着一个文件或文件夹，出现在文件列表、项目文件树长按的菜单里，
 以及编辑器菜单的“代码”里（对象是当前打开的文件）。“转换为…”“用某工具格式化”“从 .proto 生成代码”这类用它。
 
 ```java
@@ -886,7 +889,7 @@ Node.js、PHP、Dart 这类服务器通常装在终端环境里（Termux 的 `pk
 插件不用自带二进制，覆盖 `environment()` 就行：
 
 ```java
-@Override public String environment() { return ""; }   // "" = 构建用的终端环境（运行菜单“容器”里选的）
+@Override public String environment() { return ""; }   // "" = 构建用的终端环境（构建面板“容器”里选的）
 @Override public java.util.List<String> command(java.io.File projectRoot) {
     return LspServerDefinition.commandOf("typescript-language-server", "--stdio");   // 按环境里的 PATH 找
 }
@@ -1205,10 +1208,10 @@ context.registerProjectTemplate(ProjectTemplate.builder("com.example.hello:demo"
               {"file": "package.json", "contains": "\"electron\""}],   // 文件开头 64 KB 里要有这段文字
     "run": "zig build run",                   // 运行按钮在终端环境里执行的命令（一行）；不写时要靠“接管运行按钮”的工程动作
     "install": {"run": "zig build --fetch", "when": ".zig-cache"},   // 可选：装依赖；when 这个路径不在时运行前先装，不写 when 就只在菜单里
-    "commands": [                             // 可选，≤ 16 条：运行菜单里的其他命令
+    "commands": [                             // 可选，≤ 16 条：构建面板里的其他命令
       {"id": "test", "title": "Run tests", "titles": {"zh-CN": "运行测试"}, "run": "zig build test"}
     ],
-    "preview": "http://localhost:8080/",      // 可选：运行菜单里的“在浏览器中打开”，http(s)
+    "preview": "http://localhost:8080/",      // 可选：构建面板里的“在浏览器中打开”，http(s)
     "runtimes": [                             // 可选，≤ 8 个：要用的程序
       {
         "command": "zig",                     // 必填，程序名
@@ -1222,6 +1225,7 @@ context.registerProjectTemplate(ProjectTemplate.builder("com.example.hello:demo"
         }
       }
     ],
+    "toolchains": ["ndk 27.1.12297006", "cmake>=3.22"],   // 可选（宿主 API 28），≤ 8 个：要的工具链，见下文“运行前检查”
     "ignore": [".zig-cache", "zig-out"]       // 可选，≤ 32 个：文件搜索与分析跳过的顶层目录
   }
 ]
@@ -1232,6 +1236,13 @@ context.registerProjectTemplate(ProjectTemplate.builder("com.example.hello:demo"
 - 认工程只看标记文件，不运行插件代码，所以在首页、最近项目与插件进程没起来时都认得；停用或卸载插件后不再认得。
 - 工程的图标用插件的 `icon`。`runtimes` 显示在项目详情、插件详情的“运行环境”里：装没装、什么版本、够不够最低版本，能一键安装；
   运行前缺少必需的程序会提示安装。
+- **运行前检查（宿主 API 28）。** 点运行、执行类型的 `commands`、执行插件的工程动作（构建面板里的、接管运行按钮的）之前，AIDE+ 先看要的东西齐不齐：
+  - `toolchains`：工具链管理提供的 NDK、CMake、Build-Tools、LLVM、platform-tools（种类写 `ndk`、`cmake`、`build-tools`、`llvm`、`platform-tools`）。
+    `"ndk"` 是任意版本，`"ndk 27.1.12297006"` 或 `"ndk 27"` 是这个版本（或以它开头的版本），`"cmake>=3.22"` 是不低于；也可以写成
+    `{"kind": "ndk", "version": ">=26"}`。缺了列出缺哪些，可直接打开工具链管理安装；写错的项让清单不合格。
+  - `runtimes`：终端环境里的程序，缺了按上面的 `install` 在终端 Linux 环境里装。
+  - 两处都可以选“仍然运行”。清单顶层的 `toolchains` 用于这个插件登记的所有工程动作；动作属于当前工程的类型时，类型的 `toolchains`
+    与 `runtimes` 一起检查。旧宿主忽略这两个字段，不用为它们提高 `minHostApi`。
 - **要自己的运行方式**（插件自带解释器、打包后再运行）时，登记 `runsProject()` 返回 true 的工程动作（见“接管运行按钮”）：它适用的工程由它运行，`run` 命令不再执行。
 - 类型的全局标识是 `<插件 id>/<类型 id>`。
 - **工程记得要用什么插件。** 从插件的模板新建工程时，会在工程里写 `.aide/plugins.json`（只提供模板的插件不算）：
@@ -1674,7 +1685,7 @@ end
 | `settings` | （宿主 API 12）清单 `settings` 的值：`get(key)`、`all()`、`isDefault(key)`、`onChange(function(key, value) … end)`，见“插件设置” |
 | `coursePack(directory)` | （宿主 API 11）插件包里这个目录是一个课程包（目录里有 `course-pack.json`），课程由内置课程引擎上课与判题，见“课程包”；同清单的 `coursePacks` |
 | `projectTemplate{ name, zip, description, category, technology, package, module, open }` | （宿主 API 9）新建项目模板，键与校验同清单的 `templates`，`zip` 是插件包里的条目 |
-| `projectAction{ id, title, order, runs, appliesTo, run }` | （宿主 API 9）运行菜单里的工程动作，见下；`runs = true`（宿主 API 16）时脚本工程的运行按钮执行它 |
+| `projectAction{ id, title, order, runs, appliesTo, run }` | （宿主 API 9）构建面板里的工程动作，见下；`runs = true`（宿主 API 16）时脚本工程的运行按钮执行它 |
 | `fileAction{ id, title, order, places, appliesTo, run }` | （宿主 API 14）文件菜单项，见下与“文件菜单项” |
 | `editorAction{ id, title, order, places, extensions, appliesTo, run }` | （宿主 API 23）编辑器动作：选中文字的菜单、“更多 › 插件”与快捷工具栏，见“编辑器动作” |
 | `editorHighlighter{ id, extensions, priority, highlight }` | API 26，`highlight(ctx)` 返回 `{{start=0, ['end']=4, kind='keyword'}}` 或空表 |
@@ -1697,7 +1708,7 @@ end
 `run` 在后台线程调用（与同一插件的其它 Lua 调用串行），返回 nil 表示成功，返回字符串表示失败原因；只读写工程目录与 `aide.dataDir`。
 
 ```lua
--- 运行菜单里的一项；appliesTo 可省略（默认打开了工程就出现），root 是工程目录路径
+-- 构建面板里的一项；appliesTo 可省略（默认打开了工程就出现），root 是工程目录路径
 aide.projectAction {
   id = "com.example.lua.count",          -- 稳定且唯一，建议用插件 id 做前缀
   title = "统计 .ini 文件",
@@ -1771,7 +1782,7 @@ aide.buildTask {
 用了这些接口的插件把清单的 `minHostApi` 写成 9；想兼容旧宿主就把 `minHostApi` 留低，注册前用 `hasFeature` 判断。
 aide-next 也支持 Lua 插件，`aide` 表相同，但目前只有 `projectTemplate` 生效：其余注册不报错，在插件详情里列为“未生效”，`hasFeature` 返回 false。
 
-示例：`ini-viewer`（.ini/.cfg 文件预览与编辑器预览、“跳转”里的节与键、运行菜单的动作、Markdown `<kbd>` 样式、课程），见文末“示例”。
+示例：`ini-viewer`（.ini/.cfg 文件预览与编辑器预览、“跳转”里的节与键、构建面板的动作、Markdown `<kbd>` 样式、课程），见文末“示例”。
 Java 插件也可以直接使用同样的 HTML 预览：`viewer.HtmlPreviewContent`、`editorpreview.HtmlEditorPreview`。
 
 ## 冲突与文件类型的处理者

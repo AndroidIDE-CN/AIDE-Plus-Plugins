@@ -19,9 +19,10 @@
 | `builtin.text-entry` | 40 | 归档内的文本条目与 .class 结构 |
 | `builtin.image` | 50 | 图片（含 .9.png、GIF、ICO） |
 | `builtin.archive` | 50 | jar/aar/zip/apk 条目列表 |
-| `builtin.media` | 60 | 音频、视频（系统播放器） |
-| `builtin.pdf` | 60 | PDF（`%PDF` 文件头或 .pdf） |
-| `builtin.sqlite` | 60 | SQLite（文件头 `SQLite format 3`），只读 |
+| `builtin.optional.media` | 10 | 缺音视频插件时的安装入口 |
+| `builtin.optional.pdf` | 10 | 缺 PDF 插件时的安装入口 |
+| `builtin.optional.sqlite` | 10 | 缺 SQLite 插件时的安装入口 |
+| `builtin.optional.binary-plist` | 10 | 缺二进制 plist 插件时的安装入口 |
 | `builtin.certificate` | 60 | X.509 证书 .cer/.crt/.der/.p7b |
 | `builtin.font` | 60 | .ttf/.otf/.ttc |
 
@@ -32,7 +33,7 @@
 ## 接入一个新类型
 
 ```java
-PreviewProviders.register(new PreviewProvider() {
+context.registerFilePreview(new PreviewProvider() {
     @Override public String id() { return "my.plist"; }
 
     // 主线程调用，只做轻量判断；需要文件头时用 request.head() / request.startsWith(magic)（最多 64 字节）
@@ -52,27 +53,29 @@ PreviewProviders.register(new PreviewProvider() {
 });
 ```
 
-注册放在应用启动后任意位置即可（例如 `ZeroAicyMainActivity.onCreate`）。
+官方/外部插件在 `AidePlugin.onLoad(PluginContext context)` 中通过 `context.registerFilePreview(...)` 注册，由宿主管理保护、启用和卸载；不要绕过 PluginContext 直接改全局注册表。
 
 ## 写一个内容
 
 ```java
 final class PlistContent implements PreviewContent {
     private final FilePreviewPane pane;
-    private final PreviewStage stage;              // 加载中 / 出错 / 内容 三种状态
+    private final PluginPreviewStage stage;              // 加载中 / 出错 / 内容 三种状态
 
     PlistContent(FilePreviewPane pane) {
         this.pane = pane;
-        stage = new PreviewStage(pane.getContext());
+        stage = new PluginPreviewStage(pane.getContext());
         pane.load(this,
                 () -> parse(pane.readableFile()),  // 后台线程；readableFile() 对归档条目会复制到缓存
                 result -> stage.show(render(result)),
-                error -> stage.error(R.drawable.ic_ms_info, pane.string(R.string.pv_cannot_preview), error.getMessage()));
+                error -> stage.error(Messages.get(pane.getContext(), "cannot_preview"), error.getMessage()));
     }
 
     @Override public View view() { return stage; }
 }
 ```
+
+示例中的 `PluginPreviewStage` 是插件自带容器（可参考 `tools/plugin/common/src`），`Messages` 也是插件自己的本地化消息类；宿主私有 `PreviewStage` 和宿主 `R` 不属于公开 API，不可引用。
 
 `PreviewContent` 可选的回调：
 
@@ -95,7 +98,7 @@ final class PlistContent implements PreviewContent {
 都先反编译为 Java 源码再在编辑器中只读打开；失败时提示并退回原来的类结构/二进制预览。归档预览页中的 .class 条目同样显示源码。
 
 - 引擎实现 `Decompiler`（`id()`、`displayName(Context)`、`version()`、`decompile(DecompileRequest)`），在启动后调用
-  `Decompilers.register(engine)` 注册；相同 id 会替换原实现，设置页“反编译引擎”按注册顺序列出全部引擎。内置 `CfrDecompiler`（CFR 0.152，MIT）。
+  `PluginContext.registerDecompiler(engine)` 注册；相同 id 会替换原实现，设置页“反编译引擎”按注册顺序列出全部引擎。内置 `CfrDecompiler`（CFR 0.152，MIT）。
 - `DecompileRequest.internalName` 是顶层类内部名（`a/b/C`），`classes.read(name)` 按内部名提供本类、内部类等字节（找不到返回 null），
   引擎不应自行访问文件系统。
 - `DecompiledSources` 负责缓存：`<cacheDir>/decompiled/<来源与引擎指纹>/<内部名>.java`，文件头记录来源
@@ -107,5 +110,11 @@ final class PlistContent implements PreviewContent {
 - 只读：不修改被预览的文件；数据库用只读方式打开。
 - 界面沿用项目设置页风格（`AideUi.sectionHeader`、`AideUi.row`、48dp 图标、平台对话框按钮），文案放字符串资源，四种语言。
 - 大文件按需读取（分页、虚拟化列表），不要一次读进内存。
-- 已内置：密钥库（`viewer/config`，.jks/.keystore/.bks/.p12/.pfx，输入密码）、二进制 plist；DEX 类列表与单类反编译、resources.arsc、二进制 XML、ELF（`viewer/binary`，按文件头魔数接管，含 APK 内条目；磁盘上的二进制 .xml 由 `FileViewerRouter` 转给预览）。文本类的 CSV/TSV、JSON/YAML/TOML/properties（可编辑）、SVG、XML plist、.proto 走编辑器预览，见 `tools/plugin/docs/editor-preview-api.md`。
+- 已内置：密钥库（`viewer/config`，.jks/.keystore/.bks/.p12/.pfx，输入密码）；DEX 类列表与单类反编译、resources.arsc、二进制 XML、ELF（`viewer/binary`，按文件头魔数接管，含 APK 内条目；磁盘上的二进制 .xml 由 `FileViewerRouter` 转给预览）。文本类的 CSV/TSV、JSON/YAML/TOML/properties（可编辑）、SVG、XML plist、.proto 走编辑器预览，见 `tools/plugin/docs/editor-preview-api.md`。
 - 可以接入但尚未内置的类型：Markdown 之外的富文本。
+
+## 可选官方插件（宿主 API 27）
+
+PDF (`io.github.aideplus.pdf`)、SQLite (`io.github.aideplus.sqlite`)、音视频 (`io.github.aideplus.media`)、Apple 二进制 plist (`io.github.aideplus.binaryplist`) 各一个官方插件。缺失时宿主显示安装入口，信息与十六进制仍可用。XML plist 继续内置。预览插件优先级 120 高于安装说明 10，安装/启用后当前预览即时切换，卸载后回到安装说明，不用重启。
+
+Vineflower (`io.github.aideplus.vineflower`) 也是可选官方插件；CFR 为唯一内置。旧 Vineflower 偏好保留，缺插件时回退 CFR 并提供安装入口，安装后原选择立即恢复。插件通过 `PluginContext.registerDecompiler` 注册，GuardedServices 保护调用和卸载。不需要提高 HOST_API。

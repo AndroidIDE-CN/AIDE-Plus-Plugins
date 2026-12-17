@@ -856,6 +856,114 @@
    }
   },
   {
+   "file": "io.github.aideplus.swift-1.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.swift-1/io.github.aideplus.swift-1.aplug",
+   "size": 6809,
+   "sha256": "851117cdb539813fd43193a67904bf9cfaf990539fc6b8f32cdd170779802212",
+   "published": "2026-12-17T03:03:39Z",
+   "license": "AGPL-3.0",
+   "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiNlZDZiMmQiLz4KICA8cGF0aCBkPSJNMjUgMTZoLTNjLTQgMC01IDMtNSA3djRjMCAzLTIgNS01IDUgMyAwIDUgMiA1IDV2NGMwIDQgMSA3IDUgN2gzTTM5IDE2aDNjNCAwIDUgMyA1IDd2NGMwIDMgMiA1IDUgNS0zIDAtNSAyLTUgNXY0YzAgNC0xIDctNSA3aC0zIgogICAgICAgIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==",
+   "manifest": {
+    "id": "io.github.aideplus.swift",
+    "name": "Swift",
+    "version": "1.0",
+    "versionCode": 1,
+    "icon": "icon.svg",
+    "author": "AIDE+",
+    "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus",
+    "description": "Completion, diagnostics, go to definition, find usages, formatting and file structure for .swift files through SourceKit-LSP in the terminal Linux environment. The Swift toolchain download is about 1.1 GB (about 4 GB unpacked). Includes Swift Console (SwiftPM) and SwiftUI App templates. SwiftUI preview and Run are provided by AIDE+, not Apple SwiftUI, through an implementation compatible with common interfaces.",
+    "descriptions": {
+     "zh-CN": "借助终端 Linux 环境里的 SourceKit-LSP，为 .swift 文件提供补全、诊断、转到定义、查找用法、格式化与文件结构。Swift 工具链下载约 1.1 GB，解压约 4 GB。带 Swift 控制台（SwiftPM）与 SwiftUI App 两个模板。SwiftUI 预览与运行由 AIDE+ 提供，不是苹果的 SwiftUI，而是兼容常用接口的实现。",
+     "de": "Vervollständigung, Diagnosen, Gehe zu Definition, Verwendungen suchen, Formatierung und Dateistruktur für .swift-Dateien über SourceKit-LSP in der Linux-Terminalumgebung. Die Swift-Toolchain benötigt etwa 1,1 GB als Download (entpackt etwa 4 GB). Enthält die Vorlagen Swift Console (SwiftPM) und SwiftUI App. Vorschau und Ausführung von SwiftUI übernimmt AIDE+ mit einer Implementierung gängiger Schnittstellen, nicht mit Apples SwiftUI.",
+     "pt": "Conclusão de código, diagnósticos, ir para a definição, localizar utilizações, formatação e estrutura do ficheiro para ficheiros .swift através do SourceKit-LSP no ambiente Linux do terminal. O download da toolchain Swift ocupa cerca de 1,1 GB (cerca de 4 GB após extração). Inclui os modelos Swift Console (SwiftPM) e SwiftUI App. A pré-visualização e a execução SwiftUI são fornecidas pelo AIDE+ através de uma implementação compatível com interfaces comuns, não pelo SwiftUI da Apple."
+    },
+    "languageServers": [
+     {
+      "id": "swift",
+      "name": "Swift (SourceKit-LSP)",
+      "extensions": [
+       "swift"
+      ],
+      "languageId": "swift",
+      "command": [
+       "sourcekit-lsp",
+       "-Xswiftc",
+       "-I",
+       "-Xswiftc",
+       "/root/.cache/aideplus/swiftui/runtime/Modules",
+       "-Xswiftc",
+       "-load-plugin-executable",
+       "-Xswiftc",
+       "/root/.cache/aideplus/swiftui/runtime/bin/AidePreviewMacros#AidePreviewMacros"
+      ],
+      "environment": "",
+      "handshakeTimeoutMs": 30000,
+      "install": {
+       "apt": [
+        "apt-get update",
+        "apt-get install -y --no-install-recommends ca-certificates curl binutils gcc g++ git libc6-dev libcurl4-openssl-dev libedit2 libpython3-dev libsqlite3-0 libxml2-dev libz3-dev pkg-config tzdata unzip zlib1g-dev",
+        ". /etc/os-release; case \"$ID:$VERSION_ID\" in ubuntu:22.04|ubuntu:24.04|ubuntu:26.04) SWIFT_PLATFORM=\"ubuntu$VERSION_ID\"; SWIFT_DIR=\"ubuntu$(echo \"$VERSION_ID\" | tr -d .)\";; debian:12|debian:13) SWIFT_PLATFORM=\"debian$VERSION_ID\"; SWIFT_DIR=\"debian$VERSION_ID\";; *) echo \"Swift needs Ubuntu 22.04 or later, or Debian 12 or later (this environment is $PRETTY_NAME). Add a supported Linux environment in Terminal environments.\" >&2; exit 1;; esac",
+        "SWIFT_VERSION=\"${SWIFT_VERSION:-6.4.4}\"; case \"$(uname -m)\" in aarch64|arm64) SWIFT_SUFFIX=-aarch64;; x86_64|amd64) SWIFT_SUFFIX=;; *) echo \"unsupported architecture: $(uname -m)\" >&2; exit 1;; esac; SWIFT_NAME=\"swift-$SWIFT_VERSION-RELEASE\"",
+        "echo \"Downloading $SWIFT_NAME for $SWIFT_PLATFORM (about 1.1 GB; about 4 GB after unpacking)\"; curl -fL --retry 3 -o /tmp/aide-swift.tar.gz \"https://download.swift.org/swift-$SWIFT_VERSION-release/$SWIFT_DIR$SWIFT_SUFFIX/$SWIFT_NAME/$SWIFT_NAME-$SWIFT_PLATFORM$SWIFT_SUFFIX.tar.gz\"",
+        "rm -rf \"/opt/$SWIFT_NAME\" && mkdir -p \"/opt/$SWIFT_NAME\" && tar -xzf /tmp/aide-swift.tar.gz -C \"/opt/$SWIFT_NAME\" --strip-components=1 && rm -f /tmp/aide-swift.tar.gz",
+        "ln -sfn \"/opt/$SWIFT_NAME\" /opt/swift; for t in swift swiftc sourcekit-lsp swift-format; do if [ -e \"/opt/swift/usr/bin/$t\" ]; then ln -sf \"/opt/swift/usr/bin/$t\" \"/usr/local/bin/$t\"; fi; done",
+        "swift --version"
+       ],
+       "pacman": [
+        "pacman -Sy --noconfirm --needed ca-certificates curl binutils gcc git libedit python sqlite libxml2 z3 pkgconf unzip zlib tzdata",
+        "SWIFT_PLATFORM=ubuntu24.04; SWIFT_DIR=ubuntu2404",
+        "SWIFT_VERSION=\"${SWIFT_VERSION:-6.4.4}\"; case \"$(uname -m)\" in aarch64|arm64) SWIFT_SUFFIX=-aarch64;; x86_64|amd64) SWIFT_SUFFIX=;; *) echo \"unsupported architecture: $(uname -m)\" >&2; exit 1;; esac; SWIFT_NAME=\"swift-$SWIFT_VERSION-RELEASE\"",
+        "echo \"Downloading $SWIFT_NAME for $SWIFT_PLATFORM (about 1.1 GB; about 4 GB after unpacking)\"; curl -fL --retry 3 -o /tmp/aide-swift.tar.gz \"https://download.swift.org/swift-$SWIFT_VERSION-release/$SWIFT_DIR$SWIFT_SUFFIX/$SWIFT_NAME/$SWIFT_NAME-$SWIFT_PLATFORM$SWIFT_SUFFIX.tar.gz\"",
+        "rm -rf \"/opt/$SWIFT_NAME\" && mkdir -p \"/opt/$SWIFT_NAME\" && tar -xzf /tmp/aide-swift.tar.gz -C \"/opt/$SWIFT_NAME\" --strip-components=1 && rm -f /tmp/aide-swift.tar.gz",
+        "ln -sfn \"/opt/$SWIFT_NAME\" /opt/swift; for t in swift swiftc sourcekit-lsp swift-format; do if [ -e \"/opt/swift/usr/bin/$t\" ]; then ln -sf \"/opt/swift/usr/bin/$t\" \"/usr/local/bin/$t\"; fi; done",
+        "swift --version"
+       ]
+      },
+      "uninstall": {
+       "apt": [
+        "for t in swift swiftc sourcekit-lsp swift-format; do if [ \"$(readlink \"/usr/local/bin/$t\" 2>/dev/null)\" = \"/opt/swift/usr/bin/$t\" ]; then rm -f \"/usr/local/bin/$t\"; fi; done",
+        "if [ -L /opt/swift ]; then rm -rf \"$(readlink -f /opt/swift)\"; rm -f /opt/swift; fi"
+       ],
+       "pacman": [
+        "for t in swift swiftc sourcekit-lsp swift-format; do if [ \"$(readlink \"/usr/local/bin/$t\" 2>/dev/null)\" = \"/opt/swift/usr/bin/$t\" ]; then rm -f \"/usr/local/bin/$t\"; fi; done",
+        "if [ -L /opt/swift ]; then rm -rf \"$(readlink -f /opt/swift)\"; rm -f /opt/swift; fi"
+       ]
+      }
+     }
+    ],
+    "templates": [
+     {
+      "name": "Swift Console",
+      "zip": "templates/swift-console.zip",
+      "description": "SwiftPM command-line package with a Greeter and Swift Testing tests. Run with swift run; test with swift test. Requires Swift in the terminal Linux environment.",
+      "category": "console",
+      "technology": "Swift",
+      "package": false,
+      "module": "",
+      "open": [
+       "Sources/ConsoleApp/main.swift",
+       "Sources/ConsoleApp/Greeter.swift"
+      ]
+     },
+     {
+      "name": "SwiftUI App",
+      "zip": "templates/swiftui-app.zip",
+      "description": "App Playground with a list, settings and a sheet. Preview and Run use the AIDE+ compatibility implementation, not Apple SwiftUI. Common interfaces only; no UIKit or Apple private frameworks. See README before using Linux SwiftPM.",
+      "category": "android",
+      "technology": "Swift/SwiftUI",
+      "package": false,
+      "module": "",
+      "open": [
+       "README.md",
+       "ContentView.swift",
+       "MyApp.swift"
+      ]
+     }
+    ],
+    "minHostApi": 11
+   }
+  },
+  {
    "file": "io.github.aideplus.lua-4.aplug",
    "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.lua-4/io.github.aideplus.lua-4.aplug",
    "size": 26677950,
@@ -1378,6 +1486,453 @@
      "de": "Experimentelle Arkjiagu-Shell für APKs ab minSdk 26. Nicht gleichzeitig mit DexVMP oder DPT Shell aktivierbar. APK-Start vor der Verwendung prüfen.",
      "pt": "Encapsulamento experimental Arkjiagu para APKs com minSdk 26 ou superior. Incompatível com DexVMP e DPT Shell. Teste o arranque do APK antes da utilização."
     }
+   }
+  },
+  {
+   "file": "io.github.aideplus.pdf-1.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.pdf-1/io.github.aideplus.pdf-1.aplug",
+   "size": 13935,
+   "sha256": "40b5f84072e4d5c92a99d45cc66b610307b83f47ca3401a2b267adcde3b8421e",
+   "published": "2026-12-17T03:03:49Z",
+   "license": "AGPL-3.0",
+   "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CiAgPHBhdGggZmlsbD0iI2M2MjgyOCIgZD0iTTEwIDRoMThsMTAgMTB2MjhhMiAyIDAgMCAxLTIgMkgxMGEyIDIgMCAwIDEtMi0yVjZhMiAyIDAgMCAxIDItMnptMTcgMnYxMGg5Ii8+CiAgPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTEzIDI1aDRjMyAwIDUgMS43IDUgNC41UzIwIDM0IDE3IDM0aC0xdjVoLTN6bTMgNmgxYzEuNCAwIDItLjUgMi0xLjVzLS42LTEuNS0yLTEuNWgtMXptOC02aDRjNCAwIDYgMi41IDYgN3MtMiA3LTYgN2gtNHptMyAxMWgxYzIgMCAzLTEuMyAzLTRzLTEtNC0zLTRoLTF6Ii8+Cjwvc3ZnPgo=",
+   "manifest": {
+    "id": "io.github.aideplus.pdf",
+    "name": "PDF preview",
+    "version": "1.0",
+    "versionCode": 1,
+    "icon": "icon.svg",
+    "author": "AIDE+",
+    "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus",
+    "description": "Read-only PDF page preview using Android PdfRenderer. Pages render as you scroll and use a bounded bitmap cache.",
+    "descriptions": {
+     "zh-CN": "使用 Android PdfRenderer 只读查看 PDF 页面；滚动到页面时按需渲染，并限制位图缓存占用。",
+     "de": "Schreibgeschützte PDF-Vorschau mit Android PdfRenderer. Seiten werden beim Scrollen gerendert und zwischengespeichert.",
+     "pt": "Pré-visualização PDF somente leitura com Android PdfRenderer. As páginas são renderizadas ao rolar e mantidas em cache limitado."
+    },
+    "entry": "io.github.aideplus.pdf.PdfPlugin",
+    "minHostApi": 27
+   }
+  },
+  {
+   "file": "io.github.aideplus.sqlite-1.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.sqlite-1/io.github.aideplus.sqlite-1.aplug",
+   "size": 15114,
+   "sha256": "a88e979e6ca7046ddca2169564ca5bdebcfa8be3f41de1841ab4f29120df7677",
+   "published": "2026-12-17T03:03:56Z",
+   "license": "AGPL-3.0",
+   "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CiAgPGVsbGlwc2UgY3g9IjI0IiBjeT0iMTAiIHJ4PSIxNiIgcnk9IjYiIGZpbGw9IiMxNTY1YzAiLz4KICA8cGF0aCBmaWxsPSIjMTU2NWMwIiBkPSJNOCAxMHYyOGMwIDMuMyA3LjIgNiAxNiA2czE2LTIuNyAxNi02VjEwYzAgMy4zLTcuMiA2LTE2IDZTOCAxMy4zIDggMTB6bTAgOWMwIDMuMyA3LjIgNiAxNiA2czE2LTIuNyAxNi02djZjMCAzLjMtNy4yIDYtMTYgNlM4IDI4LjMgOCAyNXoiLz4KICA8cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTYgMjNoMTZ2MkgxNnptMCA2aDE2djJIMTZ6bTAgNmgxNnYySDE2eiIvPgo8L3N2Zz4K",
+   "manifest": {
+    "id": "io.github.aideplus.sqlite",
+    "name": "SQLite preview",
+    "version": "1.0",
+    "versionCode": 1,
+    "icon": "icon.svg",
+    "author": "AIDE+",
+    "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus",
+    "description": "Inspect SQLite tables, views, schemas, row counts, and up to 200 rows per table without writing to the database.",
+    "descriptions": {
+     "zh-CN": "只读查看 SQLite 的表、视图、建表语句和行数；每张表最多显示前 200 行，不写入数据库。",
+     "de": "SQLite-Tabellen, Ansichten, Schemata und Zeilenanzahlen schreibgeschützt prüfen; pro Tabelle werden höchstens 200 Zeilen angezeigt.",
+     "pt": "Consulte tabelas, visualizações, esquemas e contagens SQLite em modo somente leitura; no máximo 200 linhas por tabela."
+    },
+    "entry": "io.github.aideplus.sqlite.SqlitePlugin",
+    "minHostApi": 27
+   }
+  },
+  {
+   "file": "io.github.aideplus.media-1.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.media-1/io.github.aideplus.media-1.aplug",
+   "size": 11607,
+   "sha256": "fe69c8d3fff0c84d0a36ae60bd28d2b5d4330cb7d137ad8073c22662d0b28e79",
+   "published": "2026-12-17T03:04:02Z",
+   "license": "AGPL-3.0",
+   "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CiAgPHJlY3QgeD0iNSIgeT0iOCIgd2lkdGg9IjM4IiBoZWlnaHQ9IjMyIiByeD0iNSIgZmlsbD0iIzdiMWZhMiIvPgogIDxwYXRoIGQ9Ik0yMCAxNnYxNmwxMy04eiIgZmlsbD0iI2ZmZiIvPgogIDxwYXRoIGQ9Ik05IDEyaDN2NUg5em0wIDloM3Y1SDl6bTAgOWgzdjVIOXptMjctMThoM3Y1aC0zem0wIDloM3Y1aC0zem0wIDloM3Y1aC0zeiIgZmlsbD0iI2UxYmVlNyIvPgo8L3N2Zz4K",
+   "manifest": {
+    "id": "io.github.aideplus.media",
+    "name": "Audio and video preview",
+    "version": "1.0",
+    "versionCode": 1,
+    "icon": "icon.svg",
+    "author": "AIDE+",
+    "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus",
+    "description": "Play supported audio and video files in the file preview using Android's MediaPlayer stack. Playback is user-controlled.",
+    "descriptions": {
+     "zh-CN": "使用 Android 播放器预览受支持的音视频文件；不会自动播放，播放状态随预览页面暂停与释放。",
+     "de": "Unterstützte Audio- und Videodateien mit Android wiedergeben. Die Wiedergabe startet nicht automatisch und wird beim Verlassen angehalten.",
+     "pt": "Reproduza arquivos de áudio e vídeo compatíveis com o Android. A reprodução não inicia automaticamente e é pausada ao sair da pré-visualização."
+    },
+    "entry": "io.github.aideplus.media.MediaPlugin",
+    "minHostApi": 27
+   }
+  },
+  {
+   "file": "io.github.aideplus.binaryplist-1.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.binaryplist-1/io.github.aideplus.binaryplist-1.aplug",
+   "size": 17891,
+   "sha256": "d9069e2da7aaa9d16f73cb6f1735bff9842b2daaa97395c14a06ab088ea1efd0",
+   "published": "2026-12-17T03:04:09Z",
+   "license": "AGPL-3.0",
+   "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CiAgPHBhdGggZmlsbD0iIzQ1NWE2NCIgZD0iTTcgNWgyNWw5IDl2MjlIN3oiLz4KICA8cGF0aCBmaWxsPSIjY2ZkOGRjIiBkPSJNMzIgNXYxMGg5Ii8+CiAgPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTE1IDE5aDE4djNIMTV6bTAgN2g4djNoLTh6bTAgN2g4djNoLTh6Ii8+CiAgPGNpcmNsZSBjeD0iMzAiIGN5PSIyOCIgcj0iNCIgZmlsbD0iI2ZmY2EyOCIvPjxjaXJjbGUgY3g9IjMwIiBjeT0iMzUiIHI9IjQiIGZpbGw9IiMyOWI2ZjYiLz4KPC9zdmc+Cg==",
+   "manifest": {
+    "id": "io.github.aideplus.binaryplist",
+    "name": "Binary plist preview",
+    "version": "1.0",
+    "versionCode": 1,
+    "icon": "icon.svg",
+    "author": "AIDE+",
+    "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus",
+    "description": "Inspect Apple binary property lists as a searchable, expandable, read-only tree. XML plist files remain text documents.",
+    "descriptions": {
+     "zh-CN": "以可搜索、可展开的只读树查看 Apple 二进制 plist；XML plist 仍作为文本文件打开。",
+     "de": "Apple-Binär-Property-Lists als durchsuchbaren, aufklappbaren Baum schreibgeschützt ansehen. XML-plist-Dateien bleiben Textdokumente.",
+     "pt": "Consulte listas de propriedades binárias da Apple em uma árvore pesquisável e expansível, somente leitura. Plists XML continuam como texto."
+    },
+    "entry": "io.github.aideplus.bplist.BinaryPlistPlugin",
+    "minHostApi": 27
+   }
+  },
+  {
+   "file": "io.github.aideplus.vineflower-1.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.vineflower-1/io.github.aideplus.vineflower-1.aplug",
+   "size": 621329,
+   "sha256": "9a304615022e217a54951c449b0a5db0c81eb00f74ee001ed5b74e62495f6f59",
+   "published": "2026-12-17T03:04:24Z",
+   "license": "AGPL-3.0; Vineflower: Apache-2.0; ASM: BSD-3-Clause",
+   "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CiAgPHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iOSIgZmlsbD0iIzM4OGUzYyIvPgogIDxwYXRoIGQ9Im0xOSAxNS05IDkgOSA5bTEwLTE4IDkgOS05IDltLTItMjItNiAyNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K",
+   "manifest": {
+    "id": "io.github.aideplus.vineflower",
+    "name": "Vineflower",
+    "version": "1.0",
+    "versionCode": 1,
+    "icon": "icon.svg",
+    "author": "AIDE+",
+    "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus",
+    "description": "Optional Vineflower 1.12.0 Java decompiler. Select the engine in settings after installation.",
+    "descriptions": {
+     "zh-CN": "可选的 Vineflower 1.12.0 Java 反编译引擎；安装后可在设置中选择。",
+     "de": "Optionaler Java-Dekompilierer Vineflower 1.12.0. Nach der Installation in den Einstellungen auswählen.",
+     "pt": "Descompilador Java opcional Vineflower 1.12.0. Selecione nas configurações após instalar."
+    },
+    "entry": "io.github.aideplus.vineflower.VineflowerPlugin",
+    "minHostApi": 27
+   }
+  },
+  {
+   "file": "io.github.aideplus.libgdx-7.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.libgdx-7/io.github.aideplus.libgdx-7.aplug",
+   "size": 700437,
+   "sha256": "583c8969d4bce5d35fee646001ebcc5b3c598be5f3fba7b5943af73ca47f4d9a",
+   "published": "2026-12-17T03:04:34Z",
+   "license": "AGPL-3.0; ASM: BSD-3-Clause; libGDX templates: Apache-2.0",
+   "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iI0I5MkMzQyIvPgogIDxwYXRoIGZpbGw9IiNGRkYiIGQ9Ik0yMSAxN2gyMmM2IDAgOSA1IDEwIDExbDMgMTRjMSA3LTUgMTAtMTAgNmwtNy03SDI1bC03IDdjLTUgNC0xMSAxLTEwLTZsMy0xNGMxLTYgNC0xMSAxMC0xMVoiLz4KICA8cGF0aCBmaWxsPSIjQjkyQzNDIiBkPSJNMTggMjRoNXY1aDV2NWgtNXY1aC01di01aC01di01aDV6bTE5IDAgMTIgNy0xMiA3WiIvPgo8L3N2Zz4K",
+   "manifest": {
+    "id": "io.github.aideplus.libgdx",
+    "name": "libGDX Preview",
+    "names": {
+     "zh-CN": "libGDX 预览",
+     "de": "libGDX-Vorschau",
+     "pt": "Pré-visualização libGDX"
+    },
+    "version": "0.2.2",
+    "versionCode": 7,
+    "icon": "icon.svg",
+    "author": "ZeroAicy",
+    "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus",
+    "description": "Create libGDX games or generator projects, and preview the Android game (arm64-v8a) in the aide+ module.",
+    "descriptions": {
+     "zh-CN": "新建 libGDX 游戏或生成器工程，支持在 aide+ 模块预览 Android 游戏（arm64-v8a）。",
+     "de": "libGDX-Spiele oder Generatorprojekte anlegen und das Android-Spiel (arm64-v8a) im Modul aide+ als Vorschau ausführen.",
+     "pt": "Crie jogos libGDX ou projetos do gerador e pré-visualize o jogo Android (arm64-v8a) no módulo aide+."
+    },
+    "templates": [
+     {
+      "name": "libGDX Game",
+      "zip": "templates/libgdx-game.zip",
+      "description": "Creates a Java game with core, android and aide+ modules and a sample image; the game class is MyGdxGame. Download the dependencies in the android module first, then switch to aide+ to preview.",
+      "category": "game",
+      "technology": "Java/Android/libGDX 1.14.2",
+      "package": true,
+      "module": "android",
+      "open": [
+       "MyGdxGame.java"
+      ]
+     },
+     {
+      "name": "libGDX Project Generator",
+      "zip": "templates/libgdx-setup.zip",
+      "description": "Creates the generator tool first. Turn on the same-process mode of the Java console, run MakeLibgdxProject, then choose the game class, platforms such as desktop, and extensions. The tool can be reused.",
+      "category": "console",
+      "technology": "Java/AIDE+",
+      "package": false,
+      "module": "",
+      "open": [
+       "src/com/badlogic/gdx/MakeLibgdxProject.java"
+      ]
+     }
+    ],
+    "entry": "io.github.zeroaicy.gdx.GdxPlugin",
+    "minHostApi": 24
+   }
+  },
+  {
+   "file": "io.github.aideplus.ssh-16.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.ssh-16/io.github.aideplus.ssh-16.aplug",
+   "size": 317947,
+   "sha256": "240aab998e6f41260be8e9ecaa16a55657678cb0cc2827142c4a5dcf837a09e0",
+   "published": "2026-12-17T03:04:46Z",
+   "license": "AGPL-3.0; JSch, JZlib: BSD-3-Clause; jBCrypt: ISC",
+   "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij48cmVjdCB4PSI0IiB5PSI4IiB3aWR0aD0iNTYiIGhlaWdodD0iNDgiIHJ4PSI4IiBmaWxsPSIjMjYzMjM4Ii8+PHBhdGggZD0ibTE2IDI0IDEwIDgtMTAgOG0xOCAwaDE0IiBmaWxsPSJub25lIiBzdHJva2U9IiM4MGNiYzQiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+Cg==",
+   "manifest": {
+    "id": "io.github.aideplus.ssh",
+    "name": "SSH Shell Provider",
+    "names": {
+     "zh-CN": "SSH Shell 提供者",
+     "de": "SSH-Shell-Anbieter",
+     "pt": "Fornecedor de shell SSH"
+    },
+    "version": "0.1.15",
+    "versionCode": 16,
+    "author": "ZeroAicy",
+    "description": "Use the commands and terminals of an external environment over SSH; after setup, start the server with aide-ssh.",
+    "descriptions": {
+     "zh-CN": "通过 SSH 使用外部环境的命令和终端；初始化后用 aide-ssh 启动。",
+     "de": "Befehle und Terminals einer externen Umgebung über SSH nutzen; nach der Einrichtung den Server mit aide-ssh starten.",
+     "pt": "Use os comandos e terminais de um ambiente externo por SSH; depois da configuração, inicie o servidor com aide-ssh."
+    },
+    "entry": "io.github.zeroaicy.aideplus.ssh.SshPlugin",
+    "minHostApi": 17,
+    "icon": "icon.svg",
+    "settingsPage": {
+     "title": {
+      "en": "SSH Shell",
+      "zh-CN": "SSH Shell",
+      "de": "SSH-Shell",
+      "pt": "Shell SSH"
+     },
+     "icon": "terminal",
+     "group": "build",
+     "summary": {
+      "en": "Connect to an external shell environment.",
+      "zh-CN": "通过 SSH 使用外部环境。",
+      "de": "Mit einer externen Shell-Umgebung verbinden.",
+      "pt": "Ligar a um ambiente de shell externo."
+     }
+    },
+    "settings": [
+     {
+      "key": "port",
+      "type": "number",
+      "default": 18222,
+      "min": 1024,
+      "max": 65535,
+      "title": {
+       "en": "Port",
+       "zh-CN": "端口",
+       "de": "Port",
+       "pt": "Porta"
+      },
+      "summary": {
+       "en": "If occupied, change it; initialize and pair again.",
+       "zh-CN": "占用时更换；更改后重新初始化并配对。",
+       "de": "Bei Belegung ändern; danach neu einrichten und koppeln.",
+       "pt": "Se estiver ocupada, altere-a; depois configure e emparelhe de novo."
+      }
+     },
+     {
+      "key": "environment",
+      "type": "enum",
+      "default": "server",
+      "title": {
+       "en": "Environment",
+       "zh-CN": "运行环境",
+       "de": "Umgebung",
+       "pt": "Ambiente"
+      },
+      "summary": {
+       "en": "Use Server when SSH already runs in the target environment; otherwise choose an entry command.",
+       "zh-CN": "SSH 已在目标环境启动时选“服务端”；需再进入容器时选其他入口。",
+       "de": "„Server“ wählen, wenn SSH bereits in der Zielumgebung läuft; sonst einen Einstiegsbefehl wählen.",
+       "pt": "Escolha Servidor quando o SSH já corre no ambiente de destino; caso contrário, escolha um comando de entrada."
+      },
+      "options": [
+       {
+        "value": "server",
+        "title": {
+         "en": "Server",
+         "zh-CN": "服务端",
+         "de": "Server",
+         "pt": "Servidor"
+        }
+       },
+       {
+        "value": "pd",
+        "title": {
+         "en": "proot-distro",
+         "zh-CN": "proot-distro",
+         "de": "proot-distro",
+         "pt": "proot-distro"
+        }
+       },
+       {
+        "value": "custom",
+        "title": {
+         "en": "Custom",
+         "zh-CN": "自定义",
+         "de": "Eigene",
+         "pt": "Personalizado"
+        }
+       }
+      ]
+     },
+     {
+      "key": "defaultShell",
+      "type": "string",
+      "default": "",
+      "title": {
+       "en": "Default shell",
+       "zh-CN": "默认 Shell",
+       "de": "Standard-Shell",
+       "pt": "Shell predefinida"
+      },
+      "summary": {
+       "en": "Executable name or absolute path, without arguments. Blank follows a shell entry, otherwise Bash then sh. Used only when the host omits the shell; applies to new terminals.",
+       "zh-CN": "可执行名或绝对路径，不带参数；留空跟随单个 Shell 入口，否则优先 Bash、再用 sh。仅宿主未指定时使用，新终端生效。",
+       "de": "Programmname oder absoluter Pfad ohne Argumente. Leer folgt einem Shell-Einstieg, sonst Bash, dann sh. Nur wenn der Host keine Shell angibt; gilt für neue Terminals.",
+       "pt": "Nome do executável ou caminho absoluto, sem argumentos. Vazio segue uma entrada de shell; caso contrário, Bash e depois sh. Só quando o anfitrião não indica a shell; aplica-se a novos terminais."
+      }
+     },
+     {
+      "key": "distribution",
+      "type": "string",
+      "default": "",
+      "title": {
+       "en": "Distribution",
+       "zh-CN": "发行版",
+       "de": "Distribution",
+       "pt": "Distribuição"
+      },
+      "summary": {
+       "en": "For proot-distro; fetch installed names with Distribution list first.",
+       "zh-CN": "仅 proot-distro 使用；先点“发行版列表”获取已安装名称。",
+       "de": "Für proot-distro; installierte Namen zuerst mit „Distributionsliste“ abrufen.",
+       "pt": "Para proot-distro; obtenha primeiro os nomes instalados com Lista de distribuições."
+      }
+     },
+     {
+      "key": "customCommand",
+      "type": "string",
+      "default": "bash",
+      "title": {
+       "en": "Entry command",
+       "zh-CN": "启动命令",
+       "de": "Einstiegsbefehl",
+       "pt": "Comando de entrada"
+      },
+      "summary": {
+       "en": "For Custom; defaults to Bash. Use a shell or an entry that accepts an appended command.",
+       "zh-CN": "仅自定义使用，默认 Bash；填写 Shell 或支持追加命令的环境入口。",
+       "de": "Für „Eigene“; Standard ist Bash. Eine Shell oder einen Einstieg angeben, der einen angehängten Befehl annimmt.",
+       "pt": "Para Personalizado; por omissão Bash. Indique uma shell ou uma entrada que aceite um comando acrescentado."
+      }
+     },
+     {
+      "key": "customFamily",
+      "type": "enum",
+      "default": "auto",
+      "title": {
+       "en": "Tool type",
+       "zh-CN": "工具类型",
+       "de": "Werkzeugtyp",
+       "pt": "Tipo de ferramentas"
+      },
+      "summary": {
+       "en": "For Custom; detect inside the entry during pairing, or choose manually.",
+       "zh-CN": "仅自定义使用；自动检测入口内的环境，也可手动指定。",
+       "de": "Für „Eigene“; beim Koppeln im Einstieg erkennen oder manuell wählen.",
+       "pt": "Para Personalizado; detetar dentro da entrada ao emparelhar, ou escolher manualmente."
+      },
+      "options": [
+       {
+        "value": "auto",
+        "title": {
+         "en": "Auto",
+         "zh-CN": "自动",
+         "de": "Automatisch",
+         "pt": "Automático"
+        }
+       },
+       {
+        "value": "system",
+        "title": {
+         "en": "Generic / system",
+         "zh-CN": "通用 / system",
+         "de": "Allgemein / system",
+         "pt": "Genérico / system"
+        }
+       },
+       {
+        "value": "linux",
+        "title": "Linux"
+       },
+       {
+        "value": "termux",
+        "title": "Termux"
+       }
+      ]
+     },
+     {
+      "key": "localRoot",
+      "type": "string",
+      "default": "",
+      "title": {
+       "en": "Local path prefix",
+       "zh-CN": "本地路径前缀",
+       "de": "Lokales Pfadpräfix",
+       "pt": "Prefixo do caminho local"
+      },
+      "summary": {
+       "en": "Set both prefixes only when paths differ; normally leave empty.",
+       "zh-CN": "两端路径不同时成对填写，如 /storage/emulated/0/Projects；通常留空。",
+       "de": "Beide Präfixe nur setzen, wenn die Pfade abweichen; normalerweise leer lassen.",
+       "pt": "Defina os dois prefixos só quando os caminhos diferem; normalmente deixe vazio."
+      }
+     },
+     {
+      "key": "remoteRoot",
+      "type": "string",
+      "default": "",
+      "title": {
+       "en": "Remote path prefix",
+       "zh-CN": "远端路径前缀",
+       "de": "Entferntes Pfadpräfix",
+       "pt": "Prefixo do caminho remoto"
+      },
+      "summary": {
+       "en": "The same project in the target environment. Maps working directories; no file sync. LSP still needs identical paths.",
+       "zh-CN": "对应同一工程，如 /sdcard/Projects；转换工作目录，不同步文件。LSP 仍需相同路径。",
+       "de": "Dasselbe Projekt in der Zielumgebung. Bildet Arbeitsverzeichnisse ab, ohne Dateien abzugleichen. LSP braucht weiterhin gleiche Pfade.",
+       "pt": "O mesmo projeto no ambiente de destino. Converte diretórios de trabalho, sem sincronizar ficheiros. O LSP continua a precisar de caminhos iguais."
+      }
+     },
+     {
+      "key": "diagnostics",
+      "type": "boolean",
+      "default": false,
+      "title": {
+       "en": "Detailed logs",
+       "zh-CN": "详细日志",
+       "de": "Ausführliche Protokolle",
+       "pt": "Registos detalhados"
+      },
+      "summary": {
+       "en": "Enable with AIDE+ detailed logging for diagnostics; reinitialize for server verbosity. No terminal content is logged.",
+       "zh-CN": "排障时开启，并启用 AIDE+ 详细日志；服务端需重新初始化。不记录终端正文。",
+       "de": "Zur Fehlersuche zusammen mit den ausführlichen AIDE+-Protokollen aktivieren; für den Server neu einrichten. Terminalinhalte werden nicht protokolliert.",
+       "pt": "Ative para diagnóstico juntamente com os registos detalhados do AIDE+; para o servidor, configure de novo. O conteúdo do terminal não é registado."
+      }
+     }
+    ]
    }
   }
  ]
