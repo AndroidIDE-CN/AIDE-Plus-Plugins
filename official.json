@@ -290,18 +290,19 @@
    }
   },
   {
-   "file": "io.github.aideplus.p4a-2.aplug",
-   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.p4a-2/io.github.aideplus.p4a-2.aplug",
-   "size": 8198,
-   "sha256": "7af6b6529203abb1784580fbdd5e5309075fda5d4fd1a2861c650fafd507f11b",
-   "published": "2026-12-14T22:43:05Z",
+   "file": "io.github.aideplus.p4a-3.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.p4a-3/io.github.aideplus.p4a-3.aplug",
+   "size": 8555,
+   "sha256": "b62df66ce5f058b176a7390de089f64c64cf467ce55f58993af4e51eb46d547b",
+   "published": "2026-12-27T22:48:52Z",
    "license": "AGPL-3.0; python-for-android: MIT; Kivy: MIT",
+   "notes": "在 Debian/Ubuntu 环境一键安装时尝试为 Pyright 安装 Kivy。已有项目请让 Python 语言服务器和项目使用同一环境，在「构建」面板选择「为 Pyright 安装 Kivy（APT）」后重新打开项目。",
    "icon": "data:image/svg+xml;base64,PCEtLSBNYXRlcmlhbCBTeW1ib2xzOiBhbmRyb2lkIChHb29nbGUsIEFwYWNoZS0yLjAp77yM55SxIHRvb2xzL2ljb25zL2JyYW5kX2ljb24ucHkg55Sf5oiQIC0tPgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDQ4IDQ4Ij48Y2xpcFBhdGggaWQ9InQiPjxwYXRoIGQ9Ik0xMCAwSDM4QTEwIDEwIDAgMCAxIDQ4IDEwVjM4QTEwIDEwIDAgMCAxIDM4IDQ4SDEwQTEwIDEwIDAgMCAxIDAgMzhWMTBBMTAgMTAgMCAwIDEgMTAgMFoiLz48L2NsaXBQYXRoPjxnIGNsaXAtcGF0aD0idXJsKCN0KSI+PHBhdGggZmlsbD0iIzM1NkE4QSIgZD0iTTAgMEg0OFY0OEgwWiIvPjxwYXRoIGZpbGw9IiNGRkZGRkYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDguMTYgMzkuODQpIHNjYWxlKDAuMDMzKSIgZD0iTTQwIC0yNDBxMTAgLTEwNSA2NCAtMTkxdDEzOSAtMTQwbC03NyAtMTI5cS05IC0xNCAtNC41IC0zMHQxOC41IC0yNHExNCAtOSAzMCAtNXQyNCAxOGw4MCAxMzNxMzggLTE2IDc5LjUgLTI0dDg2LjUgLThxNDUgMCA4Ni41IDh0NzkuNSAyNGw4MCAtMTMzcTggLTE0IDI0IC0xOHQzMCA1cTE0IDggMTggMjR0LTQgMzBsLTc3IDEyOXE4NSA1NCAxMzkgMTQwdDY0IDE5MUg0MFptNjgwLjUgLTE1MS41UTcyMiAtNDA5IDcxMSAtNDI2dC0yNyAtMjJxLTE2IC01IC0yOSA0dC0xNSAyNnEtMiAxNyA5IDM0dDI3LjUgMjIuNVE2OTMgLTM1NiA3MDYgLTM2NXQxNC41IC0yNi41Wk0yODQgLTM2MnExNiAtNSAyNyAtMjJ0OS41IC0zNC41UTMxOSAtNDM2IDMwNiAtNDQ1dC0yOS41IC0zLjVRMjYwIC00NDMgMjQ5IC00MjZ0LTkgMzRxMiAxNyAxNSAyNnQyOSA0WiIvPjwvZz48L3N2Zz4K",
    "manifest": {
     "id": "io.github.aideplus.p4a",
     "name": "Python for Android",
-    "version": "1.1",
-    "versionCode": 2,
+    "version": "1.2",
+    "versionCode": 3,
     "icon": "icon.svg",
     "author": "AIDE+",
     "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus",
@@ -344,6 +345,16 @@
          "pt": "Executar testes de Python"
         },
         "run": "python3 -m unittest"
+       },
+       {
+        "id": "install-kivy",
+        "title": "Install Kivy for Pyright (APT)",
+        "titles": {
+         "zh-CN": "为 Pyright 安装 Kivy（APT）",
+         "de": "Kivy für Pyright installieren (APT)",
+         "pt": "Instalar Kivy para o Pyright (APT)"
+        },
+        "run": "apt-get update && apt-get install -y --no-install-recommends python3-kivy"
        }
       ],
       "runtimes": [
@@ -355,6 +366,7 @@
          "apt": [
           "apt-get update",
           "apt-get install -y ant autoconf automake autopoint ccache cmake g++ gcc git lbzip2 libffi-dev libltdl-dev libtool libssl-dev make openjdk-17-jdk patch pkg-config python3 python3-dev python3-pip python3-venv unzip zip wget",
+          "apt-get install -y --no-install-recommends python3-kivy || echo 'Kivy for Pyright was not installed. Check your APT sources and retry from the Build panel.' >&2",
           "mkdir -p \"$HOME/.cache/aide-p4a\" \"$HOME/.local/bin\" && python3 -m venv \"$HOME/.cache/aide-p4a/venv\" && \"$HOME/.cache/aide-p4a/venv/bin/python\" -m pip install --upgrade python-for-android && ln -sf \"$HOME/.cache/aide-p4a/venv/bin/p4a\" \"$HOME/.local/bin/p4a\""
          ]
         }
