@@ -1766,18 +1766,19 @@
    }
   },
   {
-   "file": "io.github.aideplus.lua-4.aplug",
-   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.lua-4/io.github.aideplus.lua-4.aplug",
-   "size": 26677950,
-   "sha256": "8a9b616bda33c41f82645ce94c0421626c8bc2222964951310b6b65aff2093e5",
-   "published": "2026-12-12T15:43:59Z",
+   "file": "io.github.aideplus.lua-5.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.lua-5/io.github.aideplus.lua-5.aplug",
+   "size": 26667021,
+   "sha256": "5013ed2b96bc6c71f42bc3b881ced09a2e321b82f39a420354ce47f619e13ba8",
+   "published": "2026-12-29T00:53:59Z",
    "license": "AGPL-3.0; Lua, LuaLS, AndroLua: MIT; GNU binutils: GPL-3.0",
+   "notes": "AndLua App projects: after one normal build, “Run scripts without building” (long-press Run) sends the changed scripts to the installed debug app and restarts it. In newer AIDE+ versions, Run itself then does this when only scripts changed. AndLua scripts: classes that are used but not imported are reported, and “Add missing imports” (More › Plugins) adds them. New AndLua App projects target Android 14 with an adapted runtime and no longer include the Baidu statistics SDK; “Turn Baidu statistics on or off” (long-press Run) adds it. Existing projects are not changed.",
    "icon": "data:image/svg+xml;base64,PCEtLSBTaW1wbGUgSWNvbnM6IGx1YSAoQ0MwLTEuMCnvvIznlLEgdG9vbHMvaWNvbnMvYnJhbmRfaWNvbi5weSDnlJ/miJAgLS0+CjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNDggNDgiPjxjbGlwUGF0aCBpZD0idCI+PHBhdGggZD0iTTEwIDBIMzhBMTAgMTAgMCAwIDEgNDggMTBWMzhBMTAgMTAgMCAwIDEgMzggNDhIMTBBMTAgMTAgMCAwIDEgMCAzOFYxMEExMCAxMCAwIDAgMSAxMCAwWiIvPjwvY2xpcFBhdGg+PGcgY2xpcC1wYXRoPSJ1cmwoI3QpIj48cGF0aCBmaWxsPSIjMkMyRDcyIiBkPSJNMCAwSDQ4VjQ4SDBaIi8+PHBhdGggZmlsbD0iI0ZGRkZGRiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNy4yIDcuMikgc2NhbGUoMS40KSIgZD0iTS4zOCAxMC4zNzdsLS4yNzIgLS4wMzdjLS4wNDggLjM0NCAtLjA4MiAuNjk1IC0uMTAxIDEuMDQxbC4yNzUgLjAxNmMuMDE4IC0uMzQgLjA1MSAtLjY4MiAuMDk4IC0xLjAyek00LjEzNiAzLjI4OWwtLjE4NCAtLjIwNWMtLjI1OCAuMjMyIC0uNTA5IC40OCAtLjc0NiAuNzM0bC4yMDIgLjE4OGMuMjMxIC0uMjQ4IC40NzYgLS40OSAuNzI4IC0uNzE3ek01Ljc2OSAyLjA1OWwtLjE0NiAtLjIzNWMtLjI5NiAuMTg2IC0uNTg2IC4zODUgLS44NjMgLjU5NGwuMTY2IC4yMTljLjI3IC0uMjAzIC41NTQgLS4zOTkgLjg0MyAtLjU3OHpNMS44MjQgMTguMzY5Yy4xODUgLjI5NyAuMzg0IC41ODYgLjU5MyAuODYzbC4yMiAtLjE2NGMtLjIwNSAtLjI3MSAtLjM5OSAtLjU1NSAtLjU4IC0uODQ0bC0uMjMzIC4xNDV6TTEuMTI3IDE2LjQwMmwtLjI1NSAuMTA0Yy4xMjkgLjMxOCAuMjc0IC42MzUgLjQzMSAuOTQzbC4wMDUgLjAxbC4yNDUgLS4xMjVsLS4wMDUgLS4wMWMtLjE1MyAtLjMwMSAtLjI5NSAtLjYxMSAtLjQyMSAtLjkyMnpNLjI5OCA5LjMwOWwuMjY5IC4wNjNjLjA3NiAtLjMzMiAuMTY4IC0uNjY0IC4yNzIgLS45ODZsLS4yNjEgLS4wODdjLS4xMDggLjMzMiAtLjIwMiAuNjcyIC0uMjggMS4wMXpNLjI3NCAxMi40MmwtLjI3NSAuMDFjLjAxMiAuMzQ4IC4wNCAuNjk5IC4wODMgMS4wNDNsLjI3MyAtLjAzM2MtLjA0MiAtLjMzNiAtLjA2OSAtLjY4IC0uMDgxIC0xLjAyek0uMjU2IDE0LjUwNmMuMDczIC4zNCAuMTYyIC42ODIgLjI2NCAxLjAxNGwuMjYzIC0uMDhjLS4xIC0uMzI2IC0uMTg3IC0uNjU4IC0uMjU4IC0uOTlsLS4yNjkgLjA1NnpNMTEuNTczIC4yNzVMMTEuNTYzIDBjLS4zNDggLjAxMiAtLjY5OSAuMDM5IC0xLjA0NCAuMDgybC4wMzQgLjI3M2MuMzM4IC0uMDQxIC42OCAtLjA2OCAxLjAyIC0uMDh6TTIzLjIyMSA4LjU2NmMuMSAuMzI2IC4xODYgLjY2IC4yNTYgLjk5MmwuMjcgLS4wNTljLS4wNzIgLS4zNCAtLjE2IC0uNjgyIC0uMjYyIC0xLjAxNGwtLjI2NCAuMDgxek0xNy42MjEgMS4zODljLS4zMDkgLS4xNjQgLS42MjcgLS4zMTQgLS45NDcgLS40NDlsLS4xMDcgLjI1MmMuMzE0IC4xMzMgLjYyNSAuMjgxIC45MjYgLjQzOWwuMTI4IC0uMjQyek0xNS42OTMgLjU3MmMtLjMzMiAtLjEwNSAtLjY3IC0uMTk5IC0xLjAxIC0uMjc3bC0uMDYzIC4yNjhjLjMzMiAuMDc2IC42NjQgLjE2OCAuOTg4IC4yNzNsLjA4NSAtLjI2NHpNNi42NzQgMS41NDVjLjI5OCAtLjE1IC42MDYgLS4yOTEgLjkxNiAtLjQxOEw3LjQ4NiAuODczYy0uMzE3IC4xMjcgLS42MzIgLjI3MiAtLjkzNyAuNDI4bC0uMDE1IC4wMDhsLjEyNSAuMjQ0bC4wMTUgLS4wMDh6TTIzLjcyNyAxMS41ODhsLjI3NSAtLjAxYTExLjc5NyAxMS43OTcgMCAwIDAgLS4wODIgLTEuMDQ1bC0uMjczIC4wMzNjLjA0MSAuMzM4IC4wNjggLjY4MiAuMDggMS4wMjJ6TTEzLjY1NCAuMTA1Yy0uMzQ2IC0uMDQ3IC0uNjk2IC0uMDggLTEuMDQzIC0uMDk4bC0uMDE0IC4yNzNjLjMzOSAuMDE4IC42ODMgLjA1MSAxLjAxOSAuMDk4bC4wMzggLS4yNzN6TTkuNTQ0IC41MjdsLS4wNTggLS4yN2MtLjM0IC4wNzIgLS42ODEgLjE2IC0xLjAxNCAuMjY0bC4wODEgLjI2MmMuMzI1IC0uMDk5IC42NTkgLS4xODUgLjk5MSAtLjI1NnpNMS45MjEgNS40NjlsLjIzMSAuMTVjLjE4NSAtLjI4NSAuMzg0IC0uNTY2IC41OTIgLS44MzRsLS4yMTcgLS4xN2MtLjIxMyAuMjc2IC0uNDE3IC41NjMgLS42MDYgLjg1NHpNLjk0MyA3LjMxOGwuMjUzIC4xMDdjLjEzMiAtLjMxMyAuMjggLS42MjUgLjQzOSAtLjkyNGwtLjI0MyAtLjEyOGMtLjE2MyAuMzA3IC0uMzE0IC42MjUgLS40NDkgLjk0NXpNMTguMjIzIDIxLjk0M2wuMTQ1IC4yMzRjLjI5NSAtLjE4NiAuNTg2IC0uMzg1IC44NjMgLS41OTRsLS4xNjQgLS4yMTljLS4yNzIgLjIwNCAtLjU1NyAuNCAtLjg0NCAuNTc5ek0yMS4yNDggMTkuMjE5bC4yMTcgLjE3Yy4yMTUgLS4yNzMgLjQxOCAtLjU2MSAuNjA3IC0uODU0bC0uMjMgLS4xNDhjLS4xODYgLjI4NSAtLjM4NSAuNTY0IC0uNTk0IC44MzJ6TTE5Ljg1NSAyMC43MTVsLjE4NCAuMjAzYy4yNTggLS4yMyAuNTEgLS40NzkgLjc0NiAtLjczMmwtLjIwMSAtLjE4OGMtLjIzIC4yNDggLS40NzcgLjQ4OCAtLjcyOSAuNzE3ek0yMi4zNTkgMTcuNTA0bC4yNDQgLjEyOWMuMTYyIC0uMzA3IC4zMTQgLS42MjUgLjQ0OSAtLjk0NWwtLjI1NCAtLjEwN2ExMS4yNyAxMS4yNyAwIDAgMSAtLjQzOSAuOTIzek0yMy42MTcgMTMuNjI5bC4yNzMgLjAzOWMuMDQ5IC0uMzQ2IC4wODIgLS42OTUgLjEwMiAtMS4wNDNsLS4yNzUgLS4wMTRjLS4wMTggLjMzOCAtLjA1MSAuNjgyIC0uMSAxLjAxOHpNMjMuMTU2IDE1LjYyMWwuMjY0IC4wODZjLjEwNyAtLjMzMiAuMjAxIC0uNjcgLjI3OSAtMS4wMWwtLjI2OCAtLjA2M2MtLjA3NyAuMzMzIC0uMTY5IC42NjUgLS4yNzUgLjk4N3pNMjIuNDUzIDYuNjcyYy4xNTQgLjMwMyAuMjk3IC42MTcgLjQyNCAuOTMybC4yNTYgLS4xMDRjLS4xMzEgLS4zMjIgLS4yNzcgLS42NDMgLS40MzYgLS45NTNsLS4yNDQgLjEyNXpNOC4yOTYgMjMuNDE4Yy4zMzEgLjEwNyAuNjcgLjIwMSAxLjAwOSAuMjc5bC4wNjIgLS4yNjhjLS4zMzEgLS4wNzYgLS42NjMgLS4xNjggLS45ODYgLS4yNzNsLS4wODUgLjI2MnpNMTAuMzM1IDIzLjg4OWMuMzQ1IC4wNDkgLjY5NiAuMDgyIDEuMDQzIC4xMDJsLjAxNCAtLjI3NWMtLjMzOSAtLjAxOCAtLjY4MiAtLjA1MSAtMS4wMTkgLS4wOThsLS4wMzggLjI3MXpNMTcuMzI2IDIyLjQ0OWMtLjMwMyAuMTU0IC0uNjEzIC4yOTcgLS45MjYgLjQyNGwuMTA0IC4yNTZjLjMxOCAtLjEzMSAuNjM5IC0uMjc1IC45NDcgLS40MzRsLjAwNCAtLjAwMmwtLjEyMyAtLjI0NmwtLjAwNiAuMDAyek00LjYxMyAyMS40NjdjLjI3NCAuMjEzIC41NjIgLjQxOCAuODU0IC42MDVsLjE0OSAtLjIzYy0uMjg1IC0uMTg0IC0uNTY1IC0uMzg1IC0uODMzIC0uNTkybC0uMTcgLjIxN3pNMTIuNDE3IDIzLjcyNWwuMDA5IC4yNzVjLjM0OCAtLjAxNCAuNjk5IC0uMDQxIDEuMDQ1IC0uMDg0bC0uMDM1IC0uMjcxYy0uMzM2IC4wNDEgLS42OCAuMDY4IC0xLjAxOSAuMDh6TTYuMzcgMjIuNjA0Yy4zMDcgLjE2MiAuNjI1IC4zMTQgLjk0NiAuNDQ5bC4xMDcgLS4yNTRjLS4zMTMgLS4xMzMgLS42MjQgLS4yNzkgLS45MjQgLS40MzlsLS4xMjkgLjI0NHpNMy4wODMgMjAuMDQxYy4yMzMgLjI1OCAuNDggLjUxIC43MzQgLjc0NmwuMTg4IC0uMjAxYy0uMjQ5IC0uMjMgLS40OSAtLjQ3NyAtLjcxNyAtLjcyOWwtLjIwNSAuMTg0ek0xNC40NDUgMjMuNDc1bC4wNTkgLjI3Yy4zNCAtLjA3NCAuNjggLS4xNjIgMS4wMTQgLS4yNjZsLS4wODIgLS4yNjJjLS4zMjUgLjA5OSAtLjY1OSAuMTg1IC0uOTkxIC4yNTh6TTIxLjE4IC4xMjlBMi42ODkgMi42ODkgMCAxIDAgMjEuMTggNS41MDdBMi42ODkgMi42ODkgMCAxIDAgMjEuMTggLjEyOXpNMTUuMzI0IDE1LjQ0N2MwIC40NzEgLjMxNCAuNjYgLjg1MiAuNjZjLjY3IDAgMS4yOTcgLS4zOTYgMS4yOTcgLTEuMDE2di0uNjQ1Yy0uMjMgLjEwNyAtLjM3OSAuMTQxIC0xLjEwNyAuMjRjLS43MzUgLjEwOSAtMS4wNDIgLjMwNiAtMS4wNDIgLjc2MXpNMTIgMi44MThjLTUuMDcgMCAtOS4xOCA0LjEwOSAtOS4xOCA5LjE4YzAgNS4wNjggNC4xMSA5LjE4IDkuMTggOS4xOGM1LjA3IDAgOS4xOCAtNC4xMTEgOS4xOCAtOS4xOGMwIC01LjA3IC00LjExIC05LjE4IC05LjE4IC05LjE4em0tMi40ODcgMTMuNzdINS43NzF2LTYuMDIzaC43Njl2NS4zNDZoMi45NzR2LjY3N3ptNC4xMyAwaC0uNjE5di0uNjdjLS40MDUgLjU3IC0uODExIC43OTMgLTEuNDQ2IC43OTNjLS44NDMgMCAtMS4zOCAtLjQ2MyAtMS4zOCAtMS4xODJ2LTMuMjcxaC42ODZ2M2MwIC41MiAuMzQ3IC44NSAuODkzIC44NWMuNzE5IDAgMS4xODEgLS41NzggMS4xODEgLTEuNDYxdi0yLjM4OWguNjg2djQuMzN6bS0uNTMgLTguMzkzYzAgLTEuNDg0IDEuMjA1IC0yLjY4OSAyLjY4OSAtMi42ODlzMi42ODggMS4yMDUgMi42ODggMi42ODlzLTEuMjAzIDIuNjg4IC0yLjY4OCAyLjY4OHMtMi42ODkgLTEuMjAzIC0yLjY4OSAtMi42ODh6bTUuNTY3IDcuODU2di41MmMtLjIyMyAuMDU5IC0uMzMgLjA3NCAtLjQ3MSAuMDc0Yy0uMzQgMCAtLjYzNyAtLjIzOCAtLjcxMSAtLjU3Yy0uMzgxIC40MDYgLS45MTggLjYzNyAtMS40NzEgLjYzN2MtLjg3NyAwIC0xLjQyMiAtLjQ2MyAtMS40MjIgLTEuMjQ4YzAgLS41MjcgLjI1NiAtLjkxNiAuNzYgLTEuMTIzYy4yNjYgLS4xMDcgLjQxNCAtLjE0MSAxLjM4OSAtLjI2NGMuNTQ1IC0uMDY2IC43MTkgLS4xOTEgLjcxOSAtLjQ4di0uMTgyYzAgLS40MTIgLS4zNDggLS42NDUgLS45NjcgLS42NDVjLS42NDUgMCAtLjk1NyAuMjQgLTEuMDE2IC43N2gtLjY5M2MuMDQxIC0xIC42ODYgLTEuNDA0IDEuNzM0IC0xLjQwNGMxLjA2NiAwIDEuNjI3IC40MTIgMS42MjcgMS4xODJ2Mi40MTJjMCAuMjE1IC4xMzMgLjMzOCAuMzczIC4zMzhjLjA0MSAtLjAwMiAuMDc0IC0uMDAyIC4xNDkgLS4wMTd6Ii8+PC9nPjwvc3ZnPgo=",
    "manifest": {
     "id": "io.github.aideplus.lua",
     "name": "Lua",
-    "version": "1.3",
-    "versionCode": 4,
+    "version": "1.4",
+    "versionCode": 5,
     "icon": "icon.svg",
     "author": "AIDE+",
     "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus",
@@ -2078,18 +2079,19 @@
    }
   },
   {
-   "file": "io.github.aideplus.bundle-2.aplug",
-   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.bundle-2/io.github.aideplus.bundle-2.aplug",
-   "size": 48800929,
-   "sha256": "04debb6f2ba664fa51aa5d8836fc6179c1b00ab90d871ff0a6a05e09e553e1d8",
-   "published": "2026-12-03T16:52:09Z",
+   "file": "io.github.aideplus.bundle-3.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.bundle-3/io.github.aideplus.bundle-3.aplug",
+   "size": 48803728,
+   "sha256": "702195068446a48867cb8eaa789db007791da92374882378db2018b7219b6112",
+   "published": "2026-12-29T00:54:34Z",
    "license": "AGPL-3.0; bundletool: Apache-2.0",
+   "notes": "Keeps META-INF/services and other app files in META-INF. APKS output, signing and Java can be set in the plugin settings.",
    "icon": "data:image/svg+xml;base64,PCEtLSBTaW1wbGUgSWNvbnM6IGFuZHJvaWQgKENDMC0xLjAp77yM55SxIHRvb2xzL2ljb25zL2JyYW5kX2ljb24ucHkg55Sf5oiQIC0tPgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDQ4IDQ4Ij48Y2xpcFBhdGggaWQ9InQiPjxwYXRoIGQ9Ik0xMCAwSDM4QTEwIDEwIDAgMCAxIDQ4IDEwVjM4QTEwIDEwIDAgMCAxIDM4IDQ4SDEwQTEwIDEwIDAgMCAxIDAgMzhWMTBBMTAgMTAgMCAwIDEgMTAgMFoiLz48L2NsaXBQYXRoPjxnIGNsaXAtcGF0aD0idXJsKCN0KSI+PHBhdGggZmlsbD0iIzFFOEUzRSIgZD0iTTAgMEg0OFY0OEgwWiIvPjxwYXRoIGZpbGw9IiNGRkZGRkYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDguMTYgOC4xNikgc2NhbGUoMS4zMikiIGQ9Ik0xOC40Mzk1IDUuNTU4NmMtLjY3NSAxLjE2NjQgLTEuMzUyIDIuMzMxOCAtMi4wMjc0IDMuNDk4Yy0uMDM2NiAtLjAxNTUgLS4wNzQyIC0uMDI4NiAtLjExMTMgLS4wNDNjLTEuODI0OSAtLjY5NTcgLTMuNDg0IC0uOCAtNC40MiAtLjc4N2MtMS44NTUxIC4wMTg1IC0zLjM1NDQgLjQ2NDMgLTQuMjU5NyAuODIwM2MtLjA4NCAtLjE0OTQgLTEuNzUyNiAtMy4wMjEgLTIuMDIxNSAtMy40ODY0YTEuMTQ1MSAxLjE0NTEgMCAwIDAgLS4xNDA2IC0uMTkxNGMtLjMzMTIgLS4zNjQgLS45MDU0IC0uNDg1OSAtMS4zNzkgLS4yMDNjLS40NzUgLjI4MiAtLjcxMzYgLjkzNjEgLS4zODg2IDEuNTAxOWMxLjk0NjYgMy4zNjk2IC0uMDk2NiAtLjIxNTggMS45NDczIDMuMzU5M2MuMDE3MiAuMDMxIC0uNDk0NiAuMjY0MiAtMS4zOTI2IDEuMDE3N0MyLjg5ODcgMTIuMTc2IC40NTIgMTQuNzcyIDAgMTguOTkwMmgyNGMtLjExOSAtMS4xMTA4IC0uMzY4NiAtMi4wOTkgLS43NDYxIC0zLjA2ODNjLS43NDM4IC0xLjkxMTggLTEuODQzNSAtMy4yOTI4IC0yLjc0MDIgLTQuMTgzNmExMi4xMDQ4IDEyLjEwNDggMCAwIDAgLTIuMTMwOSAtMS42ODc1Yy42NTk0IC0xLjEyMiAxLjMxMiAtMi4yNTU5IDEuOTY0OSAtMy4zODQ4Yy4yMDc3IC0uMzYxNSAuMTg4NiAtLjc5NTYgLS4wMDc5IC0xLjExOTFhMS4xMDAxIDEuMTAwMSAwIDAgMCAtLjg1MTUgLS41MzMyYy0uNTIyNSAtLjA1MzYgLS45MzkyIC4zMTI4IC0xLjA0ODggLjU0NDl6bS0uMDM5MSA4LjQ2MWMuMzk0NCAuNTkyNiAuMzI0IDEuMzMwNiAtLjE1NjMgMS42NTAzYy0uNDc5OSAuMzE5NyAtMS4xODggLjA5ODUgLTEuNTgyIC0uNDk0MWMtLjM5NDQgLS41OTI3IC0uMzI0IC0xLjMzMDcgLjE1NjMgLTEuNjUwNGMuNDcyNyAtLjMxNSAxLjE4MTIgLS4xMDg2IDEuNTgyIC40OTQxek03LjIwNyAxMy41MjczYy40ODAzIC4zMTk3IC41NTA2IDEuMDU3NyAuMTU2MyAxLjY1MDRjLS4zOTQgLjU5MjYgLTEuMTAzOCAuODEzOCAtMS41ODQgLjQ5NDFjLS40OCAtLjMxOTcgLS41NTAzIC0xLjA1NzcgLS4xNTYzIC0xLjY1MDRjLjQwMDggLS42MDIxIDEuMTA4NyAtLjgxMDYgMS41ODQgLS40OTQxeiIvPjwvZz48L3N2Zz4K",
    "manifest": {
     "id": "io.github.aideplus.bundle",
     "name": "Android App Bundle",
-    "version": "1.1",
-    "versionCode": 2,
+    "version": "1.2",
+    "versionCode": 3,
     "icon": "icon.svg",
     "author": "AIDE+",
     "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus",
@@ -2100,7 +2102,131 @@
      "pt": "Inclui as ferramentas necessárias, verificadas e extraídas quando necessário. Mantém caminhos personalizados."
     },
     "entry": "io.github.aideplus.bundle.BundlePlugin",
-    "minHostApi": 16
+    "minHostApi": 16,
+    "settings": [
+     {
+      "key": "apks",
+      "type": "boolean",
+      "default": false,
+      "title": {
+       "en": "Also create .apks",
+       "zh-CN": "同时生成 .apks",
+       "de": "Auch .apks erstellen",
+       "pt": "Criar também .apks"
+      },
+      "summary": {
+       "en": "Split APKs built from the bundle, for testing with bundletool",
+       "zh-CN": "由 AAB 生成的分包，用 bundletool 测试时使用",
+       "de": "Aus dem Bundle erzeugte Split-APKs zum Testen mit bundletool",
+       "pt": "APKs divididos gerados do bundle, para testar com o bundletool"
+      }
+     },
+     {
+      "key": "apks.mode",
+      "type": "enum",
+      "default": "universal",
+      "title": {
+       "en": "Contents of .apks",
+       "zh-CN": ".apks 的内容",
+       "de": "Inhalt der .apks",
+       "pt": "Conteúdo do .apks"
+      },
+      "options": [
+       {
+        "value": "universal",
+        "title": {
+         "en": "One APK for all devices",
+         "zh-CN": "适合所有设备的单个 APK",
+         "de": "Ein APK für alle Geräte",
+         "pt": "Um APK para todos os dispositivos"
+        }
+       },
+       {
+        "value": "default",
+        "title": {
+         "en": "Split by device",
+         "zh-CN": "按设备拆分",
+         "de": "Nach Gerät aufgeteilt",
+         "pt": "Dividido por dispositivo"
+        }
+       }
+      ]
+     },
+     {
+      "key": "ks",
+      "type": "path",
+      "title": {
+       "en": "Keystore for .apks",
+       "zh-CN": ".apks 的签名文件",
+       "de": "Keystore für .apks",
+       "pt": "Keystore para .apks"
+      },
+      "summary": {
+       "en": "Without one, bundletool looks for the standard debug key",
+       "zh-CN": "不填时 bundletool 使用标准调试密钥",
+       "de": "Ohne Angabe sucht bundletool den Standard-Debug-Schlüssel",
+       "pt": "Sem ele, o bundletool procura a chave de depuração padrão"
+      }
+     },
+     {
+      "key": "ks.alias",
+      "type": "string",
+      "title": {
+       "en": "Key alias",
+       "zh-CN": "密钥别名",
+       "de": "Schlüsselalias",
+       "pt": "Alias da chave"
+      }
+     },
+     {
+      "key": "ks.pass",
+      "type": "string",
+      "title": {
+       "en": "Keystore password",
+       "zh-CN": "签名文件密码",
+       "de": "Keystore-Passwort",
+       "pt": "Senha do keystore"
+      },
+      "summary": {
+       "en": "As bundletool expects it: file:/path/to/password (recommended) or pass:password, which is stored unencrypted",
+       "zh-CN": "按 bundletool 的写法：file:/密码文件路径（推荐）或 pass:密码（会以明文保存）",
+       "de": "In der Schreibweise von bundletool: file:/Pfad/zur/Passwortdatei (empfohlen) oder pass:Passwort, das unverschlüsselt gespeichert wird",
+       "pt": "No formato do bundletool: file:/caminho/da/senha (recomendado) ou pass:senha, que é guardada sem criptografia"
+      }
+     },
+     {
+      "key": "key.pass",
+      "type": "string",
+      "title": {
+       "en": "Key password",
+       "zh-CN": "密钥密码",
+       "de": "Schlüsselpasswort",
+       "pt": "Senha da chave"
+      },
+      "summary": {
+       "en": "Same format; only needed if it differs",
+       "zh-CN": "写法相同，与上面不同时才需要",
+       "de": "Gleiche Schreibweise; nur nötig, wenn es abweicht",
+       "pt": "Mesmo formato; só é necessário se for diferente"
+      }
+     },
+     {
+      "key": "java.path",
+      "type": "path",
+      "title": {
+       "en": "Java for your own bundletool.jar",
+       "zh-CN": "自备 bundletool.jar 时的 java 路径",
+       "de": "Java für ein eigenes bundletool.jar",
+       "pt": "Java para o seu próprio bundletool.jar"
+      },
+      "summary": {
+       "en": "Leave empty to use the bundled tool",
+       "zh-CN": "留空使用内置工具",
+       "de": "Leer lassen, um das mitgelieferte Werkzeug zu verwenden",
+       "pt": "Deixe vazio para usar a ferramenta incluída"
+      }
+     }
+    ]
    }
   },
   {
@@ -2130,18 +2256,19 @@
    }
   },
   {
-   "file": "io.github.aideplus.radare2-2.aplug",
-   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.radare2-2/io.github.aideplus.radare2-2.aplug",
-   "size": 35104198,
-   "sha256": "f78a5a8a9a4bb60d9d1ecae10ddc3aa2ba130a80ead8a83db24074705f2a877b",
-   "published": "2026-12-14T22:43:59Z",
+   "file": "io.github.aideplus.radare2-3.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.radare2-3/io.github.aideplus.radare2-3.aplug",
+   "size": 35105050,
+   "sha256": "3764ce9638b9c3b246368498b2ede380466130b97c2591b79bbf0cf4e33fba06",
+   "published": "2026-12-29T00:55:48Z",
    "license": "GPL-3.0",
+   "notes": "The interactive preview now drops a radare2 session whose process has exited and reopens it on the next query, so a crashed analysis no longer leaves every later query failing. The radare2 terminal entry follows the in-app language instead of the system locale.",
    "icon": "data:image/svg+xml;base64,PCEtLSBNYXRlcmlhbCBTeW1ib2xzOiBtZW1vcnkgKEdvb2dsZSwgQXBhY2hlLTIuMCnvvIznlLEgdG9vbHMvaWNvbnMvYnJhbmRfaWNvbi5weSDnlJ/miJAgLS0+CjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNDggNDgiPjxjbGlwUGF0aCBpZD0idCI+PHBhdGggZD0iTTEwIDBIMzhBMTAgMTAgMCAwIDEgNDggMTBWMzhBMTAgMTAgMCAwIDEgMzggNDhIMTBBMTAgMTAgMCAwIDEgMCAzOFYxMEExMCAxMCAwIDAgMSAxMCAwWiIvPjwvY2xpcFBhdGg+PGcgY2xpcC1wYXRoPSJ1cmwoI3QpIj48cGF0aCBmaWxsPSIjMkY1RDczIiBkPSJNMCAwSDQ4VjQ4SDBaIi8+PHBhdGggZmlsbD0iI0ZGRkZGRiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOC4xNiAzOS44NCkgc2NhbGUoMC4wMzMpIiBkPSJNMzYwIC0zNjB2LTI0MGgyNDB2MjQwSDM2MFptMCAyNDB2LTgwaC04MHEtMzMgMCAtNTYuNSAtMjMuNVQyMDAgLTI4MHYtODBoLTgwdi04MGg4MHYtODBoLTgwdi04MGg4MHYtODBxMCAtMzMgMjMuNSAtNTYuNVQyODAgLTc2MGg4MHYtODBoODB2ODBoODB2LTgwaDgwdjgwaDgwcTMzIDAgNTYuNSAyMy41VDc2MCAtNjgwdjgwaDgwdjgwaC04MHY4MGg4MHY4MGgtODB2ODBxMCAzMyAtMjMuNSA1Ni41VDY4MCAtMjAwaC04MHY4MGgtODB2LTgwaC04MHY4MGgtODBabTMyMCAtMTYwdi00MDBIMjgwdjQwMGg0MDBaIi8+PC9nPjwvc3ZnPgo=",
    "manifest": {
     "id": "io.github.aideplus.radare2",
     "name": "radare2",
-    "version": "1.1",
-    "versionCode": 2,
+    "version": "1.1.1",
+    "versionCode": 3,
     "icon": "icon.svg",
     "author": "AIDE+",
     "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus",
