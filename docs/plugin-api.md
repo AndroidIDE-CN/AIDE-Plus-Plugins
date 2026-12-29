@@ -13,7 +13,7 @@
 2. 在编辑器里修改 `main.lua`，可用的 `aide.*` 接口见下文“Lua 插件”。
    装了 Lua 插件时，编辑器里有 `aide.*` 的补全、参数提示与诊断（新建或打开的 Lua 插件项目都有，不用往项目里加文件）。
 3. 点编辑器的运行按钮：AIDE+ 把文件夹打成 `.aplug`（放在该文件夹的 `build/` 下）并直接进入导入确认。
-   首页“插件”页的菜单 →“打包并导入插件”也可以，选择插件所在的文件夹。同一个 id 再次导入就是升级，旧版本先停用再替换。
+   首页“插件”页的菜单 →“打包并导入插件”也可以，选择插件所在的文件夹。在文件管理器、聊天软件里对 `.aplug` 选“打开方式”或“分享”到“导入 AIDE+ 插件”，也会进入同一个确认框。同一个 id 再次导入就是升级，旧版本先停用再替换。
 4. 打开 `sample.hello` 看预览效果；`aide.log` 的输出与加载错误在插件详情页里。
 
 打包时跳过 `build/`、`.git/` 等以点开头的文件与目录，其余文件原样放进包的根目录。
@@ -32,6 +32,7 @@
 |---|---|
 | `aide-plugin.json` | 元数据（见下），≤ 64 KB |
 | `classes.dex` | 插件代码（d8 编译，`--min-api 26`）；不要把 AIDE+ 或 commonmark 的类打进来。Lua 插件与纯声明插件不需要 |
+| `classes.jar` | 可以代替 `classes.dex`（宿主 API 30）：普通的 class，AIDE+ 在导入时编译，见下文“只带 class” |
 | `*.lua` | Lua 插件的脚本（入口由清单的 `lua` 指定，其余可用 `require` 加载，见下文“Lua 插件”） |
 | 图标 | 清单 `icon` 指向的图片：svg / png / webp / jpg，正方形，≤ 128 KB。显示在插件页、插件详情、仓库、首页的项目列表与新建项目里；想在仓库列表里也看得到就不要超过 16 KB |
 
@@ -51,13 +52,14 @@
   "projectTypes": [ /* 见“工程类型” */ ],     // 可选（宿主 API 16）：有某些文件的文件夹能当项目打开、点运行（只有它时也不需要 entry 与 classes.dex）
   "editing": [ /* 见“输入、缩进与格式化” */ ],  // 可选（宿主 API 17）：回车缩进、自动配对、外部格式化工具（只有它时也不需要 entry 与 classes.dex）
   "fileIcons": [ /* 见“文件图标” */ ],         // 可选（宿主 API 18）：文件与文件夹图标，全局或只在某类工程里（只有它时也不需要 entry 与 classes.dex）
+  "openFiles": ["db", "sqlite"],             // 可选（宿主 API 31）：能打开的外部文件的扩展名，见“打开其他应用的文件”
   "languageServers": [ /* 见“清单声明的语言服务器” */ ], // 可选：装在终端环境里的语言服务器（只有它时也不需要 entry 与 classes.dex）
   "coursePacks": ["courses"],                // 可选（宿主 API 11）：课程包所在的目录，见“课程包”（只有它时也不需要 entry 与 classes.dex）
   "markdownAssets": "markdown",              // 可选（宿主 API 11）：给 Markdown 页面提供的文件所在的目录，见“Markdown 页面文件”（只有它时也不需要 entry 与 classes.dex）
   "settings": [ /* 见“插件设置” */ ],         // 可选（宿主 API 12）：用户在插件详情页改的设置，可带给插件的语言服务器
   "settingsPage": { /* 见“插件设置页” */ },    // 可选（宿主 API 15）：应用设置首页里这个插件的设置页
   "toolchains": ["ndk>=26", "build-tools"],  // 可选（宿主 API 28）：插件的工程动作要的工具链，运行前检查，见“工程类型”下的“运行前检查”
-  "minHostApi": 16                           // 需要的宿主 API 版本（PluginManager.HOST_API，当前为 28）；有 entry 的 Java 插件至少写 16，见下；Shell 后端写 21
+  "minHostApi": 16                           // 需要的宿主 API 版本（PluginManager.HOST_API，当前为 33）；有 entry 的 Java 插件至少写 16，见下；Shell 后端写 21
 }
 ```
 
@@ -67,6 +69,15 @@
   没有重新编译的插件不会加载，插件详情页提示需要更新；反过来，新编译的插件装不到旧版 AIDE+ 上（`minHostApi` 会拦住）。
 - **Lua 插件**与只写清单的插件不受影响；Lua 里用 luajava 直接写了宿主类名的，把名字换成新的。
 - 下文各接口说的“`minHostApi` 写成 N”对 Java 插件都以 16 为下限。
+
+### 只带 class（宿主 API 30）
+
+Java 插件可以不带 `classes.dex`，只把编译好的 class 打成 `classes.jar` 放在包的根目录，不需要 d8：
+
+- `minHostApi` 至少写 30，写小了导入时报错。更早的 AIDE+ 不会编译，装不了这样的包；仓库里会显示需要更新 AIDE+
+- 导入时 AIDE+ 用内置的 D8 编译（`--min-api 26`），结果和插件一起保存。升级插件时重新编译，升级 AIDE+ 后不用；没有编译成功时说明原因，不会装上，原来的版本照常可用
+- `classes.jar` 里只放 class（用到的第三方库的也放进来），图片、许可证等照旧放在包的根目录。最大 16 MB
+- 类很多的插件在手机上要编译很久，请同时带上 `classes.dex`：有它时手机直接用，不编译。官方插件的界线是 300 个类或 512 KB（未压缩）
 
 ## AI 助手与 MCP 工具（宿主 API 27；登记入口自 API 25 起可用）
 
@@ -241,14 +252,57 @@ context.registerBuildTask(new BuildTaskProvider() {       // io.github.greglee.a
 });
 ```
 
+### 可组合构建方式（宿主 API 33）
+
+新接口位于 `io.github.greglee.aide.build.plugin`。使用新接口的插件将 `minHostApi` 设为 33。旧版 `BuildTaskProvider`、`ProjectActionProvider` 和脚本执行器仍按原约定注册。旧任务默认每次执行，不能根据标题或任务 id 推断等价。
+
+1. 用 `PluginContext.registerBuildProvider` 登记 `BuildProvider`。`descriptor()` 返回稳定 id、标题、实现版本、工程和目标类型、参数、范围和策略，宿主从插件清单确定所有者。保留 `aide.*` 给宿主。适用性检查不写文件，`describe(request)` 在后台声明本次输入输出，`execute(request, task)` 在后台同步返回 `BuildResult`。
+2. 需要自动触发时，用 `registerBuildBinding` 关联本插件已注册的方式。绑定沿用独立的构建任务开关和排序。迁移现有任务时沿用原任务 id，同一 id 只注册一次。选择 `MODULE` 时宿主逐模块执行。关闭自动绑定不会禁用显式步骤。
+3. 可用 `registerBuildConfigurationProvider` 提供只读 `ConfigurationPreset` 列表。步骤引用带所有者的操作，`dependsOn` 仅引用预设中先前声明的步骤，`runTarget` 指定由哪一步交付运行产物。注册本身不会切换工程默认配置。长按运行按钮可打开构建面板中的“构建配置”。点预设可单次运行。需要设为默认时先用行尾菜单复制到当前工程。原生入口仍可单独使用，已有单测、重建和自动化构建保持原目标。
+
+构建面板和配置列表的首行标出本工程的默认项。自定义配置为默认时，原生构建保留单独入口。工程配置的“添加步骤”支持自定义构建命令和 Gradle 构建命令，可直接输入或从已存命令和常用任务复制。保存的是命令副本。执行时使用构建面板选择的环境、额外变量和工程工作目录。Gradle 步骤填写任务与参数，工程带有完整 Wrapper 时优先使用它。命令以非交互方式执行，每次都等待退出，非零退出码会中断后续步骤。命令本身不触发安装。
+
+插件预设对 host 只能引用 aide.native。工程私有命令和本地配置引用仅在用户编辑器内可用，插件不能以预设注入宿主命令或间接调用含命令的本地配置。
+
+例如，生成器插件 org.example.generator 声明方式 sample.generate。预设先生成，再执行 owner 为 host、operation 为 aide.native 的原生步骤，并将 runTarget 指向该步骤的 id。原生方式使用 SELECTED 和空参数。runTarget 为空表示只构建。当前自动启动目标仅支持配置直接声明的原生步骤。子配置引用按工程中的稳定 ID 展开，启动由最外层配置统一决定。配置的存储版本、工程目录和提供者版本由宿主校验。已保存的步骤在插件卸载时保留，版本变动后需检查并重新保存。
+
+阶段挂点与显式步骤共用本轮执行标识。后续导出在最后一个原生目标的产物通过校验且 after_package 收尾后执行。导出失败、停止、项目切换、调用方卸载或运行文件发生变化都不会自动启动。BuildResult.artifacts 只能列出已声明输出或写入范围中的可读文件，按普通文件登记。自动调用与显式调用仍使用各自的步骤记录。
+
+`BuildRequest` 冻结根执行和本次调用的标识、来源、位置、模块、目标、变体、参数与强制重建代次。显式调用没有阶段。生成器使用 `IF_INPUTS_CHANGED`，只有同一根执行内、明确可追踪的成功结果可以复用。跨阶段等价要显式设置 `equivalent`。需要列出工具、标准库、依赖、源码、选项、必须输出和写入范围，目录按包含与排除规则检查内容。共用目录只声明本插件的文件。使用绝对规范路径。输出只允许位于当前工程、已选择的模块和插件自己的数据目录内。解析到的 Maven 仓库仅允许读取。
+
+外部状态不可追踪时将 `complete` 设为 false。带外部副作用的操作使用 `ALWAYS`，`ONCE` 只适合没有可变输入或文件的初始化。收到停止时检查 `task.checkCancelled()` 并回收子进程。写入结束、必需产物可读后才允许返回成功。失败原因优先于普通跳过，复用由宿主决定。禁止从执行函数重新触发运行按钮。
+
+Lua 用 `aide.hasFeature` 分别探测 `buildProvider`、`buildBinding`、`buildPreset`。下面的示例仅在实际构建前输出当前模块，保留开关控制。
+
+```lua
+if aide.hasFeature("buildProvider") and aide.hasFeature("buildBinding") then
+  aide.buildProvider {
+    id = "demo.module", title = "Module", version = "1",
+    scope = "module", policy = "always",
+    describe = function(r) return { complete = false } end,
+    run = function(r, task)
+      task:checkCancelled()
+      task:output(r.modules[1])
+      return { status = "succeeded", changed = false }
+    end
+  }
+  aide.buildBinding { id = "demo.before", operation = "demo.module", phase = "before_build" }
+end
+```
+
 ### 可用阶段
 
 | `BuildPhase` | id | 位置 | 适合做什么 |
 |---|---|---|---|
 | `BEFORE_BUILD` | `before_build` | 构建刚开始，任何源码生成之前 | 清理产物、生成配置、校验工程 |
+| `BEFORE_AAPT` | `before_aapt` | Android 资源处理前 | 生成本轮资源 |
+| `AFTER_AAPT` | `after_aapt` | Android 资源处理成功后 | 检查资源产物 |
+| `BEFORE_AIDL` | `before_aidl` | Android AIDL 开始前 | 生成接口输入 |
+| `AFTER_AIDL` | `after_aidl` | Android AIDL 成功后 | 检查生成的接口 |
 | `AFTER_SOURCE_GENERATION` | `after_source_generation` | 核心库脱糖 / KSP / APT 都结束，引擎编译之前 | 再生成一批会被编译进去的源码 |
-| `AFTER_COMPILE` | `after_compile` | 引擎编译结束，资源处理与打包之前 | 校验 class 产物、生成附加文件 |
-| `AFTER_PACKAGE` | `after_package` | 打包结束、APK 已产出之后 | 在已有产物之上再生成别的产物（AAB / APKS / 按模板组装的包） |
+| `AFTER_COMPILE` | `after_compile` | 编译通过诊断检查，NDK 与打包之前 | 校验 class 产物、生成附加文件 |
+| `BEFORE_PACKAGE` | `before_package` | Android NDK 结束后或 Java 打包前 | 调整打包输入 |
+| `AFTER_PACKAGE` | `after_package` | 最终打包产物可读后 | 在已有产物之上再生成别的产物（AAB / APKS / 按模板组装的包） |
 
 ### 约定与限制
 
@@ -266,17 +320,17 @@ context.registerBuildTask(new BuildTaskProvider() {       // io.github.greglee.a
   进程里，那边不加载插件 dex。现有的 DEX 加固是靠 `build.gradle` 的 DSL 开关驱动的，不是直接
   调插件对象。详见 `docs/design/pluggable-language-support.md`。
   打包**之后**可以插，见下面的 `AFTER_PACKAGE`。
-- 没有任何已启用的构建步骤时，构建流程与未装插件时完全一致（宿主会跳过整段开销）。
+- 启动、空闲重连和纯资源刷新不会执行构建步骤。多目标构建仅在首个目标之前执行一次 `before_build`，在最终产物就绪后执行一次 `after_package`。新增的五个挂点需要支持这些阶段的宿主，旧版可用 `BuildPhase.of(id)` 判断。
 
 ### 打包之后：产物与工具信息（宿主 API 5）
 
-`AFTER_PACKAGE` 和前三个阶段有两点不同：
+`AFTER_PACKAGE` 和前面各阶段有两点不同：
 
 - **只有构建成功才会走到这里**，失败的构建不跑这一阶段；
 - 这一阶段的失败**不会**把构建结论改成失败，也不回滚已产出的 APK —— APK 已经是用户的成果，
   失败只体现在你这一条步骤上。
 
-只有这个阶段的 `BuildTaskRequest` 带产物与工具信息，前三个阶段这些字段一律是 `null` / `-1`
+只有这个阶段的 `BuildTaskRequest` 带产物与工具信息，前面各阶段这些字段一律是 `null` / `-1`
 （那时候还没有产物），所以**必须判空**：
 
 | 方法 | 内容 |
@@ -318,7 +372,7 @@ BuildArtifacts.register(BuildArtifacts.session(),
 | `mavenRepositories()` | 本地 Maven 仓库，按查找顺序；父 POM 按 `<仓库>/<group 路径>/<name>/<version>/<name>-<version>.pom` 在这里找 |
 | `generatedResDir(module)` | 模块的插件生成资源目录 `<模块>/build/generated/aide-plugins/res`（`BuildTaskRequest.GENERATED_RES`） |
 
-- 在 `BEFORE_BUILD`、`AFTER_SOURCE_GENERATION` 写进 `generatedResDir` 的资源参与这次的资源编译（排在模块自己的 main 资源后面）；
+- 在 `BEFORE_BUILD`、`BEFORE_AAPT` 写进 `generatedResDir` 的资源参与这次的资源编译（排在模块自己的 main 资源后面）；
   目录由插件自己建，不再需要时自己删。不要与模块自己的资源同类型、同名、同限定符，重名会报资源重复。
 - 内容没变时不要重写文件，否则资源每次都重新编译。
 - 宿主不执行构建脚本：要按脚本里的设置做事（如 `aboutLibraries { … }`）时自己读 `<模块>/build.gradle`；宿主读不出的值可以由插件回填，
@@ -447,6 +501,193 @@ context.registerSourceDirectories(new SourceDirectoryProvider() {   // io.github
 - `directories` 可能在界面线程上调，只算路径、不生成文件。宿主按模块记住结果，打开 / 重新加载工程与调 `refreshBuildModel()` 时重新问；
   登记与停用插件后工程自动刷新一次。
 
+### 查询项目、订阅变化和调整依赖（API 33 可选扩展）
+
+Java 从 `PluginContext.project()` 进入，返回 `io.github.greglee.aide.plugin.project.ProjectAccess`。Lua 使用 `aide.project`。宿主和插件最低版本都可保持 33。早期 33 和部分同级宿主没有这些能力，请用本次 SDK 编译并逐项探测。
+
+| 能力名 | Java | Lua |
+|---|---|---|
+| `project.snapshot` | `snapshot()` | `aide.project.snapshot()` |
+| `project.repositories` | `repositories()` | `aide.project.repositories()` |
+| `project.dependencies` | `registerDependencies(provider)` | `aide.project.registerDependencies{...}` |
+| `project.modules` | `registerModules(provider)` | `aide.project.registerModules{...}` |
+| `project.observe` | `observe(listener)` | `aide.project.observe(callback)` |
+| `project.reload` | `requestReload(scope)` | `aide.project.requestReload(scope)` |
+| `project.build` | `BuildRequest.projectView`、`BuildTaskRequest.projectView()` | `request.projectView` |
+
+#### 模块和仓库
+
+查询只读取宿主已发布的数据。`ProjectView` 的项目编号、修订号、工程根、选中模块目录和变体分别在 `projectId()`、`revision()`、`root()`、`selectedModule()` 和 `variant()`。按 `modules()` 遍历，用 `module(":app")` 或模块绝对目录查询。目录映射不唯一时按目录查找返回 `null`。查询不会触发脚本解析、下载、打开或保存工程。
+
+- `Module` 包含路径、目录、类型、变体、源码根、命名空间、应用 ID 和 SDK 信息。Android 库的 `APPLICATION_ID` 为 `NOT_APPLICABLE`。不要用应用 ID 代替命名空间。
+- `directModules()` 列出宿主记录的直接模块依赖。`view.dependencyPaths(":app")` 给每个可达模块返回一条最短路径，遇环停止。`compileModules()` 按编译输入给出可见模块。
+- `declared()` 是模块脚本声明，`effective()` 是已应用插件规则的声明，`resolved()` 是可从该模块类路径确认的依赖。检查各项的 `kind()`、`configuration()`、`notation()`、`exclusions()`、`transitive()`、`selectedVersion()` 和 `file()`。未能唯一对应声明时，配置可为空，行号为 0。全工程 Maven 选择见 `selectedLibraries()` 和 `selectedLibrariesStatus()`，不能据此断定某个模块使用了该库。
+- 先看 `view.status()`，再看 `module.status(ProjectView.Field.RESOLVED)` 等字段状态。只有 `AVAILABLE` 的空列表表示已确认没有条目。`PARTIAL` 只包含能确认的部分。`UNRESOLVED` 表示尚未确定，`FAILED` 表示采集失败，`UNAVAILABLE` 表示能力或连接不可用，`NO_PROJECT` 表示当前无工程。
+- 无工程时也可单独查询 `repositories()`。`roots()` 按搜索顺序保留已发布的本地目录，包括不存在的目录和重复项。`downloadDirectory()` 单独给出下载目录，未知时为空。若要和某次工程查询对应，使用 `view.repositories()`。仓库设置变化后，下一次发布使用新值。
+
+#### 仅调整内存中的依赖
+
+把引用可选类型的代码放在单独的适配类中。入口只引用原有类型。以下示例只调整工程根目录下 `app` 模块的 `implementation` 直接依赖。给同一条声明改版本并排除子项时，两项编辑都引用回调开始时的声明。
+
+```java
+import io.github.greglee.aide.build.plugin.DependencyProvider;
+import io.github.greglee.aide.plugin.PluginContext;
+import io.github.greglee.aide.plugin.project.ProjectAccess;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+
+final class ModuleRules {
+    static boolean install(PluginContext context) {
+        ProjectAccess project = context.project();
+        if (!project.supports(ProjectAccess.DEPENDENCIES)) return false;
+        project.registerDependencies(new DependencyProvider() {
+            public String id() { return "com.example.compat"; }
+            public List<Edit> dependencies(Request r) {
+                List<Edit> edits = new ArrayList<>();
+                if (!r.module.equals(new File(r.projectRoot, "app"))) return edits;
+                for (Declaration d : r.effective) {
+                    if ("implementation".equals(d.configuration) && "demo:widget:1".equals(d.gav)) {
+                        edits.add(Edit.version(d, "2"));
+                        edits.add(Edit.exclude(d, "demo", "legacy"));
+                    }
+                }
+                return edits;
+            }
+        });
+        return true;
+    }
+}
+```
+
+在插件加载时调用适配类。旧接口的类型引用也应按所支持的最早宿主隔离。
+
+```java
+boolean available;
+try {
+    available = ModuleRules.install(context);
+} catch (NoClassDefFoundError | NoSuchMethodError missing) {
+    available = false;
+}
+if (!available) {
+    // 只在缺少能力时启用旧路径。注册冲突由 context.conflicts() 报告。
+}
+```
+
+新旧 Maven 提供者共用注册顺序和 ID。新请求的 `declared` 是支持调整的原始直接声明，`effective` 包含前序提供者的结果。`variant` 未知时为 `null`，按变体生效的规则此时应返回空列表。声明 ID 只用于当前请求，跨项目、模块、变体和修订不可复用。只处理普通 `dependencies` 块中的 `implementation`、`api`、`compileOnly` 和 `runtimeOnly` 直接 Maven 坐标。项目、文件、平台和其他配置保持原状。
+
+| 操作 | 效果 |
+|---|---|
+| `Edit.add(scope, gav)` | 增加直接依赖。同一配置已有同组同构件的不同版本或不同属性时拒绝本批操作。 |
+| `Edit.remove(d)`、`Edit.replace(d, gav)` | 移除或替换选中的声明。其他声明保持原状。 |
+| `Edit.version(d, version)` | 只改版本，保留配置、分类器、`@aar` 或 `@jar`、传递开关和排除项。 |
+| `Edit.exclude(d, group, module)`、`Edit.include(d, group, module)` | 增加或撤回所选依赖上的一条排除规则。至少给出一项，另一项可用 `null` 表示任意值。 |
+| `Edit.transitive(d, value)` | `false` 保留直接构件并停止从这一条边引入子依赖。`true` 开启传递，`null` 恢复本批开始时的值。 |
+
+其他路径仍可引入同一构件。回调只计算规则，不要反查工程、请求刷新、联网或写文件。无修改返回空列表。新提供者无答复、抛出异常或任一编辑无效时，整批放弃，保留前面成功的提供者。停用时宿主按剩余提供者重算。宿主不会改写工程脚本，独立运行外部 Gradle 也不会自动获得这些改动。
+
+#### 动态模块依赖与虚拟 Java 库
+
+插件加载时探测 `project.modules` 并登记提供者。AIDE+ 内置构建在工程初始化时查询，其结果不会写进用户的构建脚本。独立运行外部 Gradle 时需另行配置。插件只提供模块信息，虚拟库无需自己的构建脚本、清单或固定源码布局。
+
+以下代码放在单独的适配类中，入口按上面的示例处理旧版 API 33。工程里的 `:app` 可直接依赖两个任意目录下的 Java 源码组成的共享库。
+
+```java
+import io.github.greglee.aide.build.plugin.ModuleProvider;
+import io.github.greglee.aide.plugin.project.ProjectAccess;
+import java.io.File;
+import java.util.Arrays;
+import java.util.Collections;
+
+final class SharedSources {
+    static boolean install(ProjectAccess access) {
+        if (!access.supports(ProjectAccess.MODULES)) return false;
+        access.registerModules(new ModuleProvider() {
+            public String id() { return "com.example.shared"; }
+            public Result modules(Request r) {
+                if (!r.modules.containsKey(":app"))
+                    return new Result(Collections.emptyList(), Collections.emptyList());
+                Library library = new Library(":virtual:com.example.shared",
+                        Arrays.asList(new File("shared/code"), new File("generated/common")),
+                        Collections.emptyList(), Collections.emptyList(), "11");
+                return new Result(Collections.singletonList(library),
+                        Collections.singletonList(new Edge(":app", library.id)));
+            }
+        });
+        return true;
+    }
+}
+```
+
+Lua 的等价写法如下。
+
+```lua
+if aide.hasFeature and aide.hasFeature("project.modules") then
+  aide.project.registerModules{
+    id = "com.example.shared",
+    modules = function(r)
+      if not r.modules[":app"] then return {} end
+      local id = ":virtual:com.example.shared"
+      return {
+        libraries = {{id=id, sources={"shared/code", "generated/common"}, javaLevel="11"}},
+        edges = {{from=":app", to=id}}
+      }
+    end
+  }
+end
+```
+
+- 请求含 `projectRoot`、可空的 `variant`、`revision` 和 `modules`。后者将真实模块的逻辑路径映射到目录。Java 使用 `File`，Lua 使用字符串。
+- `Library(id, sources, jars, maven, javaLevel)` 的 ID 在工程内唯一，格式为 `:virtual:[a-zA-Z0-9_][a-zA-Z0-9_.-]*`。建议带插件名前缀。源码根和本地 JAR 使用绝对路径或工程根相对路径。Maven 只填 `group:artifact:version`，选择提供 Java JAR 的库。Java 级别可省略（Java 传 `null`）或使用宿主支持的十进制字符串。
+- `Edge(from, to)` 表示使用方依赖库，填写逻辑模块路径。可只返回边，例如 `:app` 依赖现有 `:lib`。多个使用方引用同一 ID 即可共享一个库。请勿重复把共享源码登记到使用方的源码根。提供者按注册顺序执行，跨插件引用的库须由先注册的提供者声明。若注入依赖与脚本共同形成环，本次加载回退到原工程图。
+- 回调应只计算声明，禁止反查工程、重载、联网或写文件。需要生成源码时在构建任务中写入已声明的目录。Lua 列表使用从 1 开始的连续数组。ID 冲突、未知端点或非法声明会导致这批结果被忽略。只有从当前应用可达的虚拟库会进入工程快照，动态依赖显示在有效依赖中，来源行号为 0。虚拟库只参与 Java 编译和类、JAR 打包，不从源码目录收集资源。拓扑更改后在回调外请求 `requestReload("structure")`。
+
+#### 通知、重载与构建
+
+用 `observe(listener)` 异步接收变化，结束时调用订阅的 `close()`。事件含 `projectId`、`revision`、`scope`、`requestId`、`state`。工程打开、关闭、切换、变体、模型或仓库改变后，重新读取最新快照。隔离进程查询时若连接中断或分页期间修订变化，请在下一次通知后重读。
+
+`requestReload("sources")` 更新源码根，`"dependencies"` 重算依赖，`"structure"` 重新检查工程结构。同一工程、变体和范围的待处理请求会合并，返回同一个 ID。请求未接受时返回 `null`。回执为 `queued`、`deferred`、`success`、`cancelled`、`failed`。存在未保存文档、构建、调试或依赖下载时会推迟。切换项目或变体会取消过期请求。插件重载不会主动保存文档或结束调试。原来的 `refreshBuildModel()` 仍可使用。
+
+构建中优先使用请求携带的 `projectView`，自动步骤与显式步骤共享会话数据。已知为空或不完整的结果仍按本次请求处理，不追加后来改变的仓库。旧构造或旧协议可能没有该值。`generation` 仍表示构建代次，和工程快照修订号分别判断。
+
+#### Lua 示例
+
+```lua
+if aide.hasFeature and aide.hasFeature("project.snapshot") then
+  local view = aide.project.snapshot()
+  local app = view.module(":app")
+  if app and app.status.DIRECT_MODULES == "AVAILABLE" then
+    for _, name in ipairs(app.directModules) do print(name) end
+  end
+end
+if aide.hasFeature and aide.hasFeature("project.repositories") then
+  local repos = aide.project.repositories()
+  if repos.downloadDirectory then print(repos.downloadDirectory) end
+end
+```
+
+Lua 用字段名读取对应值。`view.dependencyPaths(":app")` 返回模块路径到路径数组的映射。`aide.project.observe(callback)` 返回带 `close()` 的句柄。`aide.project.registerDependencies{ id = "com.example.rules", dependencies = function(r) ... end }` 的回调返回连续数组。修改版本的一项可写为 `{action="version", id=d.id, configuration=d.configuration, expected=d.gav, value="2"}`，其中 `d` 取自 `r.effective`。传递开关可填布尔值或 `"inherit"`，无修改返回 `{}`。
+
+### 调整模块 Maven 依赖（宿主 API 33 扩展）
+
+宿主读取 Gradle 模块时按注册顺序查询提供者，将结果用于依赖解析和编译。构建脚本与模块属性编辑器保留原声明。Java 插件使用 `io.github.greglee.aide.build.plugin.MavenDependencyProvider`，清单可维持 `minHostApi` 33。早期 API 33 宿主没有这个接口。兼容这些宿主时，把下方的注册逻辑放入单独的类，入口调用该类的静态方法时捕获 `NoClassDefFoundError` 或 `NoSuchMethodError`，保留原有依赖处理方式。编译时使用包含新接口的 API 33 jar。宿主只会在同级内置 jar 的顶层类完整覆盖并多于旧版时更新旧桩。
+
+```java
+context.registerMavenDependencies(new MavenDependencyProvider() {
+    @Override public String id() { return "com.example.extra.libs"; }
+    @Override public List<Edit> dependencies(Request request) {
+        if (!new File(request.module, "src/main/example").isDirectory()) return Collections.emptyList();
+        return Collections.singletonList(Edit.add("implementation", "com.example:helpers:1.2.0"));
+    }
+});
+```
+
+- `request.module` 和 `projectRoot` 为目录。`declared` 是当前模块可编辑的直接声明快照，含前面提供者的改动，每项有 `configuration` 和 `gav`。仅处理 `implementation`、`api`、`compileOnly`、`runtimeOnly`。平台依赖、其他配置、本地文件和项目依赖保持原样。
+- `Edit.add(scope, gav)` 在同一配置已有相同组和构件时保留先前声明。`Edit.replace(scope, from, to)` 和 `Edit.remove(scope, from)` 只处理第一条精确匹配的坐标。替换保留传递依赖开关和排除项。坐标格式为 `group:artifact:version`，可带 `@aar` 或 `@jar`。
+- `new Edit(scope, from, to, fallbackAar)` 可为确定的 AAR 坐标附带插件数据目录内的相对文件路径。仅在选定相同版本且本地仓库缺包时使用该文件。
+- Lua 先用 `aide.hasFeature("mavenDependencies")` 检查功能，再登记 `aide.mavenDependencies{ id = "com.example.extra.libs", dependencies = function(r) return {{ to = "com.example:helpers:1.2.0" }} end }`。回调的目录是路径字符串，返回数组每项的 `configuration` 默认取 `implementation`，可填 `from`、`to` 和 `fallbackAar`。
+- 查询应快速、可重复，不联网、不写磁盘。宿主构建前会重新检查已保存的模块输入。插件设置等其他输入变化后调用 `refreshBuildModel()`。卸载会移除该插件提供的改动。
+
 ### 变量求解器
 
 宿主读构建脚本时求不出的值（方法调用的结果、脚本里没定义的变量、Gradle 属性、环境里才有的值）交给插件回填。插件可以自己找脚本里的变量，
@@ -478,7 +719,8 @@ context.registerBuildVariables(new BuildVariableResolver() {        // io.github
 - 用到的地方：构建读的模块设置（versionCode、versionName、applicationId、依赖、sourceSets 等，旧的文本读法与 Groovy 读法都接了）、build.gradle
   自定义任务的设置（`Setting.isResolved()` 为 true）、新的构建脚本模型（模块属性页）。打包进程里读的打包设置（混淆规则、ABI 过滤、DEX 保护）不经过插件。
 - 内置 Gradle 工程构建时，主进程按回填后的依赖声明分类。分好的组（普通依赖、`compileOnly`、`runtimeOnly`、`libgdxNatives`，含运行时文件顺序）随打包任务一起交给独立打包进程，打包进程不再自己解析构建脚本来分组，也不加载插件。只使用变量求解器的插件仍可声明 API 24。
-- `resolve` 可能在界面线程上调，要快：宿主记住每一处的结果（含 null）。要跑命令、联网才知道的值放到后台算，算好后调
+- `resolve` 可能在界面线程上调，要快：宿主记住每一处的结果（含 null）。没来得及回答的（界面线程上超过 0.4 秒、后台超过 5 秒、插件进程还没起来）不记住，
+  宿主稍后在后台再问几次，问到了就重新读构建脚本并刷新工程；较早的宿主会当作 null 记住，所以慢的值不要在 `resolve` 里算。要跑命令、联网才知道的值放到后台算，算好后调
   `context.refreshBuildModel()`：宿主丢掉记住的结果、重新读构建脚本，并在稍后刷新工程（连续调用只刷新一次，构建中时等构建结束），再问时返回新值。
 
 ### 任务执行器
@@ -525,7 +767,7 @@ end
 
 ## 工程动作（宿主 API 6）
 
-构建步骤的四个阶段都长在 `BuildService` 的构建流程上，而构建流程**只对已注册的工程类型启动**
+构建步骤的各个阶段都长在 `BuildService` 的构建流程上，而构建流程**只对已注册的工程类型启动**
 （Gradle / Android / Java / Web / JS / 原生可执行）。这组有构建流程的工程类型是固定的，插件声明的工程类型（见“工程类型”）
 是在终端里跑命令，不经过它，所以"不是 Android 工程"的活——比如 Lua 的打包与运行——走不到 `BEFORE_BUILD`。
 
@@ -567,8 +809,26 @@ Node.js、Python、Lua 这类脚本工程没有构建，运行按钮在终端里
 ```
 
 有几个这样的动作时用 `order()` 最小的；停用了就回到内置命令。插件声明的工程类型同样适用（类型没写 `run` 时就靠它运行）；
-Gradle / Java 工程的运行按钮仍是构建。
+Gradle / Java 工程的运行按钮仍是构建，要跳过构建见下一节。
 这个方法有默认实现，旧宿主不调用它，所以不用为它提高 `minHostApi`。Lua 插件写 `aide.projectAction{ runs = true, … }`。
+
+### 让运行按钮跳过构建（宿主 API 32）
+
+Android 工程只改了脚本这类内容、装着的应用不重新构建也能看到时，动作可以代替构建：
+
+```java
+@Override public boolean skipsBuild() { return true; }         // 登记时取一次值
+@Override public boolean canSkipBuild(BuildTaskRequest built, long started) {
+    return installedIs(built.apk()) && onlyScriptsChangedSince(built, started);
+}
+```
+
+- 点运行按钮时，这个工程、当前变体有过成功的构建才会问；返回 true 就执行 `run`，返回 false、出错或 5 秒内没有回答都照常构建。**拿不准就返回 false。**
+- `built` 是上一次成功的构建：`projectRoot`、`modules`、`variant`、`apk` 有值，其余为空。用户可能取消了安装，要自己核对装着的是不是这个 APK。
+- `started` 是那次构建开始的时间（毫秒），这之后改过的文件可能没编进去。
+- 调用前编辑器里的内容已经存盘；构建脚本改过、设了断点或用系统调试器时宿主直接构建，不会问。
+- 有这样的动作时，构建面板的第一项变成“重新构建并运行”，一定会构建。用户关掉这个动作也就恢复成每次构建。
+- 两个方法都有默认实现，旧宿主不调用，不用为它们提高 `minHostApi`。Lua 插件写 `aide.projectAction{ skipsBuild = function(built, started) … end, … }`。
 
 ### 在终端容器里跑脚本
 
@@ -686,6 +946,10 @@ context.registerFileAction(new FileActionProvider() {         // io.github.gregl
 | `registerEditorEventListener(EditorEventListener listener)` | `void onEvent(EditorEvent event)` | 只读事件 `OPENED`、`CONTENT_CHANGED`、`SAVED`、`CLOSED`（Lua 小写）。`path`、`version`，变化附零基 `startLine/startColumn/endLine/endColumn`，末端不含。250 ms 内仅发最后一处变化，保存和关闭前冲刷待发变化；不含全文，不可阻止保存。 |
 
 高亮上下文 `path`、`text` 为编辑器快照（换行 `\n`，最多 262144 个 UTF-16 单元）。`new EditorHighlight(start, end, EditorHighlight.Kind.KEYWORD)` 按全文零基 UTF-16 `[start,end)`，最多 10000 段，按起点递增、非空、不重叠、不可越界；无效结果整份忽略。主题样式：`KEYWORD IDENTIFIER NAMESPACE TYPE FUNCTION OPERATOR SEPARATOR LITERAL PREPROCESSOR COMMENT DOCUMENTATION STRING NUMBER`。Lua 表用 `['end']`；Lua 字节下标不能直接作为 UTF-16 偏移。
+
+**语言插件的语义着色**　声明语言并注册匹配文件的高亮器和语言服务器。高亮器直接按快照提供基础色，无需连接宿主的客户端。主服务器的 languageId 要与语言声明匹配，初始化返回 semanticTokensProvider.legend 和 full 支持。宿主在文档同步后后台请求 textDocument/semanticTokens/full，按服务端的 legend 解读相对位置和 UTF-16 长度。变量、参数、类型、方法、属性、事件和 decorator 会使用主题中的相应样式。范围由服务端决定，前缀需要着色时一并计入。服务端做源码转换后，返回坐标须还原到编辑器原文。
+
+只对当前工程中已同步的同版本文档生效。没有全文能力、返回未知类别、超时或文档已变化时保留原来的着色。停用高亮器、选用内置着色或停用服务器后不再请求此层。插件进程彼此隔离，不能依赖在高亮回调中读取宿主进程的 LSP 会话。早期 API 33 宿主可能只显示基础色。
 
 补全上下文为 `path`、`version`、从 1 起的 `line` 和替换起点 `column`、`prefix`（最多 512 字符）、`linePrefix`（光标前本行最后 4096 字符）。`new EditorCompletionItem(name, insertText, detail, kind)` 依次为匹配名（≤256）、插入文字（≤8192，null 用名称）、说明（≤512）、`EditorCompletionItem.Kind`（`METHOD FIELD PROPERTY VARIABLE CLASS KEYWORD PACKAGE UNKNOWN`）。Lua 使用同名字段，枚举不区分大小写。
 
@@ -814,7 +1078,7 @@ context.registerAnnotationProcessorBackend(new AnnotationProcessorBackend() {  /
 回应服务端请求）。
 
 编辑器里已经接上的：打开 / 编辑 / 存盘 / 关闭时同步文件（didOpen、didChange、didSave、didClose），
-诊断进问题列表，**补全**（片段展开为纯文本、光标停在第一个占位符，`additionalTextEdits` 的自动导入照常应用）、
+诊断进问题列表（服务器推送的；声明了 `diagnosticProvider` 的由宿主在打开、修改、存盘后用 `textDocument/diagnostic` 去取，宿主 API 29），**补全**（片段展开为纯文本、光标停在第一个占位符，`additionalTextEdits` 的自动导入照常应用，列表里没带时选中后用 `completionItem/resolve` 再要）、
 **转到声明**（`textDocument/definition`，取第一个结果）、**查找用法**（`textDocument/references`，含声明本身，
 结果在搜索结果面板）、**文件结构**（`textDocument/documentSymbol`，树形 `DocumentSymbol` 与平表 `SymbolInformation` 都认）
 与 **格式化**（`textDocument/formatting`；多行选区且服务器支持时改用 `rangeFormatting` 只排选中的行；整串编辑是一步撤销）。
@@ -943,6 +1207,8 @@ Node.js、PHP、Dart 这类服务器通常装在终端环境里（Termux 的 `pk
 | `handshakeTimeoutMs` | 可选，限制在 1000～120000，默认 10000 |
 | `install` | 可选（宿主 API 11），一键安装的命令，见下 |
 | `uninstall` | 可选（宿主 API 11），移除 `install` 装上的工具，格式同 `install`，见下 |
+| `watchFiles` | 可选（宿主 API 29），默认 false。服务器自己不盯磁盘时写 true：宿主在打开、修改（最多每 5 秒一次）、存盘时扫一遍根目录，把它管的文件与 `.json` 的增删改发 `workspace/didChangeWatchedFiles`；`node_modules` 里只看包管理器的记录文件。Java 注册的服务器覆盖 `watchesFiles()` |
+| `variants` | 可选（宿主 API 29），按插件设置换一套命令，见下 |
 
 每个插件最多 16 个；清单不合法时整个插件装不上（错误显示在插件页）。服务器没装时不报错，装上之后不用重启应用。
 
@@ -953,6 +1219,25 @@ Node.js、PHP、Dart 这类服务器通常装在终端环境里（Termux 的 `pk
 两种模式都按空白分隔参数，含空格的参数用引号括起来。保存更改或恢复默认值后宿主重启这个服务器。
 这些值存在插件自己的设置文件里，卸载插件时一起删掉。
 只声明 `languageServers`（没有 `languages`、`templates`）的插件也是纯声明插件；2.3.5.7-alpha11 及以前的宿主导入这种插件会报 “Missing entry”。
+
+#### 按设置换一套（`variants`，宿主 API 29）
+
+同一门语言有几种服务器可选时，不用声明成几个服务器（那样会同时跑）：声明一个，在 `variants` 里写其他几种。
+
+```json
+"command": ["typescript-language-server", "--stdio"],
+"variants": {
+  "setting": "engine",
+  "values": {
+    "typescript7": {"command": ["tsc7", "--lsp", "--stdio"], "watchFiles": true, "install": {"termux": ["…"]}}
+  }
+}
+```
+
+`setting` 是清单 `settings` 里的一项（多半是 `enum`，写上 `"restart": true`，改了以后宿主重启服务器）。它的值在 `values` 里时用那一套，
+否则用外面直接写的。每一套认 `command`（必填）、`initializationOptions`、`configuration`、`install`、`uninstall`、`watchFiles`，
+**没写的不沿用外面的**；其余键（`extensions`、`rootMarkers`、`environment` 等）几套共用。最多 8 套。
+旧宿主忽略 `variants`，设置改了也没有用，所以用它的插件把 `minHostApi` 写成 29。
 
 #### 一键安装（`install`，宿主 API 11）
 
@@ -967,6 +1252,10 @@ Node.js、PHP、Dart 这类服务器通常装在终端环境里（Termux 的 `pk
 
 - 每组最多 32 行、每行最长 1000 字符；一项就是一行，不能含换行（确认框里看到的要与运行的一致）。空行忽略，不认识的键忽略。
 - 宿主在前面加 `set -e`（任何一步失败即停止），最后检查 `command` 的第一项能不能在 PATH 里找到；不要在命令里再起交互程序。
+- **失败时重来一次**（2.3.5.8 起）：输出表明是网络、软件包列表过期、dpkg 中断、包管理器被占用或 pacman 密钥的问题时，宿主修好后把整组命令
+  从头再运行一次，所以**每行都要能重复运行**（`ln -sf`、`mkdir -p`、`rm -rf` 后再解压，追加文件前先看有没有）。网络问题时 apt / pacman 临时换另一个镜像；
+  用户的软件源是国内镜像时，npm、pip、gem、Go、rustup 也临时用国内源（环境变量，用户自己设过的不动），不改用户的配置。
+  别的失败（不支持的架构、版本太旧、空间不足）不重来：需要停下时写 `echo 原因 >&2; exit 1`。
 - 系统 Shell 环境不能一键安装；Linux 环境里缺 `apt` / `pacman` 中对应的那组时，会提示看插件的 README。
 - **Termux 组里 npm（或 pip）装的脚本命令要改第一行**：AIDE+ 的 Termux 环境没有 `/usr/bin/env`（没有 termux-exec），
   第一行是 `#!/usr/bin/env node` 的命令装上了也执行不了。像上面例子的最后一行那样，把链接指向的脚本第一行改成 `$PREFIX/bin/env`
@@ -1111,7 +1400,7 @@ context.registerLanguage(new LanguageSupport.Builder("swift").name("Swift")
 * 正则用 Java 语法，在**去掉注释、挖空字符串内容之后**的那一行上比对；每条不超过 400 个字符，每类最多 16 条。写错的条目跳过、
   写进日志，插件其余功能照常。
 * Java、Kotlin、C/C++、Gradle、XML、HTML、CSS 有宿主自己的输入辅助，这几种只用到插件写的 `formatters`。
-* 用户可以在 设置 › 编辑器 › 智能缩进 关掉这些规则（回到照抄上一行的缩进），在 设置 › 格式化与缩进 › 各语言的缩进 改缩进；
+* 用户可以在 设置 › 编辑器 › 智能缩进 关掉这些规则（回到照抄上一行的缩进），在 设置 › 格式化与代码风格 › 各语言的缩进 改缩进；
   文件里已有的缩进与 `.editorconfig` 仍然优先。
 
 ### 外部格式化工具（`formatters`）
@@ -1152,6 +1441,23 @@ context.registerLanguage(new LanguageSupport.Builder("swift").name("Swift")
 - **开关**：插件详情页的“组件”里，每个插件的整套图标一个开关；设置 › 界面与手势 › 文件浏览器 里有“插件提供的文件图标”总开关。
 - 最多 64 条；写错的条目跳过（插件照样能装），原因写进日志。
 - 用了它的插件把清单的 `minHostApi` 写成 18（旧宿主不认得 `fileIcons`，只是不显示图标）。
+
+## 打开其他应用的文件（宿主 API 31）
+
+插件能打开的扩展名写进清单，用户就能在文件管理器、聊天软件里用 AIDE+ 打开它们：
+
+```json
+"openFiles": ["db", "sqlite", "sqlite3"]
+```
+
+- 这里只声明；怎么显示仍由插件登记的文件预览或编辑器预览决定（见“编辑器预览”与 file-preview-api.md），没有登记时按普通文件打开。
+- **能不能出现在“打开方式”里**：安卓只认安装包里写好的类型，插件加不了新的。AIDE+ 预先写好了 SQLite（`db`、`db3`、`sqlite`、`sqlite3`）、
+  `plist`、Java（`jar`、`class`）、`ipynb`、证书（`pem`、`crt`、`cer`、`der`、`p7b`）、`pdf` 与常见音视频，声明了其中的扩展名、插件启用时出现，停用或卸载后消失；
+  证书、PDF、音视频还要用户在设置里打开。其他扩展名走“任意文件”入口（默认关闭），都在 设置 › 界面与手势 › 从其他应用打开文件。
+- 用户打开了一个只有你的插件能显示的文件、但没装或停用了插件时，AIDE+ 按插件目录里的声明提示安装或启用。
+- 文件来自别的应用，内容不可信：不要执行其中的代码。不能直接读写的文件，插件拿到的是副本，改动不会写回原文件。
+- 写扩展名，不带点、不分大小写，最多 32 个；写错的跳过（插件照样能装），原因写进日志。
+- 旧宿主忽略这一项，不用为它提高 `minHostApi`。只有它不算声明插件，仍要有 entry、Lua 脚本或别的声明。
 
 ## 新建项目模板（宿主 API 8）
 
@@ -1217,6 +1523,7 @@ context.registerProjectTemplate(ProjectTemplate.builder("com.example.hello:demo"
         "command": "zig",                     // 必填，程序名
         "name": "Zig",                        // 可选，显示名
         "version": "zig version",             // 可选，输出版本号的命令；默认 <command> --version
+        "requireVersionSuccess": false,       // 可选，true 时 version 非零退出视为未安装（如检测 Python 模块）；旧宿主只查 PATH
         "min": "0.13",                        // 可选，最低版本
         "optional": false,                    // 可选：true 时没装也不拦着运行
         "install": {                          // 可选：各种终端环境里的安装命令，写法同“清单声明的语言服务器”的 install
@@ -1762,7 +2069,7 @@ if aide.hasFeature("gotoProvider") then
   }
 end
 
--- 构建步骤：phase 是 before_build / after_source_generation / after_compile / after_package
+-- 构建步骤：phase 使用上面“可用阶段”表中的稳定 id
 aide.buildTask {
   id = "com.example.lua.check",
   phase = "after_compile",
@@ -1840,6 +2147,7 @@ jar 的 MANIFEST 里 `Host-Api-Version` 是它对应的宿主 API 版本，清�
 javac --release 11 -cp android.jar;aide-plugin-api-<版本>.jar;commonmark-0.24.0.jar -d classes src/**/*.java
 d8 --min-api 26 --lib android.jar --classpath aide-plugin-api-<版本>.jar --output out classes/**/*.class
 # 把 aide-plugin.json 与 out/classes.dex 打进 zip，扩展名改为 .aplug
+# 只带 class 时不用 d8：jar --create --file classes.jar -C classes . ，把 classes.jar 打进去
 ```
 
 用 Gradle 时把它声明为 `compileOnly files("libs/aide-plugin-api-<版本>.jar")`。示例的构建脚本也用这个 jar：

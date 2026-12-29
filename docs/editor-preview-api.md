@@ -21,6 +21,7 @@
 | `builtin.table`（`editorpreview/table`） | `.csv`、`.tsv` | 表格：编辑单元格、增删行列、查找，按原分隔符与引号写回 |
 | `builtin.data-tree`（`editorpreview/data`） | `.json`、`.jsonc`、`.yaml`/`.yml`、`.toml`、`.properties` | 结构树：就地改值、改键、增删条目，只替换被改片段 |
 | `config.svg` / `config.plist` / `config.proto`（`editorpreview/config`） | `.svg`、XML `.plist`、`.proto` | SVG 渲染（无脚本、无网络）、属性列表树、proto 大纲，只读 |
+| `builtin.gradle-visual` | 当前项目的 `build.gradle(.kts)`、`settings.gradle(.kts)`、`gradle/libs.versions.toml` | `GradleVisualEditor`：点“预览”打开单独的可视化编辑页，编辑器留在代码 |
 | `builtin.compose` | 含 `@Preview` 的 `.kt` | `ComposeEditorPreview`：渲染 `@Preview` 函数，刷新在预览栏，编译错误为可折叠分组 |
 
 ## 接入一种新预览
