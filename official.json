@@ -3098,6 +3098,44 @@
    ]
   },
   {
+   "file": "io.github.aideplus.j2k-1.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.j2k-1/io.github.aideplus.j2k-1.aplug",
+   "size": 309911,
+   "sha256": "25f2946e88825cdac66f2e8dff18bf8353d9b37747cdfe87d72f499858ffe623",
+   "published": "2026-12-30T02:09:22Z",
+   "license": "AGPL-3.0; Kotlin parser and IntelliJ syntax API: Apache-2.0",
+   "notes": "First release. Tested on an emulator with a test model; output from real models varies, so review every change before applying it.",
+   "access": [
+    "ai",
+    "files",
+    "edit",
+    "actions"
+   ],
+   "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4Ij4KICA8cmVjdCB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHJ4PSIxMSIgZmlsbD0iIzU4NDFiYSIvPgogIDxwYXRoIGQ9Ik05IDE2aDE0bC03IDggNyA4SDl6IiBmaWxsPSIjZTZkYmZmIi8+CiAgPHBhdGggZD0iTTI3IDEydjI0bTEyLTI0TDI4IDI0bDExIDEyIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=",
+   "manifest": {
+    "id": "io.github.aideplus.j2k",
+    "name": "AI to Kotlin",
+    "names": {
+     "zh-CN": "AI 转 Kotlin",
+     "de": "Mit KI in Kotlin umwandeln",
+     "pt": "Converter para Kotlin com IA"
+    },
+    "version": "1.0",
+    "versionCode": 1,
+    "icon": "icon.svg",
+    "author": "AIDE+",
+    "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus",
+    "description": "Convert Java files or folders to Kotlin with your AI model. Review changes before applying and optionally preserve Git history.",
+    "descriptions": {
+     "zh-CN": "用设置好的模型把 Java 文件或文件夹转成 Kotlin。先预览，再应用，可保留 Git 历史。",
+     "de": "Java-Dateien oder Ordner mit dem eigenen KI-Modell in Kotlin umwandeln. Änderungen vorab prüfen und optional den Git-Verlauf behalten.",
+     "pt": "Converta arquivos ou pastas Java para Kotlin com seu modelo de IA. Revise as alterações e preserve o histórico do Git se quiser."
+    },
+    "entry": "io.github.aideplus.j2k.J2kPlugin",
+    "minHostApi": 34
+   }
+  },
+  {
    "file": "io.github.aideplus.notebook-2.aplug",
    "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.notebook-2/io.github.aideplus.notebook-2.aplug",
    "size": 43685,
@@ -3233,6 +3271,136 @@
     "files",
     "build"
    ]
+  },
+  {
+   "file": "io.github.aideplus.usbserial-1.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.usbserial-1/io.github.aideplus.usbserial-1.aplug",
+   "size": 58978,
+   "sha256": "9e42b9ff42cb4e1d14c372a2646e8184a5d9cc04e7a121d17e081ac174034551",
+   "published": "2026-12-30T02:09:33Z",
+   "license": "AGPL-3.0; usb-serial-for-android: MIT",
+   "notes": "Test version. Checked with an emulated FT232R and ESP32 only; real boards, cables and CP210x, CH34x, PL2303 or CDC chips are untested. Keep a copy of your firmware before flashing.",
+   "access": [
+    "terminal",
+    "files",
+    "actions",
+    "mcp"
+   ],
+   "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgdmlld0JveD0iMCAwIDk2IDk2Ij4NCiAgPHJlY3Qgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMjAiIGZpbGw9IiMwMDY5NWMiLz4NCiAgPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTMzIDEwaDMwdjIzSDMzek0yNSAzNmg0NnYxNXEwIDE3LTE3IDE5djE0SDQyVjcwUTI1IDY4IDI1IDUxeiIvPg0KICA8cGF0aCBmaWxsPSIjMDA2OTVjIiBkPSJNMzkgMTZoNnY5aC02ek01MSAxNmg2djloLTZ6TTMwIDQ5aDlsNS0xMCA3IDE3IDQtN2gxMXY1aC04bC04IDEyLTctMTYtMiA0SDMweiIvPg0KPC9zdmc+DQo=",
+   "manifest": {
+    "id": "io.github.aideplus.usbserial",
+    "name": "USB serial and flashing",
+    "names": {
+     "en": "USB serial and flashing",
+     "zh-CN": "USB 串口与烧录",
+     "de": "USB-Seriell und Flashen",
+     "pt": "Serial USB e gravação"
+    },
+    "version": "0.1.0",
+    "versionCode": 1,
+    "author": "AIDE+",
+    "description": "Monitor USB serial ports and flash ESP32, Uno/Nano or STM32 boards.",
+    "descriptions": {
+     "en": "Monitor USB serial ports and flash ESP32, Uno/Nano or STM32 boards.",
+     "zh-CN": "查看串口消息，把固件写入 ESP32、Uno、Nano 或 STM32 开发板。",
+     "de": "Serielle USB-Ports überwachen und ESP32, Uno/Nano oder STM32 flashen.",
+     "pt": "Monitore portas seriais USB e grave placas ESP32, Uno/Nano ou STM32."
+    },
+    "entry": "io.github.greglee.usb.UsbPlugin",
+    "minHostApi": 27,
+    "icon": "icon.svg",
+    "settings": [
+     {
+      "key": "baud",
+      "type": "number",
+      "min": 300,
+      "max": 2000000,
+      "default": 115200,
+      "title": {
+       "en": "Monitor baud rate",
+       "zh-CN": "串口监视器波特率",
+       "de": "Baudrate des Monitors",
+       "pt": "Taxa do monitor"
+      }
+     },
+     {
+      "key": "flashBaud",
+      "type": "number",
+      "min": 9600,
+      "max": 2000000,
+      "default": 115200,
+      "title": {
+       "en": "Flashing baud rate",
+       "zh-CN": "烧录波特率",
+       "de": "Baudrate beim Flashen",
+       "pt": "Taxa de gravação"
+      },
+      "summary": {
+       "en": "Old Nano: 57600",
+       "zh-CN": "旧版 Nano 请填 57600。",
+       "de": "Alter Nano: 57600",
+       "pt": "Nano antigo: 57600"
+      }
+     },
+     {
+      "key": "chip",
+      "type": "enum",
+      "default": "auto",
+      "title": {
+       "en": "Chip",
+       "zh-CN": "芯片类型",
+       "de": "Chip",
+       "pt": "Chip"
+      },
+      "options": [
+       {
+        "value": "auto",
+        "title": {
+         "en": "Auto",
+         "zh-CN": "自动",
+         "de": "Automatisch",
+         "pt": "Automático"
+        }
+       },
+       "esp32",
+       "esp32s2",
+       "esp32s3",
+       "esp32c3",
+       "esp32c6",
+       {
+        "value": "avr",
+        "title": "Uno / Nano (ATmega328P)"
+       },
+       {
+        "value": "stm32",
+        "title": "STM32F1 (0x410)"
+       }
+      ]
+     },
+     {
+      "key": "offset",
+      "type": "string",
+      "default": "0x10000",
+      "title": {
+       "en": "Single .bin address",
+       "zh-CN": "单个 .bin 文件的写入地址",
+       "de": "Adresse für einzelne .bin",
+       "pt": "Endereço do .bin avulso"
+      }
+     },
+     {
+      "key": "trace",
+      "type": "boolean",
+      "default": false,
+      "title": {
+       "en": "Record transfer sizes for diagnostics",
+       "zh-CN": "记录烧录时的收发字节数，供排查问题",
+       "de": "Übertragungsgrößen protokollieren",
+       "pt": "Registrar tamanhos das transferências"
+      }
+     }
+    ]
+   }
   },
   {
    "file": "io.github.aideplus.ssh-16.aplug",
@@ -3501,6 +3669,324 @@
     "clipboard",
     "actions"
    ]
+  },
+  {
+   "file": "io.github.aideplus.mcu-1.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.mcu-1/io.github.aideplus.mcu-1.aplug",
+   "size": 13642,
+   "sha256": "b2085539af17f5d5a35cfb80e2e73f6da8cce3cf6dbfa91b68ef8f0d7c2ea462",
+   "published": "2026-12-30T02:09:26Z",
+   "license": "AGPL-3.0; Material Symbols icon: Apache-2.0",
+   "notes": "Test version. Installing the tools and compiling were checked in Ubuntu 24.04 on a computer; the terminal environments on phones, and ESP32 on arm64, are untested.",
+   "access": [
+    "server",
+    "terminal"
+   ],
+   "icon": "data:image/svg+xml;base64,PCEtLSBNYXRlcmlhbCBTeW1ib2xzOiBkZXZlbG9wZXJfYm9hcmQgKEdvb2dsZSwgQXBhY2hlLTIuMCkgLS0+CjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNDggNDgiPjxjbGlwUGF0aCBpZD0idCI+PHBhdGggZD0iTTEwIDBIMzhBMTAgMTAgMCAwIDEgNDggMTBWMzhBMTAgMTAgMCAwIDEgMzggNDhIMTBBMTAgMTAgMCAwIDEgMCAzOFYxMEExMCAxMCAwIDAgMSAxMCAwWiIvPjwvY2xpcFBhdGg+PGcgY2xpcC1wYXRoPSJ1cmwoI3QpIj48cGF0aCBmaWxsPSIjMDA4NzhGIiBkPSJNMCAwSDQ4VjQ4SDBaIi8+PHBhdGggZmlsbD0iI0ZGRkZGRiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOC4xNiAzOS44NCkgc2NhbGUoMC4wMzMpIiBkPSJNMTYwIC0xMjBxLTMzIDAgLTU2LjUgLTIzLjVUODAgLTIwMHYtNTYwcTAgLTMzIDIzLjUgLTU2LjVUMTYwIC04NDBoNTYwcTMzIDAgNTYuNSAyMy41VDgwMCAtNzYwdjgwaDgwdjgwaC04MHY4MGg4MHY4MGgtODB2ODBoODB2ODBoLTgwdjgwcTAgMzMgLTIzLjUgNTYuNVQ3MjAgLTEyMEgxNjBabTgwIC0xNjBoMjAwdi0xNjBIMjQwdjE2MFptMjQwIC0yODBoMTYwdi0xMjBINDgwdjEyMFptLTI0MCA4MGgyMDB2LTIwMEgyNDB2MjAwWm0yNDAgMjAwaDE2MHYtMjQwSDQ4MHYyNDBaIi8+PC9nPjwvc3ZnPgo=",
+   "manifest": {
+    "id": "io.github.aideplus.mcu",
+    "name": "MCU Development",
+    "names": {
+     "zh-CN": "单片机开发",
+     "de": "Mikrocontroller-Entwicklung",
+     "pt": "Desenvolvimento de MCU"
+    },
+    "version": "1.0",
+    "versionCode": 1,
+    "icon": "icon.svg",
+    "author": "AIDE+",
+    "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus",
+    "description": "Write and compile Arduino, ESP32 and STM32 firmware in the Linux terminal environment using arduino-cli. Folders with sketch.yaml or .ino files open as Arduino projects: Run compiles firmware into build/ and installs missing board cores before the first build. Includes ESP32 (with S3/C3 profiles), Arduino Uno and STM32 Blue Pill templates, .ino syntax highlighting, and optional code completion via arduino-language-server + clangd. Install the separate “USB Serial & Flash” plugin (io.github.aideplus.usbserial) to flash firmware over USB.",
+    "descriptions": {
+     "zh-CN": "在终端 Linux 环境里用 arduino-cli 编写和编译 ESP32、Arduino 与 STM32 固件。带 sketch.yaml 或 .ino 文件的目录会自动识别为单片机项目：点“运行”就会编译，把固件放到 build/ 目录，首次编译还会自动下载缺的板子支持包。自带 ESP32（可切换 S3/C3）、Arduino Uno 和 STM32 Blue Pill 三个点灯加串口模板，支持 .ino 语法高亮与可选的 arduino-language-server 代码补全。编译好之后，安装“USB 串口与烧录”插件即可把固件写进开发板。",
+     "de": "Schreibt und kompiliert Arduino-, ESP32- und STM32-Firmware mit arduino-cli in der Linux-Terminalumgebung. Ordner mit sketch.yaml oder .ino-Dateien öffnen sich als Arduino-Projekte: Ausführen kompiliert die Firmware nach build/ und installiert fehlende Board-Pakete vor dem ersten Build. Enthält Vorlagen für ESP32 (mit S3/C3-Profilen), Arduino Uno und STM32 Blue Pill, .ino-Syntaxhervorhebung sowie optionale Code-Vervollständigung über arduino-language-server und clangd. Zum Flashen über USB das separate Plugin „USB Serial & Flash“ (io.github.aideplus.usbserial) installieren.",
+     "pt": "Escreva e compile firmware para Arduino, ESP32 e STM32 no ambiente de terminal Linux com arduino-cli. Pastas com sketch.yaml ou arquivos .ino abrem como projetos Arduino: Executar compila o firmware em build/ e instala automaticamente os pacotes de placa que faltarem antes da primeira compilação. Inclui modelos para ESP32 (com perfis S3/C3), Arduino Uno e STM32 Blue Pill, destaque de sintaxe .ino e conclusão de código opcional com arduino-language-server e clangd. Para gravar na placa por USB, instale também o plugin “USB Serial & Flash” (io.github.aideplus.usbserial)."
+    },
+    "minHostApi": 18,
+    "languages": [
+     {
+      "id": "arduino",
+      "name": "Arduino",
+      "extensions": [
+       "ino"
+      ],
+      "lineComments": [
+       "//"
+      ],
+      "blockComment": [
+       "/*",
+       "*/"
+      ],
+      "nestedBlockComments": false,
+      "strings": [
+       "\"",
+       "'"
+      ],
+      "multilineStrings": false,
+      "escape": "\\",
+      "keywords": "alignas alignof auto break case catch class const constexpr const_cast continue default delete do dynamic_cast else enum explicit export extern false for friend goto if inline mutable namespace new noexcept nullptr operator private protected public register reinterpret_cast return sizeof static static_assert static_cast struct switch template this throw true try typedef typeid typename union unsigned using virtual volatile while #include #define #undef #ifdef #ifndef #if #elif #else #endif #pragma",
+      "types": "void bool boolean byte char short int long float double word String size_t int8_t int16_t int32_t int64_t uint8_t uint16_t uint32_t uint64_t HardwareSerial Stream Print IPAddress PinStatus HIGH LOW INPUT OUTPUT INPUT_PULLUP INPUT_PULLDOWN LED_BUILTIN Serial Serial1 Serial2",
+      "numbers": true,
+      "caseSensitive": true
+     }
+    ],
+    "editing": [
+     {
+      "id": "arduino",
+      "name": "Arduino",
+      "extensions": [
+       "ino"
+      ],
+      "indent": 2,
+      "tabs": false,
+      "pairs": [
+       "()",
+       "[]",
+       "{}",
+       "\"\"",
+       "''"
+      ],
+      "increaseIndent": "\\{\\s*$",
+      "decreaseIndent": [
+       {
+        "typed": "^\\s*\\}",
+        "partner": "\\{\\s*$"
+       }
+      ],
+      "docComments": [
+       "///",
+       "*"
+      ],
+      "callParentheses": true
+     }
+    ],
+    "fileIcons": [
+     {
+      "extensions": [
+       "ino"
+      ],
+      "label": "INO",
+      "color": "#00878F"
+     },
+     {
+      "names": [
+       "sketch.yaml"
+      ],
+      "label": "MCU",
+      "color": "#00878F",
+      "projectTypes": [
+       "arduino"
+      ]
+     }
+    ],
+    "languageServers": [
+     {
+      "id": "arduino-ls",
+      "name": "Arduino (arduino-language-server)",
+      "extensions": [
+       "ino"
+      ],
+      "languageId": "cpp",
+      "command": [
+       "aide-arduino-ls"
+      ],
+      "environment": "",
+      "rootMarkers": [
+       "sketch.yaml"
+      ],
+      "handshakeTimeoutMs": 60000,
+      "install": {
+       "apt": [
+        "apt-get update",
+        "apt-get install -y --no-install-recommends curl ca-certificates tar clangd",
+        "if ! command -v arduino-cli >/dev/null 2>&1; then case \"$(uname -m)\" in aarch64|arm64) A=ARM64; S=99d1399218d0ff6979356c922a90758829537ca69835dc0cd85244cf6bb985c6;; x86_64|amd64) A=64bit; S=dfc19ec8da960ac5ab8b527a8964ce1ba9252b29bf025971c496efc3294f24c4;; *) echo \"Unsupported arch: $(uname -m)\" >&2; exit 1;; esac; curl -fL --retry 3 -o /tmp/arduino-cli.tar.gz \"https://github.com/arduino/arduino-cli/releases/download/v1.6.1/arduino-cli_1.6.1_Linux_${A}.tar.gz\" && echo \"$S  /tmp/arduino-cli.tar.gz\" | sha256sum -c - && tar -xzf /tmp/arduino-cli.tar.gz -C /usr/local/bin arduino-cli && chmod 755 /usr/local/bin/arduino-cli && rm -f /tmp/arduino-cli.tar.gz; fi",
+        "case \"$(uname -m)\" in aarch64|arm64) A=ARM64; S=8da0ae4b94efda24a17d3c3c271ae004cb590f6de634981bfe48e4f506ad60d5;; x86_64|amd64) A=64bit; S=a9586965f951ffe8d2c366fb0206a1fa672bec5f3b38f2a3883fcf3abada6a2e;; *) echo \"Unsupported arch: $(uname -m)\" >&2; exit 1;; esac; curl -fL --retry 3 -o /tmp/arduino-ls.tar.gz \"https://github.com/arduino/arduino-language-server/releases/download/0.7.7/arduino-language-server_0.7.7_Linux_${A}.tar.gz\" && echo \"$S  /tmp/arduino-ls.tar.gz\" | sha256sum -c - && tar -xzf /tmp/arduino-ls.tar.gz -C /usr/local/bin arduino-language-server && chmod 755 /usr/local/bin/arduino-language-server && rm -f /tmp/arduino-ls.tar.gz",
+        "printf '%s\\n' '#!/bin/sh' 'set -eu' 'cli=$(command -v arduino-cli) || { echo \"arduino-cli not found\" >&2; exit 1; }' 'cd_bin=$(command -v clangd) || { echo \"clangd not found\" >&2; exit 1; }' 'cfg=\"$HOME/.arduino15/arduino-cli.yaml\"' 'if [ ! -f \"$cfg\" ]; then \"$cli\" config init >/dev/null 2>&1 || true; fi' 'if [ -f \"$PWD/sketch.yaml\" ]; then exec arduino-language-server -clangd \"$cd_bin\" -cli \"$cli\" -cli-config \"$cfg\" \"$@\"; fi' 'exec arduino-language-server -clangd \"$cd_bin\" -cli \"$cli\" -cli-config \"$cfg\" -fqbn arduino:avr:uno \"$@\"' > /usr/local/bin/aide-arduino-ls",
+        "chmod 755 /usr/local/bin/aide-arduino-ls"
+       ],
+       "pacman": [
+        "pacman -Sy --noconfirm --needed curl ca-certificates tar clang",
+        "if ! command -v arduino-cli >/dev/null 2>&1; then case \"$(uname -m)\" in aarch64|arm64) A=ARM64; S=99d1399218d0ff6979356c922a90758829537ca69835dc0cd85244cf6bb985c6;; x86_64|amd64) A=64bit; S=dfc19ec8da960ac5ab8b527a8964ce1ba9252b29bf025971c496efc3294f24c4;; *) echo \"Unsupported arch: $(uname -m)\" >&2; exit 1;; esac; curl -fL --retry 3 -o /tmp/arduino-cli.tar.gz \"https://github.com/arduino/arduino-cli/releases/download/v1.6.1/arduino-cli_1.6.1_Linux_${A}.tar.gz\" && echo \"$S  /tmp/arduino-cli.tar.gz\" | sha256sum -c - && tar -xzf /tmp/arduino-cli.tar.gz -C /usr/local/bin arduino-cli && chmod 755 /usr/local/bin/arduino-cli && rm -f /tmp/arduino-cli.tar.gz; fi",
+        "case \"$(uname -m)\" in aarch64|arm64) A=ARM64; S=8da0ae4b94efda24a17d3c3c271ae004cb590f6de634981bfe48e4f506ad60d5;; x86_64|amd64) A=64bit; S=a9586965f951ffe8d2c366fb0206a1fa672bec5f3b38f2a3883fcf3abada6a2e;; *) echo \"Unsupported arch: $(uname -m)\" >&2; exit 1;; esac; curl -fL --retry 3 -o /tmp/arduino-ls.tar.gz \"https://github.com/arduino/arduino-language-server/releases/download/0.7.7/arduino-language-server_0.7.7_Linux_${A}.tar.gz\" && echo \"$S  /tmp/arduino-ls.tar.gz\" | sha256sum -c - && tar -xzf /tmp/arduino-ls.tar.gz -C /usr/local/bin arduino-language-server && chmod 755 /usr/local/bin/arduino-language-server && rm -f /tmp/arduino-ls.tar.gz",
+        "printf '%s\\n' '#!/bin/sh' 'set -eu' 'cli=$(command -v arduino-cli) || { echo \"arduino-cli not found\" >&2; exit 1; }' 'cd_bin=$(command -v clangd) || { echo \"clangd not found\" >&2; exit 1; }' 'cfg=\"$HOME/.arduino15/arduino-cli.yaml\"' 'if [ ! -f \"$cfg\" ]; then \"$cli\" config init >/dev/null 2>&1 || true; fi' 'if [ -f \"$PWD/sketch.yaml\" ]; then exec arduino-language-server -clangd \"$cd_bin\" -cli \"$cli\" -cli-config \"$cfg\" \"$@\"; fi' 'exec arduino-language-server -clangd \"$cd_bin\" -cli \"$cli\" -cli-config \"$cfg\" -fqbn arduino:avr:uno \"$@\"' > /usr/local/bin/aide-arduino-ls",
+        "chmod 755 /usr/local/bin/aide-arduino-ls"
+       ]
+      },
+      "uninstall": {
+       "apt": [
+        "rm -f /usr/local/bin/aide-arduino-ls /usr/local/bin/arduino-language-server"
+       ],
+       "pacman": [
+        "rm -f /usr/local/bin/aide-arduino-ls /usr/local/bin/arduino-language-server"
+       ]
+      }
+     }
+    ],
+    "projectTypes": [
+     {
+      "id": "arduino",
+      "name": "Arduino",
+      "names": {
+       "zh-CN": "Arduino 单片机项目",
+       "de": "Arduino-Projekt",
+       "pt": "Projeto Arduino"
+      },
+      "files": [
+       "sketch.yaml",
+       "*.ino"
+      ],
+      "run": "aide-arduino compile",
+      "commands": [
+       {
+        "id": "install-core",
+        "title": "Install board core",
+        "titles": {
+         "zh-CN": "安装当前板子的支持包",
+         "de": "Board-Paket installieren",
+         "pt": "Instalar pacote da placa"
+        },
+        "run": "aide-arduino install-core"
+       },
+       {
+        "id": "update-index",
+        "title": "Update board index",
+        "titles": {
+         "zh-CN": "更新板卡索引",
+         "de": "Board-Index aktualisieren",
+         "pt": "Atualizar índice de placas"
+        },
+        "run": "aide-arduino update-index"
+       },
+       {
+        "id": "list-boards",
+        "title": "List installed boards",
+        "titles": {
+         "zh-CN": "列出已安装的板子",
+         "de": "Installierte Boards auflisten",
+         "pt": "Listar placas instaladas"
+        },
+        "run": "aide-arduino boards"
+       },
+       {
+        "id": "clean",
+        "title": "Clean build output",
+        "titles": {
+         "zh-CN": "清理编译产物",
+         "de": "Build-Ausgabe bereinigen",
+         "pt": "Limpar arquivos compilados"
+        },
+        "run": "aide-arduino clean"
+       }
+      ],
+      "runtimes": [
+       {
+        "command": "arduino-cli",
+        "name": "Arduino CLI",
+        "version": "command -v aide-arduino >/dev/null && arduino-cli version",
+        "requireVersionSuccess": true,
+        "min": "1.6.1",
+        "install": {
+         "apt": [
+          "apt-get update",
+          "apt-get install -y --no-install-recommends curl ca-certificates tar python3",
+          "case \"$(uname -m)\" in aarch64|arm64) A=ARM64; S=99d1399218d0ff6979356c922a90758829537ca69835dc0cd85244cf6bb985c6;; x86_64|amd64) A=64bit; S=dfc19ec8da960ac5ab8b527a8964ce1ba9252b29bf025971c496efc3294f24c4;; *) echo \"Unsupported architecture: $(uname -m). Only Linux ARM64 and x86_64 are supported.\" >&2; exit 1;; esac",
+          "curl -fL --retry 3 -o /tmp/arduino-cli.tar.gz \"https://github.com/arduino/arduino-cli/releases/download/v1.6.1/arduino-cli_1.6.1_Linux_${A}.tar.gz\"",
+          "echo \"$S  /tmp/arduino-cli.tar.gz\" | sha256sum -c -",
+          "mkdir -p /usr/local/bin && tar -xzf /tmp/arduino-cli.tar.gz -C /usr/local/bin arduino-cli && chmod 755 /usr/local/bin/arduino-cli && rm -f /tmp/arduino-cli.tar.gz",
+          "printf '%s\\n' '#!/bin/sh' 'set -eu' 'ESP_URL=\"https://espressif.github.io/arduino-esp32/package_esp32_index.json\"' 'STM_URL=\"https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json\"' 'ensure_cfg() {' '  cfg=\"$HOME/.arduino15/arduino-cli.yaml\"' '  [ -f \"$cfg\" ] || arduino-cli config init >/dev/null' '  grep -Fq \"$ESP_URL\" \"$cfg\" 2>/dev/null || arduino-cli config add board_manager.additional_urls \"$ESP_URL\" >/dev/null' '  grep -Fq \"$STM_URL\" \"$cfg\" 2>/dev/null || arduino-cli config add board_manager.additional_urls \"$STM_URL\" >/dev/null' '}' 'read_fqbn() {' '  [ -f \"$PWD/sketch.yaml\" ] || return 0' '  awk '\\''{ sub(/#.*$/, \"\"); sub(/[[:space:]]+$/, \"\") }' '    /^default_profile:[[:space:]]*/ { v=$0; sub(/^default_profile:[[:space:]]*/, \"\", v); gsub(/[\"\\047[:space:]]/, \"\", v); dp=v; next }' > /usr/local/bin/aide-arduino",
+          "printf '%s\\n' '    /^default_fqbn:[[:space:]]*/ { v=$0; sub(/^default_fqbn:[[:space:]]*/, \"\", v); gsub(/[\"\\047[:space:]]/, \"\", v); df=v; next }' '    /^profiles:[[:space:]]*$/ { in_p=1; next }' '    in_p && /^[^[:space:]]/ { in_p=0; cur=\"\" }' '    in_p && /^  [A-Za-z0-9_.-]+:[[:space:]]*$/ { cur=$1; sub(/:$/, \"\", cur); next }' '    in_p && cur!=\"\" && /^[[:space:]]+fqbn:[[:space:]]*/ { v=$0; sub(/^[[:space:]]+fqbn:[[:space:]]*/, \"\", v); gsub(/[\"\\047[:space:]]/, \"\", v); pf[cur]=v }' '    END { if (dp!=\"\" && pf[dp]!=\"\") print pf[dp]; else if (df!=\"\") print df }'\\'' \"$PWD/sketch.yaml\"' '}' 'core_of() { printf \"%s\" \"$1\" | awk -F: '\\''NF>=2 { print $1 \":\" $2 }'\\''; }' 'has_core() { arduino-cli core list 2>/dev/null | awk -v c=\"$1\" '\\''$1==c { ok=1 } END { exit !ok }'\\''; }' 'net_fail() {' '  echo \"\" >&2' >> /usr/local/bin/aide-arduino",
+          "printf '%s\\n' '  echo \"Download failed. Check your network connection or proxy, then retry.\" >&2' '  echo \"下载失败：请检查网络连接、代理设置或可用磁盘空间后重试。\" >&2' '  echo \"也可以先运行“更新板卡索引”，再运行“安装当前板子的支持包”。\" >&2' '  exit 1' '}' 'install_core() {' '  c=$1; ensure_cfg' '  echo \"==> Updating board index / 正在更新板卡索引...\"' '  arduino-cli core update-index || net_fail' '  echo \"==> Installing $c / 正在下载安装支持包 $c（首次可能较慢）...\"' '  case \"$c\" in esp32:*) echo \"ESP32 needs about 10 GB free while installing, 7 GB after / ESP32 安装时要约 10 GB 空闲空间，装好后占约 7 GB\";; esac' '  arduino-cli core install \"$c\" || net_fail' '  arduino-cli cache clean >/dev/null 2>&1 || true' '}' >> /usr/local/bin/aide-arduino",
+          "printf '%s\\n' 'run_compile() {' '  src=$1; out=$2; jobs=${AIDE_ARDUINO_JOBS:-2}' '  if [ \"$use_flag\" = 1 ]; then' '    arduino-cli compile -j \"$jobs\" -b \"$fqbn\" --output-dir \"$out\" \"$src\"' '  else' '    arduino-cli compile -j \"$jobs\" --output-dir \"$out\" \"$src\"' '  fi' '}' 'cmd=${1:-compile}' 'case \"$cmd\" in' '  compile)' '    base=$(basename \"$PWD\"); main=\"$PWD/$base.ino\"' '    if [ ! -f \"$main\" ]; then' >> /usr/local/bin/aide-arduino",
+          "printf '%s\\n' '      echo \"Arduino requires the main .ino file to match the folder name: $base.ino\" >&2' '      echo \"Arduino 要求主 .ino 文件名与项目文件夹同名：$base.ino\" >&2' '      echo \"请把你的主代码文件改名为 $base.ino 后再编译。\" >&2' '      exit 1' '    fi' '    fqbn=$(read_fqbn); use_flag=0' '    if [ -z \"$fqbn\" ]; then' '      fqbn=${AIDE_ARDUINO_FQBN:-arduino:avr:uno}; use_flag=1' '      echo \"No sketch.yaml found; using $fqbn (create sketch.yaml to pick another board).\"' '    fi' '    core=$(core_of \"$fqbn\")' '    if [ -n \"$core\" ] && ! has_core \"$core\"; then' '      echo \"Board core $core is missing; installing before first compile...\"' '      install_core \"$core\"' '    fi' '    mkdir -p \"$PWD/build\"' '    case \"$PWD\" in' '      *\" \"*)' '        stage=$(mktemp -d /tmp/aide-mcu-XXXXXX)' '        trap '\\''rm -rf \"$stage\"'\\'' EXIT INT TERM' >> /usr/local/bin/aide-arduino",
+          "printf '%s\\n' '        mkdir -p \"$stage/sketch\" \"$stage/out\"' '        for f in \"$PWD\"/*; do' '          [ -e \"$f\" ] || continue; bn=$(basename \"$f\")' '          [ \"$bn\" = \"build\" ] && continue' '          if [ \"$bn\" = \"$base.ino\" ]; then cp -p \"$f\" \"$stage/sketch/sketch.ino\"; else cp -Rp \"$f\" \"$stage/sketch/$bn\"; fi' '        done' '        run_compile \"$stage/sketch\" \"$stage/out\"' '        cp -Rf \"$stage/out\"/. \"$PWD/build/\"' '        ;;' '      *) run_compile \"$PWD\" \"$PWD/build\" ;;' '    esac' '    echo \"\"' '    echo \"==> Build outputs in build/ (flash with the USB Serial & Flash plugin):\"' '    echo \"==> 编译完成，固件已输出到 build/（请用“USB 串口与烧录”插件写入开发板）：\"' '    ls -lh \"$PWD/build\"' '    ;;' '  install-core)' '    fqbn=$(read_fqbn); [ -n \"$fqbn\" ] || fqbn=${AIDE_ARDUINO_FQBN:-arduino:avr:uno}' '    core=$(core_of \"$fqbn\")' >> /usr/local/bin/aide-arduino",
+          "printf '%s\\n' '    [ -n \"$core\" ] || { echo \"Invalid FQBN: $fqbn\" >&2; exit 1; }' '    install_core \"$core\"' '    ;;' '  update-index)' '    ensure_cfg' '    arduino-cli core update-index || net_fail' '    ;;' '  boards)' '    ensure_cfg' '    echo \"=== Installed cores / 已安装的支持包 ===\"' '    arduino-cli core list' '    echo \"\"' '    echo \"=== Available boards / 已安装的板子 ===\"' '    arduino-cli board listall' '    ;;' '  clean)' '    rm -rf \"$PWD/build\"' '    echo \"Cleaned build/ / 已清理 build/ 目录。\"' '    ;;' '  *)' '    echo \"Usage: aide-arduino {compile|install-core|update-index|boards|clean}\" >&2; exit 1' '    ;;' 'esac' >> /usr/local/bin/aide-arduino",
+          "chmod 755 /usr/local/bin/aide-arduino",
+          "arduino-cli config init >/dev/null 2>&1 || true",
+          "grep -Fq 'package_esp32_index.json' \"$HOME/.arduino15/arduino-cli.yaml\" 2>/dev/null || arduino-cli config add board_manager.additional_urls 'https://espressif.github.io/arduino-esp32/package_esp32_index.json'",
+          "grep -Fq 'package_stmicroelectronics_index.json' \"$HOME/.arduino15/arduino-cli.yaml\" 2>/dev/null || arduino-cli config add board_manager.additional_urls 'https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json'"
+         ],
+         "pacman": [
+          "pacman -Sy --noconfirm --needed curl ca-certificates tar python",
+          "case \"$(uname -m)\" in aarch64|arm64) A=ARM64; S=99d1399218d0ff6979356c922a90758829537ca69835dc0cd85244cf6bb985c6;; x86_64|amd64) A=64bit; S=dfc19ec8da960ac5ab8b527a8964ce1ba9252b29bf025971c496efc3294f24c4;; *) echo \"Unsupported architecture: $(uname -m). Only Linux ARM64 and x86_64 are supported.\" >&2; exit 1;; esac",
+          "curl -fL --retry 3 -o /tmp/arduino-cli.tar.gz \"https://github.com/arduino/arduino-cli/releases/download/v1.6.1/arduino-cli_1.6.1_Linux_${A}.tar.gz\"",
+          "echo \"$S  /tmp/arduino-cli.tar.gz\" | sha256sum -c -",
+          "mkdir -p /usr/local/bin && tar -xzf /tmp/arduino-cli.tar.gz -C /usr/local/bin arduino-cli && chmod 755 /usr/local/bin/arduino-cli && rm -f /tmp/arduino-cli.tar.gz",
+          "printf '%s\\n' '#!/bin/sh' 'set -eu' 'ESP_URL=\"https://espressif.github.io/arduino-esp32/package_esp32_index.json\"' 'STM_URL=\"https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json\"' 'ensure_cfg() {' '  cfg=\"$HOME/.arduino15/arduino-cli.yaml\"' '  [ -f \"$cfg\" ] || arduino-cli config init >/dev/null' '  grep -Fq \"$ESP_URL\" \"$cfg\" 2>/dev/null || arduino-cli config add board_manager.additional_urls \"$ESP_URL\" >/dev/null' '  grep -Fq \"$STM_URL\" \"$cfg\" 2>/dev/null || arduino-cli config add board_manager.additional_urls \"$STM_URL\" >/dev/null' '}' 'read_fqbn() {' '  [ -f \"$PWD/sketch.yaml\" ] || return 0' '  awk '\\''{ sub(/#.*$/, \"\"); sub(/[[:space:]]+$/, \"\") }' '    /^default_profile:[[:space:]]*/ { v=$0; sub(/^default_profile:[[:space:]]*/, \"\", v); gsub(/[\"\\047[:space:]]/, \"\", v); dp=v; next }' > /usr/local/bin/aide-arduino",
+          "printf '%s\\n' '    /^default_fqbn:[[:space:]]*/ { v=$0; sub(/^default_fqbn:[[:space:]]*/, \"\", v); gsub(/[\"\\047[:space:]]/, \"\", v); df=v; next }' '    /^profiles:[[:space:]]*$/ { in_p=1; next }' '    in_p && /^[^[:space:]]/ { in_p=0; cur=\"\" }' '    in_p && /^  [A-Za-z0-9_.-]+:[[:space:]]*$/ { cur=$1; sub(/:$/, \"\", cur); next }' '    in_p && cur!=\"\" && /^[[:space:]]+fqbn:[[:space:]]*/ { v=$0; sub(/^[[:space:]]+fqbn:[[:space:]]*/, \"\", v); gsub(/[\"\\047[:space:]]/, \"\", v); pf[cur]=v }' '    END { if (dp!=\"\" && pf[dp]!=\"\") print pf[dp]; else if (df!=\"\") print df }'\\'' \"$PWD/sketch.yaml\"' '}' 'core_of() { printf \"%s\" \"$1\" | awk -F: '\\''NF>=2 { print $1 \":\" $2 }'\\''; }' 'has_core() { arduino-cli core list 2>/dev/null | awk -v c=\"$1\" '\\''$1==c { ok=1 } END { exit !ok }'\\''; }' 'net_fail() {' '  echo \"\" >&2' >> /usr/local/bin/aide-arduino",
+          "printf '%s\\n' '  echo \"Download failed. Check your network connection or proxy, then retry.\" >&2' '  echo \"下载失败：请检查网络连接、代理设置或可用磁盘空间后重试。\" >&2' '  echo \"也可以先运行“更新板卡索引”，再运行“安装当前板子的支持包”。\" >&2' '  exit 1' '}' 'install_core() {' '  c=$1; ensure_cfg' '  echo \"==> Updating board index / 正在更新板卡索引...\"' '  arduino-cli core update-index || net_fail' '  echo \"==> Installing $c / 正在下载安装支持包 $c（首次可能较慢）...\"' '  case \"$c\" in esp32:*) echo \"ESP32 needs about 10 GB free while installing, 7 GB after / ESP32 安装时要约 10 GB 空闲空间，装好后占约 7 GB\";; esac' '  arduino-cli core install \"$c\" || net_fail' '  arduino-cli cache clean >/dev/null 2>&1 || true' '}' >> /usr/local/bin/aide-arduino",
+          "printf '%s\\n' 'run_compile() {' '  src=$1; out=$2; jobs=${AIDE_ARDUINO_JOBS:-2}' '  if [ \"$use_flag\" = 1 ]; then' '    arduino-cli compile -j \"$jobs\" -b \"$fqbn\" --output-dir \"$out\" \"$src\"' '  else' '    arduino-cli compile -j \"$jobs\" --output-dir \"$out\" \"$src\"' '  fi' '}' 'cmd=${1:-compile}' 'case \"$cmd\" in' '  compile)' '    base=$(basename \"$PWD\"); main=\"$PWD/$base.ino\"' '    if [ ! -f \"$main\" ]; then' >> /usr/local/bin/aide-arduino",
+          "printf '%s\\n' '      echo \"Arduino requires the main .ino file to match the folder name: $base.ino\" >&2' '      echo \"Arduino 要求主 .ino 文件名与项目文件夹同名：$base.ino\" >&2' '      echo \"请把你的主代码文件改名为 $base.ino 后再编译。\" >&2' '      exit 1' '    fi' '    fqbn=$(read_fqbn); use_flag=0' '    if [ -z \"$fqbn\" ]; then' '      fqbn=${AIDE_ARDUINO_FQBN:-arduino:avr:uno}; use_flag=1' '      echo \"No sketch.yaml found; using $fqbn (create sketch.yaml to pick another board).\"' '    fi' '    core=$(core_of \"$fqbn\")' '    if [ -n \"$core\" ] && ! has_core \"$core\"; then' '      echo \"Board core $core is missing; installing before first compile...\"' '      install_core \"$core\"' '    fi' '    mkdir -p \"$PWD/build\"' '    case \"$PWD\" in' '      *\" \"*)' '        stage=$(mktemp -d /tmp/aide-mcu-XXXXXX)' '        trap '\\''rm -rf \"$stage\"'\\'' EXIT INT TERM' >> /usr/local/bin/aide-arduino",
+          "printf '%s\\n' '        mkdir -p \"$stage/sketch\" \"$stage/out\"' '        for f in \"$PWD\"/*; do' '          [ -e \"$f\" ] || continue; bn=$(basename \"$f\")' '          [ \"$bn\" = \"build\" ] && continue' '          if [ \"$bn\" = \"$base.ino\" ]; then cp -p \"$f\" \"$stage/sketch/sketch.ino\"; else cp -Rp \"$f\" \"$stage/sketch/$bn\"; fi' '        done' '        run_compile \"$stage/sketch\" \"$stage/out\"' '        cp -Rf \"$stage/out\"/. \"$PWD/build/\"' '        ;;' '      *) run_compile \"$PWD\" \"$PWD/build\" ;;' '    esac' '    echo \"\"' '    echo \"==> Build outputs in build/ (flash with the USB Serial & Flash plugin):\"' '    echo \"==> 编译完成，固件已输出到 build/（请用“USB 串口与烧录”插件写入开发板）：\"' '    ls -lh \"$PWD/build\"' '    ;;' '  install-core)' '    fqbn=$(read_fqbn); [ -n \"$fqbn\" ] || fqbn=${AIDE_ARDUINO_FQBN:-arduino:avr:uno}' '    core=$(core_of \"$fqbn\")' >> /usr/local/bin/aide-arduino",
+          "printf '%s\\n' '    [ -n \"$core\" ] || { echo \"Invalid FQBN: $fqbn\" >&2; exit 1; }' '    install_core \"$core\"' '    ;;' '  update-index)' '    ensure_cfg' '    arduino-cli core update-index || net_fail' '    ;;' '  boards)' '    ensure_cfg' '    echo \"=== Installed cores / 已安装的支持包 ===\"' '    arduino-cli core list' '    echo \"\"' '    echo \"=== Available boards / 已安装的板子 ===\"' '    arduino-cli board listall' '    ;;' '  clean)' '    rm -rf \"$PWD/build\"' '    echo \"Cleaned build/ / 已清理 build/ 目录。\"' '    ;;' '  *)' '    echo \"Usage: aide-arduino {compile|install-core|update-index|boards|clean}\" >&2; exit 1' '    ;;' 'esac' >> /usr/local/bin/aide-arduino",
+          "chmod 755 /usr/local/bin/aide-arduino",
+          "arduino-cli config init >/dev/null 2>&1 || true",
+          "grep -Fq 'package_esp32_index.json' \"$HOME/.arduino15/arduino-cli.yaml\" 2>/dev/null || arduino-cli config add board_manager.additional_urls 'https://espressif.github.io/arduino-esp32/package_esp32_index.json'",
+          "grep -Fq 'package_stmicroelectronics_index.json' \"$HOME/.arduino15/arduino-cli.yaml\" 2>/dev/null || arduino-cli config add board_manager.additional_urls 'https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json'"
+         ]
+        }
+       },
+       {
+        "command": "python3",
+        "name": "Python 3",
+        "version": "python3 --version",
+        "install": {
+         "apt": [
+          "apt-get update",
+          "apt-get install -y --no-install-recommends python3"
+         ],
+         "pacman": [
+          "pacman -Sy --noconfirm --needed python"
+         ]
+        }
+       }
+      ],
+      "ignore": [
+       "build"
+      ]
+     }
+    ],
+    "templates": [
+     {
+      "name": "ESP32 Blink & Serial",
+      "zip": "templates/esp32-blink.zip",
+      "description": "Blink the onboard LED and print serial messages on ESP32. Switch between ESP32, ESP32-S3 and ESP32-C3 in sketch.yaml. Run compiles firmware into build/.",
+      "category": "other",
+      "technology": "Arduino/ESP32",
+      "package": false,
+      "module": "",
+      "open": [
+       "sketch.yaml",
+       "README.md"
+      ]
+     },
+     {
+      "name": "Arduino Uno Blink & Serial",
+      "zip": "templates/arduino-uno-blink.zip",
+      "description": "Blink pin 13 LED and print serial messages on Arduino Uno (ATmega328P). Run compiles the .hex firmware into build/.",
+      "category": "other",
+      "technology": "Arduino/AVR",
+      "package": false,
+      "module": "",
+      "open": [
+       "sketch.yaml",
+       "README.md"
+      ]
+     },
+     {
+      "name": "STM32 Blue Pill Blink & Serial",
+      "zip": "templates/stm32-bluepill-blink.zip",
+      "description": "Blink PC13 LED and print UART serial messages on STM32F103C8T6 Blue Pill (serial download via PA9/PA10; Nucleo-F103RB profile included). Run compiles firmware into build/.",
+      "category": "other",
+      "technology": "Arduino/STM32",
+      "package": false,
+      "module": "",
+      "open": [
+       "sketch.yaml",
+       "README.md"
+      ]
+     }
+    ]
+   }
   }
  ]
 }
