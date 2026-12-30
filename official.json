@@ -602,18 +602,24 @@
    ]
   },
   {
-   "file": "io.github.aideplus.p4a-5.aplug",
-   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.p4a-5/io.github.aideplus.p4a-5.aplug",
-   "size": 11297,
-   "sha256": "0cd21538bb3de0aea87d743d5361c9611bceb2848bcb39543b90bcb0476cf1e2",
-   "published": "2026-12-29T00:53:10Z",
+   "file": "io.github.aideplus.p4a-6.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.p4a-6/io.github.aideplus.p4a-6.aplug",
+   "size": 17691,
+   "sha256": "b0d0634689242e5f87b3d1a1eb354fef5c02816d306ddf33ac9ff7f845ca59f9",
+   "published": "2026-12-30T02:20:09Z",
    "license": "AGPL-3.0; python-for-android: MIT; Kivy: MIT",
+   "access": [
+    "terminal",
+    "files",
+    "actions",
+    "mcp"
+   ],
    "icon": "data:image/svg+xml;base64,PCEtLSBNYXRlcmlhbCBTeW1ib2xzOiBhbmRyb2lkIChHb29nbGUsIEFwYWNoZS0yLjAp77yM55SxIHRvb2xzL2ljb25zL2JyYW5kX2ljb24ucHkg55Sf5oiQIC0tPgo8c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDQ4IDQ4Ij48Y2xpcFBhdGggaWQ9InQiPjxwYXRoIGQ9Ik0xMCAwSDM4QTEwIDEwIDAgMCAxIDQ4IDEwVjM4QTEwIDEwIDAgMCAxIDM4IDQ4SDEwQTEwIDEwIDAgMCAxIDAgMzhWMTBBMTAgMTAgMCAwIDEgMTAgMFoiLz48L2NsaXBQYXRoPjxnIGNsaXAtcGF0aD0idXJsKCN0KSI+PHBhdGggZmlsbD0iIzM1NkE4QSIgZD0iTTAgMEg0OFY0OEgwWiIvPjxwYXRoIGZpbGw9IiNGRkZGRkYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDguMTYgMzkuODQpIHNjYWxlKDAuMDMzKSIgZD0iTTQwIC0yNDBxMTAgLTEwNSA2NCAtMTkxdDEzOSAtMTQwbC03NyAtMTI5cS05IC0xNCAtNC41IC0zMHQxOC41IC0yNHExNCAtOSAzMCAtNXQyNCAxOGw4MCAxMzNxMzggLTE2IDc5LjUgLTI0dDg2LjUgLThxNDUgMCA4Ni41IDh0NzkuNSAyNGw4MCAtMTMzcTggLTE0IDI0IC0xOHQzMCA1cTE0IDggMTggMjR0LTQgMzBsLTc3IDEyOXE4NSA1NCAxMzkgMTQwdDY0IDE5MUg0MFptNjgwLjUgLTE1MS41UTcyMiAtNDA5IDcxMSAtNDI2dC0yNyAtMjJxLTE2IC01IC0yOSA0dC0xNSAyNnEtMiAxNyA5IDM0dDI3LjUgMjIuNVE2OTMgLTM1NiA3MDYgLTM2NXQxNC41IC0yNi41Wk0yODQgLTM2MnExNiAtNSAyNyAtMjJ0OS41IC0zNC41UTMxOSAtNDM2IDMwNiAtNDQ1dC0yOS41IC0zLjVRMjYwIC00NDMgMjQ5IC00MjZ0LTkgMzRxMiAxNyAxNSAyNnQyOSA0WiIvPjwvZz48L3N2Zz4K",
    "manifest": {
     "id": "io.github.aideplus.p4a",
     "name": "Python for Android",
-    "version": "1.4",
-    "versionCode": 5,
+    "version": "1.5",
+    "versionCode": 6,
     "icon": "icon.svg",
     "author": "AIDE+",
     "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus",
@@ -728,11 +734,7 @@
      }
     ],
     "minHostApi": 27
-   },
-   "access": [
-    "terminal",
-    "mcp"
-   ]
+   }
   },
   {
    "file": "io.github.aideplus.go-4.aplug",
