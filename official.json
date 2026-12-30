@@ -189,7 +189,10 @@
      }
     ],
     "minHostApi": 29
-   }
+   },
+   "access": [
+    "server"
+   ]
   },
   {
    "file": "io.github.aideplus.python-2.aplug",
@@ -362,7 +365,10 @@
      }
     ],
     "minHostApi": 11
-   }
+   },
+   "access": [
+    "server"
+   ]
   },
   {
    "file": "io.github.aideplus.aidl-1.aplug",
@@ -388,7 +394,19 @@
     },
     "entry": "io.github.aideplus.aidl.AidlPlugin",
     "minHostApi": 27
-   }
+   },
+   "languages": [
+    {
+     "name": "AIDL",
+     "files": [
+      "*.aidl"
+     ]
+    }
+   ],
+   "access": [
+    "files",
+    "editor"
+   ]
   },
   {
    "file": "io.github.aideplus.smali-1.aplug",
@@ -414,7 +432,19 @@
     },
     "entry": "io.github.aideplus.smali.SmaliPlugin",
     "minHostApi": 27
-   }
+   },
+   "languages": [
+    {
+     "name": "Smali",
+     "files": [
+      "*.smali"
+     ]
+    }
+   ],
+   "access": [
+    "files",
+    "editor"
+   ]
   },
   {
    "file": "io.github.aideplus.cmake-1.aplug",
@@ -440,7 +470,20 @@
     },
     "entry": "io.github.aideplus.cmake.CMakePlugin",
     "minHostApi": 27
-   }
+   },
+   "languages": [
+    {
+     "name": "CMake",
+     "files": [
+      "CMakeLists.txt",
+      "*.cmake"
+     ]
+    }
+   ],
+   "access": [
+    "files",
+    "editor"
+   ]
   },
   {
    "file": "io.github.aideplus.markdown-1.aplug",
@@ -466,7 +509,20 @@
     },
     "entry": "io.github.aideplus.markdown.MarkdownPlugin",
     "minHostApi": 27
-   }
+   },
+   "languages": [
+    {
+     "name": "Markdown",
+     "files": [
+      "*.md",
+      "*.markdown"
+     ]
+    }
+   ],
+   "access": [
+    "files",
+    "editor"
+   ]
   },
   {
    "file": "io.github.aideplus.sql-1.aplug",
@@ -492,7 +548,19 @@
     },
     "entry": "io.github.aideplus.sql.SqlPlugin",
     "minHostApi": 27
-   }
+   },
+   "languages": [
+    {
+     "name": "SQL",
+     "files": [
+      "*.sql"
+     ]
+    }
+   ],
+   "access": [
+    "files",
+    "editor"
+   ]
   },
   {
    "file": "io.github.aideplus.diff-1.aplug",
@@ -518,7 +586,20 @@
     },
     "entry": "io.github.aideplus.diff.DiffPlugin",
     "minHostApi": 27
-   }
+   },
+   "languages": [
+    {
+     "name": "Diff",
+     "files": [
+      "*.diff",
+      "*.patch"
+     ]
+    }
+   ],
+   "access": [
+    "files",
+    "editor"
+   ]
   },
   {
    "file": "io.github.aideplus.p4a-5.aplug",
@@ -647,7 +728,11 @@
      }
     ],
     "minHostApi": 27
-   }
+   },
+   "access": [
+    "terminal",
+    "mcp"
+   ]
   },
   {
    "file": "io.github.aideplus.go-4.aplug",
@@ -818,7 +903,10 @@
      }
     ],
     "minHostApi": 11
-   }
+   },
+   "access": [
+    "server"
+   ]
   },
   {
    "file": "io.github.aideplus.rust-2.aplug",
@@ -914,7 +1002,10 @@
      }
     ],
     "minHostApi": 11
-   }
+   },
+   "access": [
+    "server"
+   ]
   },
   {
    "file": "io.github.aideplus.php-3.aplug",
@@ -1022,7 +1113,10 @@
      }
     ],
     "minHostApi": 9
-   }
+   },
+   "access": [
+    "server"
+   ]
   },
   {
    "file": "io.github.aideplus.dart-4.aplug",
@@ -1118,7 +1212,10 @@
      }
     ],
     "minHostApi": 9
-   }
+   },
+   "access": [
+    "server"
+   ]
   },
   {
    "file": "io.github.aideplus.swift-1.aplug",
@@ -1226,7 +1323,10 @@
      }
     ],
     "minHostApi": 11
-   }
+   },
+   "access": [
+    "server"
+   ]
   },
   {
    "file": "io.github.aideplus.ruby-1.aplug",
@@ -1387,7 +1487,11 @@
       ]
      }
     ]
-   }
+   },
+   "access": [
+    "server",
+    "terminal"
+   ]
   },
   {
    "file": "io.github.aideplus.shell-1.aplug",
@@ -1603,7 +1707,11 @@
       ]
      }
     ]
-   }
+   },
+   "access": [
+    "server",
+    "terminal"
+   ]
   },
   {
    "file": "io.github.aideplus.yaml-1.aplug",
@@ -1737,7 +1845,10 @@
       "lspTarget": "configuration"
      }
     ]
-   }
+   },
+   "access": [
+    "server"
+   ]
   },
   {
    "file": "io.github.aideplus.toml-1.aplug",
@@ -1763,7 +1874,19 @@
     },
     "entry": "io.github.aideplus.toml.TomlPlugin",
     "minHostApi": 27
-   }
+   },
+   "languages": [
+    {
+     "name": "TOML",
+     "files": [
+      "*.toml"
+     ]
+    }
+   ],
+   "access": [
+    "files",
+    "editor"
+   ]
   },
   {
    "file": "io.github.aideplus.lua-5.aplug",
@@ -2024,7 +2147,16 @@
      }
     ],
     "minHostApi": 16
-   }
+   },
+   "access": [
+    "process",
+    "server",
+    "terminal",
+    "files",
+    "build",
+    "editor",
+    "actions"
+   ]
   },
   {
    "file": "io.github.aideplus.proguard-1.aplug",
@@ -2050,7 +2182,21 @@
     },
     "entry": "io.github.aideplus.proguard.ProguardPlugin",
     "minHostApi": 27
-   }
+   },
+   "languages": [
+    {
+     "name": "ProGuard",
+     "files": [
+      "*.pro",
+      "proguard*.txt",
+      "proguard.cfg"
+     ]
+    }
+   ],
+   "access": [
+    "files",
+    "editor"
+   ]
   },
   {
    "file": "io.github.aideplus.javac-1.aplug",
@@ -2076,7 +2222,12 @@
     },
     "entry": "io.github.aideplus.javac.JavacPlugin",
     "minHostApi": 16
-   }
+   },
+   "access": [
+    "files",
+    "code",
+    "build"
+   ]
   },
   {
    "file": "io.github.aideplus.bundle-3.aplug",
@@ -2227,7 +2378,12 @@
       }
      }
     ]
-   }
+   },
+   "access": [
+    "process",
+    "files",
+    "build"
+   ]
   },
   {
    "file": "io.github.aideplus.aboutlibraries-2.aplug",
@@ -2253,7 +2409,12 @@
     },
     "entry": "io.github.aideplus.aboutlibraries.AboutLibrariesPlugin",
     "minHostApi": 27
-   }
+   },
+   "access": [
+    "files",
+    "build",
+    "mcp"
+   ]
   },
   {
    "file": "io.github.aideplus.radare2-3.aplug",
@@ -2280,7 +2441,15 @@
     },
     "entry": "io.github.aideplus.radare2.Radare2Plugin",
     "minHostApi": 25
-   }
+   },
+   "access": [
+    "process",
+    "terminal",
+    "files",
+    "preview",
+    "actions",
+    "mcp"
+   ]
   },
   {
    "file": "io.github.aideplus.mermaid-4.aplug",
@@ -2317,7 +2486,12 @@
      "entry": "io.github.aideplus.mermaid.MermaidDesktop",
      "api": 2
     }
-   }
+   },
+   "access": [
+    "files",
+    "preview",
+    "mcp"
+   ]
   },
   {
    "file": "io.github.aideplus.texttools-1.aplug",
@@ -2348,7 +2522,10 @@
     },
     "lua": "main.lua",
     "minHostApi": 23
-   }
+   },
+   "access": [
+    "editor"
+   ]
   },
   {
    "file": "io.github.aideplus.format-1.aplug",
@@ -2374,7 +2551,11 @@
     },
     "entry": "io.github.aideplus.format.FormatPlugin",
     "minHostApi": 27
-   }
+   },
+   "access": [
+    "files",
+    "editor"
+   ]
   },
   {
    "file": "io.github.aideplus.todo-1.aplug",
@@ -2424,7 +2605,12 @@
     ],
     "entry": "io.github.aideplus.todo.TodoPlugin",
     "minHostApi": 27
-   }
+   },
+   "access": [
+    "files",
+    "actions",
+    "mcp"
+   ]
   },
   {
    "file": "io.github.aideplus.props-1.aplug",
@@ -2450,7 +2636,11 @@
     },
     "entry": "io.github.aideplus.props.PropertiesPlugin",
     "minHostApi": 27
-   }
+   },
+   "access": [
+    "files",
+    "editor"
+   ]
   },
   {
    "file": "io.github.aideplus.stringfog-1.aplug",
@@ -2476,7 +2666,11 @@
      "de": "Verschleiert Zeichenfolgen vor D8 oder R8. Die Konfiguration steht in den Moduleigenschaften unter Build-Funktionen.",
      "pt": "Ofusca constantes de texto antes do D8 ou R8. Configure nas propriedades do módulo, nas opções de compilação."
     }
-   }
+   },
+   "access": [
+    "files",
+    "code"
+   ]
   },
   {
    "file": "io.github.aideplus.blackobfuscator-1.aplug",
@@ -2502,7 +2696,13 @@
      "de": "Verschleiert den DEX-Kontrollfluss vor dem Signieren. Kombinierbar mit StringFog und einem VM- oder Shell-Plugin.",
      "pt": "Ofusca o fluxo de controlo do DEX antes da assinatura. Pode ser combinado com o StringFog e um plugin de VM ou encapsulamento."
     }
-   }
+   },
+   "access": [
+    "network",
+    "files",
+    "code",
+    "reflection"
+   ]
   },
   {
    "file": "io.github.aideplus.dexvmp-1.aplug",
@@ -2528,7 +2728,13 @@
      "de": "Virtualisiert ausgewählte DEX-Methoden mit dem konfigurierten Android-NDK. Nicht gleichzeitig mit DPT Shell oder Arkjiagu aktivierbar.",
      "pt": "Virtualiza os métodos DEX selecionados com o NDK Android configurado. Não pode ser ativado com o DPT Shell ou o Arkjiagu."
     }
-   }
+   },
+   "access": [
+    "network",
+    "files",
+    "code",
+    "reflection"
+   ]
   },
   {
    "file": "io.github.aideplus.dptshell-1.aplug",
@@ -2554,7 +2760,13 @@
      "de": "Wendet DPT Shell v2.21.0 vor dem Signieren auf die APK an. Nicht gleichzeitig mit DexVMP oder Arkjiagu aktivierbar.",
      "pt": "Aplica o DPT Shell v2.21.0 ao APK antes da assinatura. Não pode ser ativado com o DexVMP ou o Arkjiagu."
     }
-   }
+   },
+   "access": [
+    "network",
+    "files",
+    "code",
+    "reflection"
+   ]
   },
   {
    "file": "io.github.aideplus.arkjiagu-1.aplug",
@@ -2579,7 +2791,13 @@
      "de": "Experimentelle Arkjiagu-Shell für APKs ab minSdk 26. Nicht gleichzeitig mit DexVMP oder DPT Shell aktivierbar. APK-Start vor der Verwendung prüfen.",
      "pt": "Encapsulamento experimental Arkjiagu para APKs com minSdk 26 ou superior. Incompatível com DexVMP e DPT Shell. Teste o arranque do APK antes da utilização."
     }
-   }
+   },
+   "access": [
+    "network",
+    "files",
+    "code",
+    "reflection"
+   ]
   },
   {
    "file": "io.github.aideplus.pdf-3.aplug",
@@ -2628,7 +2846,11 @@
       }
      ]
     }
-   }
+   },
+   "access": [
+    "files",
+    "preview"
+   ]
   },
   {
    "file": "io.github.aideplus.sqlite-2.aplug",
@@ -2664,7 +2886,11 @@
       }
      ]
     }
-   }
+   },
+   "access": [
+    "files",
+    "preview"
+   ]
   },
   {
    "file": "io.github.aideplus.media-3.aplug",
@@ -2695,7 +2921,11 @@
      "entry": "io.github.aideplus.media.MediaDesktop",
      "api": 2
     }
-   }
+   },
+   "access": [
+    "files",
+    "preview"
+   ]
   },
   {
    "file": "io.github.aideplus.binaryplist-2.aplug",
@@ -2725,7 +2955,11 @@
     "desktop": {
      "entry": "io.github.aideplus.bplist.BinaryPlistDesktop"
     }
-   }
+   },
+   "access": [
+    "files",
+    "preview"
+   ]
   },
   {
    "file": "io.github.aideplus.certificate-2.aplug",
@@ -2755,7 +2989,11 @@
      "entry": "io.github.aideplus.certificate.CertificateDesktop",
      "api": 2
     }
-   }
+   },
+   "access": [
+    "files",
+    "preview"
+   ]
   },
   {
    "file": "io.github.aideplus.csv-2.aplug",
@@ -2785,7 +3023,11 @@
      "entry": "io.github.aideplus.csv.CsvDesktop",
      "api": 2
     }
-   }
+   },
+   "access": [
+    "files",
+    "preview"
+   ]
   },
   {
    "file": "io.github.aideplus.json-2.aplug",
@@ -2815,7 +3057,11 @@
      "entry": "io.github.aideplus.json.JsonDesktop",
      "api": 2
     }
-   }
+   },
+   "access": [
+    "files",
+    "preview"
+   ]
   },
   {
    "file": "io.github.aideplus.font-2.aplug",
@@ -2845,7 +3091,11 @@
      "entry": "io.github.aideplus.font.FontDesktop",
      "api": 2
     }
-   }
+   },
+   "access": [
+    "files",
+    "preview"
+   ]
   },
   {
    "file": "io.github.aideplus.notebook-2.aplug",
@@ -2880,7 +3130,12 @@
      "entry": "io.github.aideplus.notebook.NotebookDesktop",
      "api": 2
     }
-   }
+   },
+   "access": [
+    "files",
+    "preview",
+    "mcp"
+   ]
   },
   {
    "file": "io.github.aideplus.vineflower-2.aplug",
@@ -2910,7 +3165,13 @@
     "desktop": {
      "entry": "io.github.aideplus.vineflower.VineflowerDesktop"
     }
-   }
+   },
+   "access": [
+    "files",
+    "reflection",
+    "preview",
+    "language"
+   ]
   },
   {
    "file": "io.github.aideplus.libgdx-8.aplug",
@@ -2967,7 +3228,11 @@
     ],
     "entry": "io.github.zeroaicy.gdx.GdxPlugin",
     "minHostApi": 24
-   }
+   },
+   "access": [
+    "files",
+    "build"
+   ]
   },
   {
    "file": "io.github.aideplus.ssh-16.aplug",
@@ -3227,7 +3492,15 @@
       }
      }
     ]
-   }
+   },
+   "access": [
+    "network",
+    "terminal",
+    "files",
+    "reflection",
+    "clipboard",
+    "actions"
+   ]
   }
  ]
 }

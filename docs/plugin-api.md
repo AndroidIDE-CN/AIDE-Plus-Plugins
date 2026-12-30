@@ -1,6 +1,6 @@
 # AIDE+ 第三方插件
 
-首页“插件”页可导入 `.aplug` 插件包。插件的代码默认在 AIDE+ 的插件进程里运行（见“在哪个进程运行”）、拥有 AIDE+ 的全部权限，导入时会显示 SHA-256 并要求确认。
+首页“插件”页可导入 `.aplug` 插件包。插件的代码默认在 AIDE+ 的插件进程里运行（见“在哪个进程运行”）、拥有 AIDE+ 的全部权限，导入时会显示 SHA-256、代码里用到的接口（联网、运行程序、写文件等，扫描包里的 dex、class 与 Lua 脚本得出）并要求确认。
 
 本文档也内置在应用里：首页“插件”页 → 右上角菜单 →“插件开发文档”。
 
@@ -59,7 +59,7 @@
   "settings": [ /* 见“插件设置” */ ],         // 可选（宿主 API 12）：用户在插件详情页改的设置，可带给插件的语言服务器
   "settingsPage": { /* 见“插件设置页” */ },    // 可选（宿主 API 15）：应用设置首页里这个插件的设置页
   "toolchains": ["ndk>=26", "build-tools"],  // 可选（宿主 API 28）：插件的工程动作要的工具链，运行前检查，见“工程类型”下的“运行前检查”
-  "minHostApi": 16                           // 需要的宿主 API 版本（PluginManager.HOST_API，当前为 33）；有 entry 的 Java 插件至少写 16，见下；Shell 后端写 21
+  "minHostApi": 16                           // 需要的宿主 API 版本（PluginManager.HOST_API，当前为 34）；有 entry 的 Java 插件至少写 16，见下；Shell 后端写 21
 }
 ```
 
@@ -251,6 +251,52 @@ context.registerBuildTask(new BuildTaskProvider() {       // io.github.greglee.a
     }
 });
 ```
+
+### 调用 AI、预览并应用文件改动（宿主 API 34）
+
+Android 插件在应用进程和插件进程中均可用。Java 插件设 `minHostApi: 34`。电脑版的 `ai()` 返回未配置接口，打开设置无操作，调用模型或预览抛出 IOException。
+在文件、工程或编辑器动作的后台 `run` 中调用，或使用自己的后台线程。`ask` 和 `reviewChanges` 阻塞到完成，不能在界面线程、加载、限时查询、依赖解析或构建回调里等待用户。不要在等待时持有宿主需要的锁。
+
+`io.github.greglee.aide.plugin.ai` 提供 PluginAi、AiRequest、AiProgress，`io.github.greglee.aide.plugin.edit` 提供 FileChanges、ChangeResult。例如在动作中：
+
+```java
+// Java 后台动作，取消或返回时为 false，不代替模型授权、预览与应用。
+if (!context.confirm(title, message)) return null; // 标题最多 200 字符，正文最多 16384 字符
+PluginAi ai = context.ai(); // 始终非 null；model() 仅供显示，未配置时为 null
+if (!ai.configured()) { ai.openSettings(); return; }
+AiRequest request = new AiRequest("Only return plain text.", "Write a short greeting.").withMaxTokens(256);
+String text = ai.ask(request, null); // 或传 AiProgress：received(int) 是累计字符数，cancelled() 返回 true 可取消
+File file = new File(projectRoot, "greeting.txt");
+FileChanges changes = new FileChanges("Greeting").write(file, text).note(file, "Check the greeting", 1);
+// 长耗时转换建议用 changes.rename(from, to, kotlin, expectedSha256) 替代三参数改名。
+// expectedSha256 为发送前原文件字节的 SHA-256（小写十六进制）；预览快照不匹配则整批报 STALE，不写入。
+ChangeResult result = context.reviewChanges(projectRoot, changes);
+```
+
+首次调用按插件 ID 和模型服务域名询问。用户可拒绝、仅允许这次或一直允许；换域名重新问，可在插件详情页收回。会消耗用户额度。只发送本次 system 和 user，不带工具或会话历史，不暴露地址、请求头、密钥或服务端错误。轮询配置只用第一个有效成员，不跨域重试。输入合计及回复各最多 300000 个 UTF-16 单元；maxTokens 为 0 用配置值，上限 32768。最多同时 2 个请求（含正在询问的），取消、未配置、拒绝、超限、断开、输出截断等抛出 IOException。进度回调在调用线程上，可能合并。
+
+第一次调用 `ask` 时宿主会问用户是否允许把内容发给这个服务域名。选“仅这次”只管这一轮连续请求：超过 1 分钟没有请求，或换了域名，会再问。
+
+文件可用根目录内的绝对路径或相对路径。write 新建或替换 UTF-8 文本，rename(from, to, text) 改名并写入新内容，delete(file) 删除，note(file, message, line) 添加提醒（0 表示整个文件，其他从 1 开始）。不允许 .git、符号链接、路径重叠或覆盖改名目标。一次最多 1000 个文件操作，含提醒最多 5000 项，前后内容合计最多 8 MiB（提醒另按字符计入）。点应用前不写项目文件。保存编辑器后重新核对，跳过已变文件；取消或没有实际应用时 applied 为 false。files 只列应用成功的路径（改名为新路径，删除为原路径）。应用失败会尝试恢复。
+
+keepHistory(commitMessage) 建议勾选独立的 Git 改名提交；不调用则默认不勾。用户可更改并查看将提交的改名。需要同仓库、已跟踪且内容和索引干净的源文件；只用原始内容创建本地改名提交，新的文本留作未提交修改，保留其他暂存项，从不推送。
+
+Lua 用 pcall 处理错误。示例放在后台动作里，root 是项目目录：
+
+```lua
+if aide.hasFeature("ai") and aide.hasFeature("reviewChanges") then
+  if not aide.ai.configured() then aide.ai.openSettings(); return end
+  local model = aide.ai.model()
+  local text = aide.ai.ask{system="Plain text", user="Write a greeting", maxTokens=256,
+      received=function(n) print(n) end, cancelled=function() return false end}
+  local result = aide.reviewChanges(root, {title="Greeting",
+      {op="write", file="hello.txt", text=text},
+      {op="note", file="hello.txt", message="Check greeting", line=1}})
+  if result.applied then print(result.files[1]) end
+end
+```
+
+其他操作是 `{op="rename", file="old.txt", to="new.txt", text=text}` 和 `{op="delete", file="obsolete.txt"}`。与 title 并列的 `keepHistory="Rename files"` 为可选建议。
 
 ### 可组合构建方式（宿主 API 33）
 
@@ -687,6 +733,62 @@ context.registerMavenDependencies(new MavenDependencyProvider() {
 - `new Edit(scope, from, to, fallbackAar)` 可为确定的 AAR 坐标附带插件数据目录内的相对文件路径。仅在选定相同版本且本地仓库缺包时使用该文件。
 - Lua 先用 `aide.hasFeature("mavenDependencies")` 检查功能，再登记 `aide.mavenDependencies{ id = "com.example.extra.libs", dependencies = function(r) return {{ to = "com.example:helpers:1.2.0" }} end }`。回调的目录是路径字符串，返回数组每项的 `configuration` 默认取 `implementation`，可填 `from`、`to` 和 `fallbackAar`。
 - 查询应快速、可重复，不联网、不写磁盘。宿主构建前会重新检查已保存的模块输入。插件设置等其他输入变化后调用 `refreshBuildModel()`。卸载会移除该插件提供的改动。
+
+### 模块属性的构建插件快速配置页（宿主 API 35）
+
+模块属性底部有单独的“构建插件”分组。没有适用页面时不显示，普通 Gradle 插件声明仍在“插件”页编辑。构建插件用 `registerBuildConfigPage` 注册自己的快速配置页，不用修改宿主页面。页面只在模块确实应用了匹配的 Gradle 插件时显示，未识别模块不会默认当作 Android 应用。
+
+```java
+// 在 Java 插件 onLoad 中调用。导入 io.github.greglee.aide.build.plugin.*、java.util.*、
+// java.io.*、java.nio.file.Files 及 java.nio.charset.StandardCharsets。
+context.registerBuildConfigPage(new BuildConfigPage() {
+    @Override public String id() { return "com.example.build.settings"; }
+    @Override public String title() { return "Example build plugin"; }
+    @Override public Set<BuildConfigProjectType> projectTypes() {
+        return EnumSet.of(BuildConfigProjectType.ANDROID_APPLICATION,
+                BuildConfigProjectType.ANDROID_LIBRARY);
+    }
+
+    @Override public List<BuildConfigField> fields(BuildConfigContext context) {
+        return Arrays.asList(
+                BuildConfigField.builder("enabled", "Enable", BuildConfigFieldType.BOOLEAN)
+                        .defaultValue(true).build(),
+                BuildConfigField.builder("mode", "Mode", BuildConfigFieldType.CHOICE)
+                        .defaultValue("fast").option("Fast", "fast").option("Safe", "safe").build());
+    }
+
+    @Override public Map<String, String> load(BuildConfigContext context) throws Exception {
+        // 只读当前配置；没有配置时返回空 Map，字段使用默认值
+        File file = new File(context.moduleDirectory(), BuildConfigFileChange.fileName(id()));
+        if (!file.exists()) return Collections.emptyMap();
+        Properties settings = new Properties();
+        try (Reader input = Files.newBufferedReader(file.toPath(), StandardCharsets.UTF_8)) {
+            settings.load(input);
+        }
+        Map<String, String> result = new HashMap<>();
+        for (String key : settings.stringPropertyNames()) result.put(key, settings.getProperty(key));
+        return result;
+    }
+
+    @Override public String validate(BuildConfigContext context, Map<String, String> values) {
+        return !"fast".equals(values.get("mode")) || "true".equals(values.get("enabled"))
+                ? null : "Fast mode requires the plugin to be enabled";
+    }
+
+    @Override public List<BuildConfigFileChange> changes(BuildConfigContext context, Map<String, String> values) {
+        return Collections.singletonList(BuildConfigFileChange.write(
+                BuildConfigFileChange.fileName(id()),
+                "enabled=" + values.get("enabled") + "\nmode=" + values.get("mode") + "\n"));
+    }
+});
+```
+
+- `BuildConfigProjectType` 只列实际应用的模块类型：`ANDROID_APPLICATION`、`ANDROID_LIBRARY`、`ANDROID_DYNAMIC_FEATURE`、`ANDROID_TEST`、`KOTLIN_JVM`、`JAVA_LIBRARY`、`JAVA_APPLICATION`。宿主按 `plugins {}` / 旧式 `apply plugin` 的生效插件和版本目录解析；`apply false`、注释、字符串与未知插件都不算。`projectTypes()` 必须返回非空集合，没有通配符；与当前模块类型没有交集时不显示。页面不会添加 Gradle 插件。页面的 projectTypes() 声明支持范围，BuildConfigContext.projectTypes() 返回当前模块实际类型。Android 类型优先且互斥，冲突或无法解析的别名不作推断。单独使用 java 归入 JAVA_LIBRARY，Kotlin JVM 可与 application 或 java-library 同时匹配。内置混淆与加固仅向 ANDROID_APPLICATION 提供新配置，其它模块已有的配置仍保留入口。
+- `fields` 支持 `BOOLEAN`、`TEXT`、`INTEGER` 与 `CHOICE`，值的 key 由插件填写，界面传入的全部是字符串。字段可用 `summary`、`hint`、`required`、`multiline` 和选项说明。`load`、`summary`、`validate` 都是只读回调；不要联网，也不要在这里写文件。
+- 修改先留在模块草稿。保存时宿主检查类型、登记实例和字段，再调用 `validate` 和 `changes`。必须返回一项写入或删除，文件名为 `BuildConfigFileChange.fileName(id())`，即当前模块下的 aide-plugin-<页面 id>.properties，UTF-8 编码。无需根据模块名拼路径；根模块、嵌套模块和自定义 projectDir 都用 moduleDirectory()。示例值仅为布尔和固定选项，自由文本需按文件格式转义。
+- 快捷页打开时记录文件基线；文件冲突、停用、重载、适用类型改变均阻止旧草稿写入。模块保存失败时恢复本次已写的插件文件，不覆盖期间的外部编辑。回调应快速返回，隔离进程超时视为失败。
+- 页面随插件加载登记，id 与内置项或别的插件冲突时只跳过这一页，记入插件冲突；停用或卸载插件会撤销登记。隔离进程运行的 Java 插件同样可用，字段、值、校验和文件改动经现有插件通道传输。请在插件清单中声明 `"minHostApi": 35`。
+- 不用 `registerBuildConfigPage` 时，现有 `registerBuildConfigurationProvider` 仍只提供构建配置预设，二者不是同一类入口。
 
 ### 变量求解器
 
