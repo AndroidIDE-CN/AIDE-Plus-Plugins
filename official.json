@@ -602,12 +602,13 @@
    ]
   },
   {
-   "file": "io.github.aideplus.p4a-6.aplug",
-   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.p4a-6/io.github.aideplus.p4a-6.aplug",
-   "size": 17691,
-   "sha256": "b0d0634689242e5f87b3d1a1eb354fef5c02816d306ddf33ac9ff7f845ca59f9",
-   "published": "2026-12-30T02:20:09Z",
+   "file": "io.github.aideplus.p4a-7.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.p4a-7/io.github.aideplus.p4a-7.aplug",
+   "size": 22040,
+   "sha256": "15e096b8a6da4772c4ae0024fe726d352b165f24c3965a1f30fd91d109914d44",
+   "published": "2026-12-30T15:24:10Z",
    "license": "AGPL-3.0; python-for-android: MIT; Kivy: MIT",
+   "notes": "Builds pick an Android SDK that has every part they need, and missing parts can be installed from the build menu. The install keeps Cython at 3.0.x, because newer versions fail to compile. Unmodified build scripts from older versions are replaced when you tap Run, with a backup.",
    "access": [
     "terminal",
     "files",
@@ -618,8 +619,8 @@
    "manifest": {
     "id": "io.github.aideplus.p4a",
     "name": "Python for Android",
-    "version": "1.5",
-    "versionCode": 6,
+    "version": "1.6",
+    "versionCode": 7,
     "icon": "icon.svg",
     "author": "AIDE+",
     "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus",
@@ -642,6 +643,7 @@
        "p4a.json"
       ],
       "run": "python3 p4a_build.py",
+      "steps": true,
       "commands": [
        {
         "id": "preview-command",
@@ -652,6 +654,16 @@
          "pt": "Pré-visualizar o comando de compilação"
         },
         "run": "python3 p4a_build.py --dry-run"
+       },
+       {
+        "id": "install-sdk",
+        "title": "Install missing Android SDK parts",
+        "titles": {
+         "zh-CN": "补齐缺少的 Android SDK 组件",
+         "de": "Fehlende Android-SDK-Teile installieren",
+         "pt": "Instalar as partes que faltam do Android SDK"
+        },
+        "run": "python3 p4a_build.py --install-sdk"
        },
        {
         "id": "python-tests",
@@ -679,12 +691,12 @@
         "command": "p4a",
         "name": "python-for-android",
         "requireVersionSuccess": true,
-        "version": "v=\"$HOME/.cache/aide-p4a/venv/bin/python\"; if [ -x \"$v\" ]; then \"$v\" -I -c 'import Cython' || exit 1; fi; p4a --version",
+        "version": "v=\"$HOME/.cache/aide-p4a/venv/bin/python\"; [ ! -x \"$v\" ] || \"$v\" -Ic 'import Cython as c;assert list(map(int,c.__version__.split(\".\")[:2]))<=[3,0]' && p4a --version",
         "install": {
          "apt": [
           "apt-get update",
           "apt-get install -y ant autoconf automake autopoint ccache cmake g++ gcc git lbzip2 libffi-dev libltdl-dev libtool libssl-dev make openjdk-17-jdk patch pkg-config python3 python3-dev python3-pip python3-venv unzip zip wget",
-          "mkdir -p \"$HOME/.cache/aide-p4a\" \"$HOME/.local/bin\" && python3 -m venv \"$HOME/.cache/aide-p4a/venv\" && \"$HOME/.cache/aide-p4a/venv/bin/python\" -m pip install --upgrade python-for-android 'Cython>=0.29.1,<=3.0.12' && ln -sf \"$HOME/.cache/aide-p4a/venv/bin/p4a\" \"$HOME/.local/bin/p4a\"",
+          "unset ANDROID_DATA ANDROID_ROOT; mkdir -p \"$HOME/.cache/aide-p4a\" \"$HOME/.local/bin\" && python3 -m venv \"$HOME/.cache/aide-p4a/venv\" && \"$HOME/.cache/aide-p4a/venv/bin/python\" -m pip install --upgrade python-for-android 'Cython>=0.29.1,<=3.0.12' && ln -sf \"$HOME/.cache/aide-p4a/venv/bin/p4a\" \"$HOME/.local/bin/p4a\"",
           "\"$HOME/.cache/aide-p4a/venv/bin/python\" -I -c 'from importlib.metadata import distribution; d=distribution(\"python-for-android\"); p=d.locate_file(\"pythonforandroid/recipes/android/src/pyproject.toml\"); f=p.open(\"x\", encoding=\"utf-8\") if d.version == \"2026.5.9\" and not p.exists() else None; f and f.write(\"[build-system]\\nrequires = [\\\"setuptools\\\", \\\"wheel\\\", \\\"Cython>=0.29,<3.1\\\"]\\nbuild-backend = \\\"setuptools.build_meta\\\"\\n\"); f and f.close()'",
           "apt-get install -y --no-install-recommends python3-kivy",
           "python3 -I -c 'from importlib.util import find_spec; from importlib.metadata import version; assert find_spec(\"kivy\"); print(version(\"Kivy\"))'"
@@ -1010,19 +1022,22 @@
    ]
   },
   {
-   "file": "io.github.aideplus.php-3.aplug",
-   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.php-3/io.github.aideplus.php-3.aplug",
-   "size": 8093,
-   "sha256": "c23413dbe80899ca1368e6969d91edc9e96a5cf33929d1c5b28ba0fa266f1dce",
-   "published": "2026-12-29T00:54:02Z",
+   "file": "io.github.aideplus.php-4.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.php-4/io.github.aideplus.php-4.aplug",
+   "size": 8140,
+   "sha256": "0de23486712addbee707a5f181dec7e1b2ce9cccafbda6bd3dac920f9ba34acb",
+   "published": "2026-12-30T15:24:22Z",
    "license": "AGPL-3.0",
-   "notes": "The description now points to the one-tap install in the plugin details.",
+   "notes": "Downloads from GitHub switch to a mirror when GitHub cannot be reached. The checksum is verified either way.",
+   "access": [
+    "server"
+   ],
    "icon": "data:image/svg+xml;base64,PCEtLSBTaW1wbGUgSWNvbnM6IHBocCAoQ0MwLTEuMCnvvIznlLEgdG9vbHMvaWNvbnMvYnJhbmRfaWNvbi5weSDnlJ/miJAgLS0+CjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNDggNDgiPjxjbGlwUGF0aCBpZD0idCI+PHBhdGggZD0iTTEwIDBIMzhBMTAgMTAgMCAwIDEgNDggMTBWMzhBMTAgMTAgMCAwIDEgMzggNDhIMTBBMTAgMTAgMCAwIDEgMCAzOFYxMEExMCAxMCAwIDAgMSAxMCAwWiIvPjwvY2xpcFBhdGg+PGcgY2xpcC1wYXRoPSJ1cmwoI3QpIj48cGF0aCBmaWxsPSIjNzc3QkI0IiBkPSJNMCAwSDQ4VjQ4SDBaIi8+PHBhdGggZmlsbD0iI0ZGRkZGRiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNC44IDQuOCkgc2NhbGUoMS42KSIgZD0iTTcuMDEgMTAuMjA3aC0uOTQ0bC0uNTE1IDIuNjQ4aC44MzhjLjU1NiAwIC45NyAtLjEwNSAxLjI0MiAtLjMxNGMuMjcyIC0uMjEgLjQ1NSAtLjU1OSAuNTUgLTEuMDQ5Yy4wOTIgLS40NyAuMDUgLS44MDIgLS4xMjQgLS45OTVjLS4xNzUgLS4xOTMgLS41MjMgLS4yOSAtMS4wNDcgLS4yOXpNMTIgNS42ODhDNS4zNzMgNS42ODggMCA4LjUxNCAwIDEyczUuMzczIDYuMzEzIDEyIDYuMzEzUzI0IDE1LjQ4NiAyNCAxMmMwIC0zLjQ4NiAtNS4zNzMgLTYuMzEyIC0xMiAtNi4zMTJ6bS0zLjI2IDcuNDUxYy0uMjYxIC4yNSAtLjU3NSAuNDM4IC0uOTE3IC41NTFjLS4zMzYgLjEwOCAtLjc2NSAuMTY0IC0xLjI4NSAuMTY0SDUuMzU3bC0uMzI3IDEuNjgxSDMuNjUybDEuMjMgLTYuMzI2aDIuNjVjLjc5NyAwIDEuMzc4IC4yMDkgMS43NDQgLjYyOGMuMzY2IC40MTggLjQ3NiAxLjAwMiAuMzMgMS43NTJhMi44MzYgMi44MzYgMCAwIDEgLS4zMDUgLjg0N2MtLjE0MyAuMjU1IC0uMzMgLjQ5IC0uNTYxIC43MDN6bTQuMDI0IC43MTVsLjU0MyAtMi43OTljLjA2MyAtLjMxOCAuMDM5IC0uNTM2IC0uMDY4IC0uNjUxYy0uMTA3IC0uMTE2IC0uMzM2IC0uMTc0IC0uNjg3IC0uMTc0SDExLjQ2bC0uNzA0IDMuNjI1SDkuMzg4bDEuMjMgLTYuMzI3aDEuMzY3bC0uMzI3IDEuNjgyaDEuMjE4Yy43NjcgMCAxLjI5NSAuMTM0IDEuNTg2IC40MDFzLjM3OCAuNyAuMjYzIDEuMjk5bC0uNTcyIDIuOTQ0aC0xLjM4OXptNy41OTcgLTIuMjY1YTIuNzgyIDIuNzgyIDAgMCAxIC0uMzA1IC44NDdjLS4xNDMgLjI1NSAtLjMzIC40OSAtLjU2MSAuNzAzYTIuNDQgMi40NCAwIDAgMSAtLjkxNyAuNTUxYy0uMzM2IC4xMDggLS43NjUgLjE2NCAtMS4yODYgLjE2NGgtMS4xOGwtLjMyNyAxLjY4MmgtMS4zNzhsMS4yMyAtNi4zMjZoMi42NDljLjc5NyAwIDEuMzc4IC4yMDkgMS43NDQgLjYyOGMuMzY2IC40MTcgLjQ3NyAxLjAwMSAuMzMxIDEuNzUxek0xNy43NjYgMTAuMjA3aC0uOTQzbC0uNTE2IDIuNjQ4aC44MzhjLjU1NyAwIC45NzEgLS4xMDUgMS4yNDIgLS4zMTRjLjI3MiAtLjIxIC40NTUgLS41NTkgLjU1MSAtMS4wNDljLjA5MiAtLjQ3IC4wNDkgLS44MDIgLS4xMjUgLS45OTVzLS41MjQgLS4yOSAtMS4wNDcgLS4yOXoiLz48L2c+PC9zdmc+Cg==",
    "manifest": {
     "id": "io.github.aideplus.php",
     "name": "PHP",
-    "version": "1.2.1",
-    "versionCode": 3,
+    "version": "1.2.2",
+    "versionCode": 4,
     "icon": "icon.svg",
     "author": "AIDE+",
     "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus",
@@ -1059,7 +1074,7 @@
         "apt-get install -y php composer curl",
         "php -r 'exit(PHP_VERSION_ID >= 80200 ? 0 : 1);' || { echo 'phpactor needs PHP 8.2 or newer' >&2; exit 1; }",
         "mkdir -p \"$PREFIX/opt/phpactor\"",
-        "curl -fLo \"$PREFIX/opt/phpactor/phpactor.phar\" https://github.com/phpactor/phpactor/releases/download/2026.10.07.0/phpactor.phar",
+        "for M in '' https://ghfast.top/ https://gh-proxy.com/; do curl -fLo \"$PREFIX/opt/phpactor/phpactor.phar\" \"$Mhttps://github.com/phpactor/phpactor/releases/download/2026.10.07.0/phpactor.phar\" && break; done",
         "echo \"b28bf6166e016d539fc2f2aec18ef918b12590e436a6f1ccbdf30b5bbdbdb16b  $PREFIX/opt/phpactor/phpactor.phar\" | sha256sum -c -",
         "printf '#!%s/bin/sh\\nexec php %s/opt/phpactor/phpactor.phar \"$@\"\\n' \"$PREFIX\" \"$PREFIX\" > \"$PREFIX/bin/phpactor\"",
         "chmod 700 \"$PREFIX/bin/phpactor\""
@@ -1070,7 +1085,7 @@
         "if php -r 'exit(PHP_VERSION_ID >= 80200 ? 0 : 1);'; then :; else . /etc/os-release; if [ \"${ID:-}\" = ubuntu ] && [ \"${VERSION_CODENAME:-}\" = jammy ]; then rm -f /etc/apt/sources.list.d/ondrej-ubuntu-php-jammy.list && curl -fsSLo /tmp/debsuryorg-archive-keyring.deb https://packages.sury.org/debsuryorg-archive-keyring.deb && dpkg -i /tmp/debsuryorg-archive-keyring.deb && rm -f /tmp/debsuryorg-archive-keyring.deb && printf 'Types: deb\\nURIs: https://packages.sury.org/php/\\nSuites: %s\\nComponents: main\\nSigned-By: /usr/share/keyrings/debsuryorg-archive-keyring.gpg\\n' \"$VERSION_CODENAME\" > /etc/apt/sources.list.d/debsuryorg-php.sources && apt-get update; fi; fi",
         "apt-get install -y php-cli php-mbstring composer unzip curl ca-certificates",
         "php -r 'exit(PHP_VERSION_ID >= 80200 ? 0 : 1);' || { echo 'phpactor needs PHP 8.2 or newer' >&2; exit 1; }",
-        "curl -fLo /tmp/phpactor.phar https://github.com/phpactor/phpactor/releases/download/2026.10.07.0/phpactor.phar",
+        "for M in '' https://ghfast.top/ https://gh-proxy.com/; do curl -fLo /tmp/phpactor.phar \"$Mhttps://github.com/phpactor/phpactor/releases/download/2026.10.07.0/phpactor.phar\" && break; done",
         "echo \"b28bf6166e016d539fc2f2aec18ef918b12590e436a6f1ccbdf30b5bbdbdb16b  /tmp/phpactor.phar\" | sha256sum -c -",
         "install -m 755 /tmp/phpactor.phar /usr/local/bin/phpactor",
         "rm -f /tmp/phpactor.phar"
@@ -1078,7 +1093,7 @@
        "pacman": [
         "pacman -Sy --noconfirm --needed php composer unzip curl",
         "php -r 'exit(PHP_VERSION_ID >= 80200 ? 0 : 1);' || { echo 'phpactor needs PHP 8.2 or newer' >&2; exit 1; }",
-        "curl -fLo /tmp/phpactor.phar https://github.com/phpactor/phpactor/releases/download/2026.10.07.0/phpactor.phar",
+        "for M in '' https://ghfast.top/ https://gh-proxy.com/; do curl -fLo /tmp/phpactor.phar \"$Mhttps://github.com/phpactor/phpactor/releases/download/2026.10.07.0/phpactor.phar\" && break; done",
         "echo \"b28bf6166e016d539fc2f2aec18ef918b12590e436a6f1ccbdf30b5bbdbdb16b  /tmp/phpactor.phar\" | sha256sum -c -",
         "install -m 755 /tmp/phpactor.phar /usr/local/bin/phpactor",
         "rm -f /tmp/phpactor.phar"
@@ -1115,10 +1130,7 @@
      }
     ],
     "minHostApi": 9
-   },
-   "access": [
-    "server"
-   ]
+   }
   },
   {
    "file": "io.github.aideplus.dart-4.aplug",
@@ -3673,13 +3685,13 @@
    ]
   },
   {
-   "file": "io.github.aideplus.mcu-1.aplug",
-   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.mcu-1/io.github.aideplus.mcu-1.aplug",
-   "size": 13642,
-   "sha256": "b2085539af17f5d5a35cfb80e2e73f6da8cce3cf6dbfa91b68ef8f0d7c2ea462",
-   "published": "2026-12-30T02:09:26Z",
+   "file": "io.github.aideplus.mcu-2.aplug",
+   "url": "https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/releases/download/io.github.aideplus.mcu-2/io.github.aideplus.mcu-2.aplug",
+   "size": 13684,
+   "sha256": "eb03a5a7bb353a48a7505b8876f80da15ab604b219efb53653363ddae35156c8",
+   "published": "2026-12-30T15:24:16Z",
    "license": "AGPL-3.0; Material Symbols icon: Apache-2.0",
-   "notes": "Test version. Installing the tools and compiling were checked in Ubuntu 24.04 on a computer; the terminal environments on phones, and ESP32 on arm64, are untested.",
+   "notes": "Downloads from GitHub switch to a mirror when GitHub cannot be reached. The checksum is verified either way.",
    "access": [
     "server",
     "terminal"
@@ -3693,8 +3705,8 @@
      "de": "Mikrocontroller-Entwicklung",
      "pt": "Desenvolvimento de MCU"
     },
-    "version": "1.0",
-    "versionCode": 1,
+    "version": "1.1",
+    "versionCode": 2,
     "icon": "icon.svg",
     "author": "AIDE+",
     "homepage": "https://github.com/AndroidIDE-CN/AIDE-Plus",
@@ -3801,15 +3813,15 @@
        "apt": [
         "apt-get update",
         "apt-get install -y --no-install-recommends curl ca-certificates tar clangd",
-        "if ! command -v arduino-cli >/dev/null 2>&1; then case \"$(uname -m)\" in aarch64|arm64) A=ARM64; S=99d1399218d0ff6979356c922a90758829537ca69835dc0cd85244cf6bb985c6;; x86_64|amd64) A=64bit; S=dfc19ec8da960ac5ab8b527a8964ce1ba9252b29bf025971c496efc3294f24c4;; *) echo \"Unsupported arch: $(uname -m)\" >&2; exit 1;; esac; curl -fL --retry 3 -o /tmp/arduino-cli.tar.gz \"https://github.com/arduino/arduino-cli/releases/download/v1.6.1/arduino-cli_1.6.1_Linux_${A}.tar.gz\" && echo \"$S  /tmp/arduino-cli.tar.gz\" | sha256sum -c - && tar -xzf /tmp/arduino-cli.tar.gz -C /usr/local/bin arduino-cli && chmod 755 /usr/local/bin/arduino-cli && rm -f /tmp/arduino-cli.tar.gz; fi",
-        "case \"$(uname -m)\" in aarch64|arm64) A=ARM64; S=8da0ae4b94efda24a17d3c3c271ae004cb590f6de634981bfe48e4f506ad60d5;; x86_64|amd64) A=64bit; S=a9586965f951ffe8d2c366fb0206a1fa672bec5f3b38f2a3883fcf3abada6a2e;; *) echo \"Unsupported arch: $(uname -m)\" >&2; exit 1;; esac; curl -fL --retry 3 -o /tmp/arduino-ls.tar.gz \"https://github.com/arduino/arduino-language-server/releases/download/0.7.7/arduino-language-server_0.7.7_Linux_${A}.tar.gz\" && echo \"$S  /tmp/arduino-ls.tar.gz\" | sha256sum -c - && tar -xzf /tmp/arduino-ls.tar.gz -C /usr/local/bin arduino-language-server && chmod 755 /usr/local/bin/arduino-language-server && rm -f /tmp/arduino-ls.tar.gz",
+        "if ! command -v arduino-cli >/dev/null 2>&1; then case \"$(uname -m)\" in aarch64|arm64) A=ARM64; S=99d1399218d0ff6979356c922a90758829537ca69835dc0cd85244cf6bb985c6;; x86_64|amd64) A=64bit; S=dfc19ec8da960ac5ab8b527a8964ce1ba9252b29bf025971c496efc3294f24c4;; *) echo \"Unsupported arch: $(uname -m)\" >&2; exit 1;; esac; for M in '' https://ghfast.top/ https://gh-proxy.com/; do curl -fL --retry 2 -o /tmp/arduino-cli.tar.gz \"$Mhttps://github.com/arduino/arduino-cli/releases/download/v1.6.1/arduino-cli_1.6.1_Linux_${A}.tar.gz\" && break; done && echo \"$S  /tmp/arduino-cli.tar.gz\" | sha256sum -c - && tar -xzf /tmp/arduino-cli.tar.gz -C /usr/local/bin arduino-cli && chmod 755 /usr/local/bin/arduino-cli && rm -f /tmp/arduino-cli.tar.gz; fi",
+        "case \"$(uname -m)\" in aarch64|arm64) A=ARM64; S=8da0ae4b94efda24a17d3c3c271ae004cb590f6de634981bfe48e4f506ad60d5;; x86_64|amd64) A=64bit; S=a9586965f951ffe8d2c366fb0206a1fa672bec5f3b38f2a3883fcf3abada6a2e;; *) echo \"Unsupported arch: $(uname -m)\" >&2; exit 1;; esac; for M in '' https://ghfast.top/ https://gh-proxy.com/; do curl -fL --retry 2 -o /tmp/arduino-ls.tar.gz \"$Mhttps://github.com/arduino/arduino-language-server/releases/download/0.7.7/arduino-language-server_0.7.7_Linux_${A}.tar.gz\" && break; done && echo \"$S  /tmp/arduino-ls.tar.gz\" | sha256sum -c - && tar -xzf /tmp/arduino-ls.tar.gz -C /usr/local/bin arduino-language-server && chmod 755 /usr/local/bin/arduino-language-server && rm -f /tmp/arduino-ls.tar.gz",
         "printf '%s\\n' '#!/bin/sh' 'set -eu' 'cli=$(command -v arduino-cli) || { echo \"arduino-cli not found\" >&2; exit 1; }' 'cd_bin=$(command -v clangd) || { echo \"clangd not found\" >&2; exit 1; }' 'cfg=\"$HOME/.arduino15/arduino-cli.yaml\"' 'if [ ! -f \"$cfg\" ]; then \"$cli\" config init >/dev/null 2>&1 || true; fi' 'if [ -f \"$PWD/sketch.yaml\" ]; then exec arduino-language-server -clangd \"$cd_bin\" -cli \"$cli\" -cli-config \"$cfg\" \"$@\"; fi' 'exec arduino-language-server -clangd \"$cd_bin\" -cli \"$cli\" -cli-config \"$cfg\" -fqbn arduino:avr:uno \"$@\"' > /usr/local/bin/aide-arduino-ls",
         "chmod 755 /usr/local/bin/aide-arduino-ls"
        ],
        "pacman": [
         "pacman -Sy --noconfirm --needed curl ca-certificates tar clang",
-        "if ! command -v arduino-cli >/dev/null 2>&1; then case \"$(uname -m)\" in aarch64|arm64) A=ARM64; S=99d1399218d0ff6979356c922a90758829537ca69835dc0cd85244cf6bb985c6;; x86_64|amd64) A=64bit; S=dfc19ec8da960ac5ab8b527a8964ce1ba9252b29bf025971c496efc3294f24c4;; *) echo \"Unsupported arch: $(uname -m)\" >&2; exit 1;; esac; curl -fL --retry 3 -o /tmp/arduino-cli.tar.gz \"https://github.com/arduino/arduino-cli/releases/download/v1.6.1/arduino-cli_1.6.1_Linux_${A}.tar.gz\" && echo \"$S  /tmp/arduino-cli.tar.gz\" | sha256sum -c - && tar -xzf /tmp/arduino-cli.tar.gz -C /usr/local/bin arduino-cli && chmod 755 /usr/local/bin/arduino-cli && rm -f /tmp/arduino-cli.tar.gz; fi",
-        "case \"$(uname -m)\" in aarch64|arm64) A=ARM64; S=8da0ae4b94efda24a17d3c3c271ae004cb590f6de634981bfe48e4f506ad60d5;; x86_64|amd64) A=64bit; S=a9586965f951ffe8d2c366fb0206a1fa672bec5f3b38f2a3883fcf3abada6a2e;; *) echo \"Unsupported arch: $(uname -m)\" >&2; exit 1;; esac; curl -fL --retry 3 -o /tmp/arduino-ls.tar.gz \"https://github.com/arduino/arduino-language-server/releases/download/0.7.7/arduino-language-server_0.7.7_Linux_${A}.tar.gz\" && echo \"$S  /tmp/arduino-ls.tar.gz\" | sha256sum -c - && tar -xzf /tmp/arduino-ls.tar.gz -C /usr/local/bin arduino-language-server && chmod 755 /usr/local/bin/arduino-language-server && rm -f /tmp/arduino-ls.tar.gz",
+        "if ! command -v arduino-cli >/dev/null 2>&1; then case \"$(uname -m)\" in aarch64|arm64) A=ARM64; S=99d1399218d0ff6979356c922a90758829537ca69835dc0cd85244cf6bb985c6;; x86_64|amd64) A=64bit; S=dfc19ec8da960ac5ab8b527a8964ce1ba9252b29bf025971c496efc3294f24c4;; *) echo \"Unsupported arch: $(uname -m)\" >&2; exit 1;; esac; for M in '' https://ghfast.top/ https://gh-proxy.com/; do curl -fL --retry 2 -o /tmp/arduino-cli.tar.gz \"$Mhttps://github.com/arduino/arduino-cli/releases/download/v1.6.1/arduino-cli_1.6.1_Linux_${A}.tar.gz\" && break; done && echo \"$S  /tmp/arduino-cli.tar.gz\" | sha256sum -c - && tar -xzf /tmp/arduino-cli.tar.gz -C /usr/local/bin arduino-cli && chmod 755 /usr/local/bin/arduino-cli && rm -f /tmp/arduino-cli.tar.gz; fi",
+        "case \"$(uname -m)\" in aarch64|arm64) A=ARM64; S=8da0ae4b94efda24a17d3c3c271ae004cb590f6de634981bfe48e4f506ad60d5;; x86_64|amd64) A=64bit; S=a9586965f951ffe8d2c366fb0206a1fa672bec5f3b38f2a3883fcf3abada6a2e;; *) echo \"Unsupported arch: $(uname -m)\" >&2; exit 1;; esac; for M in '' https://ghfast.top/ https://gh-proxy.com/; do curl -fL --retry 2 -o /tmp/arduino-ls.tar.gz \"$Mhttps://github.com/arduino/arduino-language-server/releases/download/0.7.7/arduino-language-server_0.7.7_Linux_${A}.tar.gz\" && break; done && echo \"$S  /tmp/arduino-ls.tar.gz\" | sha256sum -c - && tar -xzf /tmp/arduino-ls.tar.gz -C /usr/local/bin arduino-language-server && chmod 755 /usr/local/bin/arduino-language-server && rm -f /tmp/arduino-ls.tar.gz",
         "printf '%s\\n' '#!/bin/sh' 'set -eu' 'cli=$(command -v arduino-cli) || { echo \"arduino-cli not found\" >&2; exit 1; }' 'cd_bin=$(command -v clangd) || { echo \"clangd not found\" >&2; exit 1; }' 'cfg=\"$HOME/.arduino15/arduino-cli.yaml\"' 'if [ ! -f \"$cfg\" ]; then \"$cli\" config init >/dev/null 2>&1 || true; fi' 'if [ -f \"$PWD/sketch.yaml\" ]; then exec arduino-language-server -clangd \"$cd_bin\" -cli \"$cli\" -cli-config \"$cfg\" \"$@\"; fi' 'exec arduino-language-server -clangd \"$cd_bin\" -cli \"$cli\" -cli-config \"$cfg\" -fqbn arduino:avr:uno \"$@\"' > /usr/local/bin/aide-arduino-ls",
         "chmod 755 /usr/local/bin/aide-arduino-ls"
        ]
@@ -3892,7 +3904,7 @@
           "apt-get update",
           "apt-get install -y --no-install-recommends curl ca-certificates tar python3",
           "case \"$(uname -m)\" in aarch64|arm64) A=ARM64; S=99d1399218d0ff6979356c922a90758829537ca69835dc0cd85244cf6bb985c6;; x86_64|amd64) A=64bit; S=dfc19ec8da960ac5ab8b527a8964ce1ba9252b29bf025971c496efc3294f24c4;; *) echo \"Unsupported architecture: $(uname -m). Only Linux ARM64 and x86_64 are supported.\" >&2; exit 1;; esac",
-          "curl -fL --retry 3 -o /tmp/arduino-cli.tar.gz \"https://github.com/arduino/arduino-cli/releases/download/v1.6.1/arduino-cli_1.6.1_Linux_${A}.tar.gz\"",
+          "for M in '' https://ghfast.top/ https://gh-proxy.com/; do curl -fL --retry 2 -o /tmp/arduino-cli.tar.gz \"$Mhttps://github.com/arduino/arduino-cli/releases/download/v1.6.1/arduino-cli_1.6.1_Linux_${A}.tar.gz\" && break; done",
           "echo \"$S  /tmp/arduino-cli.tar.gz\" | sha256sum -c -",
           "mkdir -p /usr/local/bin && tar -xzf /tmp/arduino-cli.tar.gz -C /usr/local/bin arduino-cli && chmod 755 /usr/local/bin/arduino-cli && rm -f /tmp/arduino-cli.tar.gz",
           "printf '%s\\n' '#!/bin/sh' 'set -eu' 'ESP_URL=\"https://espressif.github.io/arduino-esp32/package_esp32_index.json\"' 'STM_URL=\"https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json\"' 'ensure_cfg() {' '  cfg=\"$HOME/.arduino15/arduino-cli.yaml\"' '  [ -f \"$cfg\" ] || arduino-cli config init >/dev/null' '  grep -Fq \"$ESP_URL\" \"$cfg\" 2>/dev/null || arduino-cli config add board_manager.additional_urls \"$ESP_URL\" >/dev/null' '  grep -Fq \"$STM_URL\" \"$cfg\" 2>/dev/null || arduino-cli config add board_manager.additional_urls \"$STM_URL\" >/dev/null' '}' 'read_fqbn() {' '  [ -f \"$PWD/sketch.yaml\" ] || return 0' '  awk '\\''{ sub(/#.*$/, \"\"); sub(/[[:space:]]+$/, \"\") }' '    /^default_profile:[[:space:]]*/ { v=$0; sub(/^default_profile:[[:space:]]*/, \"\", v); gsub(/[\"\\047[:space:]]/, \"\", v); dp=v; next }' > /usr/local/bin/aide-arduino",
@@ -3910,7 +3922,7 @@
          "pacman": [
           "pacman -Sy --noconfirm --needed curl ca-certificates tar python",
           "case \"$(uname -m)\" in aarch64|arm64) A=ARM64; S=99d1399218d0ff6979356c922a90758829537ca69835dc0cd85244cf6bb985c6;; x86_64|amd64) A=64bit; S=dfc19ec8da960ac5ab8b527a8964ce1ba9252b29bf025971c496efc3294f24c4;; *) echo \"Unsupported architecture: $(uname -m). Only Linux ARM64 and x86_64 are supported.\" >&2; exit 1;; esac",
-          "curl -fL --retry 3 -o /tmp/arduino-cli.tar.gz \"https://github.com/arduino/arduino-cli/releases/download/v1.6.1/arduino-cli_1.6.1_Linux_${A}.tar.gz\"",
+          "for M in '' https://ghfast.top/ https://gh-proxy.com/; do curl -fL --retry 2 -o /tmp/arduino-cli.tar.gz \"$Mhttps://github.com/arduino/arduino-cli/releases/download/v1.6.1/arduino-cli_1.6.1_Linux_${A}.tar.gz\" && break; done",
           "echo \"$S  /tmp/arduino-cli.tar.gz\" | sha256sum -c -",
           "mkdir -p /usr/local/bin && tar -xzf /tmp/arduino-cli.tar.gz -C /usr/local/bin arduino-cli && chmod 755 /usr/local/bin/arduino-cli && rm -f /tmp/arduino-cli.tar.gz",
           "printf '%s\\n' '#!/bin/sh' 'set -eu' 'ESP_URL=\"https://espressif.github.io/arduino-esp32/package_esp32_index.json\"' 'STM_URL=\"https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json\"' 'ensure_cfg() {' '  cfg=\"$HOME/.arduino15/arduino-cli.yaml\"' '  [ -f \"$cfg\" ] || arduino-cli config init >/dev/null' '  grep -Fq \"$ESP_URL\" \"$cfg\" 2>/dev/null || arduino-cli config add board_manager.additional_urls \"$ESP_URL\" >/dev/null' '  grep -Fq \"$STM_URL\" \"$cfg\" 2>/dev/null || arduino-cli config add board_manager.additional_urls \"$STM_URL\" >/dev/null' '}' 'read_fqbn() {' '  [ -f \"$PWD/sketch.yaml\" ] || return 0' '  awk '\\''{ sub(/#.*$/, \"\"); sub(/[[:space:]]+$/, \"\") }' '    /^default_profile:[[:space:]]*/ { v=$0; sub(/^default_profile:[[:space:]]*/, \"\", v); gsub(/[\"\\047[:space:]]/, \"\", v); dp=v; next }' > /usr/local/bin/aide-arduino",

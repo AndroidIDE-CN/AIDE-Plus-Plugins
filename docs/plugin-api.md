@@ -59,7 +59,7 @@
   "settings": [ /* 见“插件设置” */ ],         // 可选（宿主 API 12）：用户在插件详情页改的设置，可带给插件的语言服务器
   "settingsPage": { /* 见“插件设置页” */ },    // 可选（宿主 API 15）：应用设置首页里这个插件的设置页
   "toolchains": ["ndk>=26", "build-tools"],  // 可选（宿主 API 28）：插件的工程动作要的工具链，运行前检查，见“工程类型”下的“运行前检查”
-  "minHostApi": 16                           // 需要的宿主 API 版本（PluginManager.HOST_API，当前为 34）；有 entry 的 Java 插件至少写 16，见下；Shell 后端写 21
+  "minHostApi": 16                           // 需要的宿主 API 版本（PluginManager.HOST_API，当前为 36）；有 entry 的 Java 插件至少写 16，见下；Shell 后端写 21
 }
 ```
 
@@ -1614,10 +1614,11 @@ context.registerProjectTemplate(ProjectTemplate.builder("com.example.hello:demo"
     "names": {"zh-CN": "Zig 项目"},            // 可选：各语言的名称
     "files": ["build.zig", "*.nimble",        // 必填，1～16 条，满足一条就算这种工程；* 只能用在文件名里
               {"file": "package.json", "contains": "\"electron\""}],   // 文件开头 64 KB 里要有这段文字
+    "steps": false,                           // 可选（宿主 API 36）：run 会自己结束（打包、编译）时写 true，见下文“分步显示”
     "run": "zig build run",                   // 运行按钮在终端环境里执行的命令（一行）；不写时要靠“接管运行按钮”的工程动作
     "install": {"run": "zig build --fetch", "when": ".zig-cache"},   // 可选：装依赖；when 这个路径不在时运行前先装，不写 when 就只在菜单里
     "commands": [                             // 可选，≤ 16 条：构建面板里的其他命令
-      {"id": "test", "title": "Run tests", "titles": {"zh-CN": "运行测试"}, "run": "zig build test"}
+      {"id": "test", "title": "Run tests", "titles": {"zh-CN": "运行测试"}, "run": "zig build test", "steps": true}
     ],
     "preview": "http://localhost:8080/",      // 可选：构建面板里的“在浏览器中打开”，http(s)
     "runtimes": [                             // 可选，≤ 8 个：要用的程序
@@ -1652,6 +1653,12 @@ context.registerProjectTemplate(ProjectTemplate.builder("com.example.hello:demo"
   - `runtimes`：终端环境里的程序，缺了按上面的 `install` 在终端 Linux 环境里装。
   - 两处都可以选“仍然运行”。清单顶层的 `toolchains` 用于这个插件登记的所有工程动作；动作属于当前工程的类型时，类型的 `toolchains`
     与 `runtimes` 一起检查。旧宿主忽略这两个字段，不用为它们提高 `minHostApi`。
+- **分步显示（宿主 API 36）。** `run` 或某条 `commands` 写了 `"steps": true` 时，命令不进终端，在构建面板里一步一行显示：状态、耗时、
+  这一步的输出，能停止；用户可以在设置里关掉（关掉后照旧进终端）。只给会自己结束、不需要输入的命令写，开发服务器、交互程序不要写。
+  步骤从输出里认：Gradle 的 `> Task`、Maven、npm、python-for-android，以及脚本自己打印的 `==> 标题`；认不出时整条命令是一步。
+  旧宿主忽略这个字段，不用为它提高 `minHostApi`。
+- 安装命令（`install`）本来就在进度框里分步显示：每条命令是一步，不用另外打印标题。从 GitHub 等下载文件时，可以在一条命令里依次试
+  几个镜像，但必须自己核对 sha256：`for M in '' https://镜像/; do curl -fLo f "${M}https://github.com/…" && break; done`。
 - **要自己的运行方式**（插件自带解释器、打包后再运行）时，登记 `runsProject()` 返回 true 的工程动作（见“接管运行按钮”）：它适用的工程由它运行，`run` 命令不再执行。
 - 类型的全局标识是 `<插件 id>/<类型 id>`。
 - **工程记得要用什么插件。** 从插件的模板新建工程时，会在工程里写 `.aide/plugins.json`（只提供模板的插件不算）：
